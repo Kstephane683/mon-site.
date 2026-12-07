@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8"/>
+<link href="/assets/css/eperf.css" rel="stylesheet"/>
+<link href="/blog/article-v2.css" rel="stylesheet"/>
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #16151a; color: #edeae3; font-family: var(--police-corps); }
+  body::after { display: none !important; }
+  .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px;
+        display: grid; grid-template-columns: 1fr 470px; gap: 48px; align-items: center; }
+  .og::before { content: ""; position: absolute; inset: 24px; border: 1px solid #4c3d27; border-radius: 20px; }
+  .marque { font-family: var(--police-titres); font-size: 34px; font-weight: 700; margin-bottom: 34px; }
+  .marque b { color: #c9a96e; }
+  .kicker { color: #c9a96e; font-size: 20px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+  h1 { font-family: var(--police-titres); font-size: 66px; line-height: 1.0; letter-spacing: -.02em; margin: 0 0 28px; color: #fdfcfa; }
+  .auteur { font-size: 21px; color: #b0aaa0; }
+  .visuel { background: #101014; border: 1px solid #2a2a31; border-radius: 18px; padding: 22px; }
+  .visuel .ilx { margin: 0; border: 0; padding: 0; background: transparent; }
+  .visuel figcaption { display: none; }
+</style></head>
+<body><div class="og">
+  <div>
+    <div class="marque">e<b>P</b>erformance Pro</div>
+    <div class="kicker">{{KICKER}}</div>
+    <h1>{{TITRE}}</h1>
+    <div class="auteur">Par K. Stéphane · eperformance.pro/blog</div>
+  </div>
+  <div class="visuel">{{ILLUSTRATION}}</div>
+</div></body></html>

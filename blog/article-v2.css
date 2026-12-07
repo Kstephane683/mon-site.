@@ -1,0 +1,76 @@
+/* Blog ePerformance : articles v2 (consigne du 7 déc. 2026).
+   Propre au blog : ne modifie aucun fichier commun. S'appuie sur les jetons de eperf.css
+   (--bg, --card, --text, --gold, --muted, --border, --green-text, --red-text).
+   Illustrations vivantes : méthode « ilx » du prototype v1.25 (CSS seul, sans script,
+   prefers-reduced-motion respecté). */
+
+.article-v2 .article-shell { padding-block: clamp(1.25rem, 5vw, 5rem); padding-inline: clamp(18px, 4vw, 24px); }
+.article-v2 .article-head { margin-bottom: 1rem; }
+.article-v2 .article-head h1 { font-size: clamp(2rem, 5.4vw, 4.4rem); line-height: 1.02; margin: 10px 0 14px; }
+.article-v2 .article-meta { margin-top: 12px; }
+
+/* Verdict : la réponse en moins de 40 mots, visible sans défiler sur téléphone */
+.verdict { border-left: 4px solid var(--gold); background: var(--gold-bg); border-radius: var(--arrondi-bloc);
+  padding: 12px 14px; margin: 0 0 12px; font-size: 1.02rem; line-height: 1.5; }
+.verdict p { margin: 0; }
+.verdict-label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+
+/* Bouton (une seule destination : blog_cta_url) */
+.cta-bloc { margin: 18px 0 28px; }
+.cta-bloc.cta-haut { margin: 0 0 22px; }
+.cta-bloc.cta-fin, .cta-bloc.cta-milieu { border: 1px solid var(--border); border-radius: var(--arrondi-bloc); padding: 18px; background: var(--card); }
+.cta-bloc p { margin: 0 0 10px; color: var(--soft); font-size: 1rem; }
+.cta-bloc .btn { white-space: normal; text-align: center; }
+.article-v2 .article-body .cta-bloc .btn-gold { color: var(--on-gold); text-decoration: none; }
+
+/* Sommaire écrit en promesses */
+.sommaire { border: 1px solid var(--border); border-radius: var(--arrondi-bloc); padding: 14px 18px; margin: 0 0 2rem; background: var(--card); }
+.sommaire h2 { font-family: var(--police-corps); font-size: .78rem !important; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px !important; }
+.sommaire ol { margin: 0; padding-left: 1.2em; }
+.sommaire li { margin: 4px 0; }
+.sommaire a { color: var(--text); }
+
+/* Tableaux et formule */
+.article-v2 .article-table-wrap { overflow-x: auto; margin: 0 0 1.5em; }
+.article-v2 .article-table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+.article-v2 .article-table th, .article-v2 .article-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+.article-v2 .article-table th { color: var(--muted); font-weight: 600; }
+.formule { font-weight: 600; border: 1px dashed var(--gold); border-radius: var(--arrondi-bloc); padding: 12px 16px; margin: 0 0 1.35em; }
+.note-exemple { color: var(--muted); font-size: .95rem; }
+
+/* FAQ et « À retenir » */
+.faq details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 8px 0 0; }
+.retenir { border: 1px solid var(--gold-border); background: var(--gold-bg); border-radius: var(--arrondi-bloc); padding: 16px 18px; margin: 2rem 0; }
+.retenir h2 { margin: 0 0 8px !important; font-size: 1.5rem !important; }
+.retenir ul { margin: 0; padding-left: 1.2em; }
+.sources { font-size: .9rem; color: var(--muted); }
+.sources a { color: var(--muted); }
+
+/* ---------- Illustrations vivantes (ilx) ---------- */
+.ilx { margin: 2rem 0; border: 1px solid var(--border); border-radius: var(--arrondi-bloc); padding: 16px; background: var(--card); }
+.ilx svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }
+.ilx figcaption { font-size: .92rem; color: var(--muted); margin-top: 10px; }
+.ilx .t-txt { fill: var(--text); }
+.ilx .t-mut { fill: var(--muted); }
+.ilx .t-gold { fill: var(--gold); }
+.ilx .t-ok { fill: var(--green-text); }
+.ilx .t-bad { fill: var(--red-text); }
+.ilx .s-line { stroke: var(--border-strong); }
+.ilx .f-marge { fill: var(--gold); }
+.ilx .f-ok { fill: var(--green-text); opacity: .14; }
+.ilx .f-bad { fill: var(--red-text); opacity: .16; }
+.ilx .f-cout { fill: #0F2347; }
+[data-theme='dark'] .ilx .f-cout { fill: #9db3e6; }
+
+.ilx-grow { transform-box: fill-box; transform-origin: center bottom; animation: ilxgrow 6s cubic-bezier(.45,.05,.3,1) infinite both; }
+@keyframes ilxgrow { 0%, 8% { transform: scaleY(.25); } 55%, 100% { transform: none; } }
+.ilx-ok-zone { animation: ilxok 6s ease infinite both; }
+@keyframes ilxok { 0%, 30% { opacity: 1; } 45%, 100% { opacity: .15; } }
+.ilx-bad-zone { animation: ilxbad 6s ease infinite both; }
+@keyframes ilxbad { 0%, 40% { opacity: 0; } 55%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ilx * { animation: none !important; }
+}

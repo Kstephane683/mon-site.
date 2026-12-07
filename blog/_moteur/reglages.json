@@ -1,0 +1,21 @@
+{
+  "site": "https://eperformance.pro",
+  "blog_cta_url": "https://eperformance.pro/",
+  "cta_label": "Voir comment rentabiliser vos pubs",
+  "cta_label_essai": "Faire la leçon gratuite",
+  "cta_texte": "Calculez ce qu'un client peut vous coûter avant de payer votre prochaine campagne.",
+  "auteur": {
+    "nom": "K. Stéphane",
+    "url": "https://eperformance.pro/blog/auteur/k-stephane",
+    "linkedin": "https://www.linkedin.com/in/kstephane/"
+  },
+  "marque": "ePerformance Pro",
+  "og": {"largeur": 1200, "hauteur": 630, "poids_max_ko": 300},
+  "limites": {"title": 60, "description": 155, "verdict_mots": 40, "similarite_max": 0.15, "poids_max_ko": 300},
+  "mots_interdits": [
+    "gagnez", "garanti", "garantie de résultat", "devenez riche", "revenu passif",
+    "chariow", "ouverture prévue", "préviens-moi", "prévenez-moi", "liste d'attente",
+    "diagnostic gratuit", "témoignage"
+  ],
+  "vocabulaire_interdit": {"élèves": "étudiants", "apprenants": "étudiants", "€": "FCFA ou $", "euros": "FCFA ou $"}
+}
