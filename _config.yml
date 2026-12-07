@@ -1,0 +1,17 @@
+# Configuration Jekyll de GitHub Pages pour eperformance.pro.
+# Consigne (3) du 7 déc. 2026 (point N3 du PLAN-NETTOYAGE-MON-SITE v1.1) : fichiers internes retirés de la PUBLICATION.
+# Rien n'est supprimé du dépôt. Une liste « exclude » remplace celle de Jekyll : ses exclusions par défaut sont reprises.
+exclude:
+  # Exclusions par défaut de Jekyll (à garder)
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  # Fichiers internes (notes, documentation, exports, scripts de vérification)
+  - COORDINATION-AGENTS.md
+  - README.md
+  - eperformance.pro-Performance-on-Search-2026-09-17.zip
+  - scripts/
