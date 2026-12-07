@@ -28,3 +28,4 @@ Thumbs.db
 # Artefacts Python
 __pycache__/
 *.pyc
+_site/
