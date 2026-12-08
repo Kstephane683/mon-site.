@@ -17,12 +17,16 @@ echo "=== $(date -u +%FT%TZ) secours ${*:-}"
 BLOG_PAUSE="$(gh variable get BLOG_PAUSE -R "$DEPOT_GH" 2>/dev/null || true)"
 export BLOG_PAUSE
 
-# Alertes : canal Telegram existant (même chat que notify_owner.py) ; jeton Cloudflare pour les redirections.
+# Alertes : canal Telegram existant (même chat que notify_owner.py).
+# Redirections : jeton Cloudflare DÉDIÉ, limité à la zone et au droit « Single Redirect »
+# (~/.config/eperformance/cloudflare-redirections.env, variable CLOUDFLARE_API_TOKEN), jamais le jeton large.
 set -a
 # shellcheck disable=SC1091
 . "${HOME}/.config/eperformance/hermes-telegram.env"
-# shellcheck disable=SC1091
-. "${HOME}/.config/eperformance/cloudflare.env"
+if [ -f "${HOME}/.config/eperformance/cloudflare-redirections.env" ]; then
+  # shellcheck disable=SC1091
+  . "${HOME}/.config/eperformance/cloudflare-redirections.env"
+fi
 set +a
 export TELEGRAM_CHAT_ID="${TELEGRAM_SOCIAL_CHAT_ID:-$TELEGRAM_HOME_CHAT_ID}"
 

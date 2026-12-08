@@ -30,6 +30,7 @@ RACINE = Path(__file__).resolve().parents[2]
 MOTEUR = RACINE / "blog" / "_moteur"
 SITE = "https://eperformance.pro"
 ZONE = "eperformance.pro"
+ZONE_ID = "feb9042444cacc93535dc3230d7b3d28"  # identifiant public de la zone : le jeton n'a besoin que du droit « Single Redirect »
 HOTE_ANCIEN = "blog.eperformance.pro"
 API_CF = "https://api.cloudflare.com/client/v4"
 
@@ -83,10 +84,10 @@ def redirections(slug: str) -> str:
     if not jeton:
         return "jeton Cloudflare absent : règle non posée"
     h = {"Authorization": f"Bearer {jeton}"}
-    _, zones = requete(f"{API_CF}/zones?name={ZONE}", entetes=h)
-    zone = zones["result"][0]["id"]
-    point = f"{API_CF}/zones/{zone}/rulesets/phases/http_request_dynamic_redirect/entrypoint"
-    _, jeu = requete(point, entetes=h)
+    point = f"{API_CF}/zones/{ZONE_ID}/rulesets/phases/http_request_dynamic_redirect/entrypoint"
+    code, jeu = requete(point, entetes=h)
+    if code != 200:
+        return f"lecture des règles refusée (HTTP {code}) : vérifier le jeton « Single Redirect »"
     regles = [r for r in jeu["result"]["rules"] if r.get("description", "").split(" ")[0] != f"article:{slug}"]
     liste = " ".join(f'"{c}"' for c in chemins)
     nouvelle = {"description": f"article:{slug} — anciennes adresses vers /blog/{slug}",

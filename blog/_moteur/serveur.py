@@ -25,6 +25,7 @@ class Gestionnaire(http.server.SimpleHTTPRequestHandler):
             chemin = chemin / "index.html"
         elif not chemin.exists() and chemin.with_suffix(".html").exists():
             chemin = chemin.with_suffix(".html")
+            self.path = self.path.split("?")[0] + ".html"  # adresse sans .html, comme GitHub Pages
         accepte = "gzip" in self.headers.get("Accept-Encoding", "")
         if not (accepte and chemin.is_file() and chemin.suffix in COMPRESSIBLES):
             return super().send_head()
