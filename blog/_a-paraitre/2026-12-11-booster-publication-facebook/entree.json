@@ -1,0 +1,80 @@
+{
+  "slug": "booster-publication-facebook",
+  "href": "/blog/booster-publication-facebook",
+  "title": "Booster une publication Facebook : pourquoi ce bouton vous coûte des ventes",
+  "excerpt": "Le bouton « Booster » est le moyen le plus rapide de dépenser sans vendre. Ce qu'il ne vous donne pas, et les deux cas où il reste utile.",
+  "image": "/blog/assets/og/booster-publication-facebook.jpg",
+  "image_alt": "Booster une publication Facebook : Pourquoi ce bouton vous coûte des ventes",
+  "date": "11/12/2026",
+  "date_iso": "2026-12-11",
+  "heure_utc": "07:00",
+  "reading": "6 min de lecture",
+  "author": "K. Stéphane",
+  "category": "Blocage",
+  "fiche": "A3",
+  "anciennes_adresses": [
+    "/articles/boost-publication/"
+  ],
+  "controles": [
+    {
+      "numero": 1,
+      "nom": "Aucun contenu de leçon (D36)",
+      "statut": "OK",
+      "detail": "recouvrement max 0.2% avec cp-lecon-01.html (seuil 3 %, n-grammes de 6 mots)"
+    },
+    {
+      "numero": 2,
+      "nom": "Promesses, faux témoignages, Chariow, offres non ouvertes",
+      "statut": "OK",
+      "detail": "aucun terme interdit"
+    },
+    {
+      "numero": 3,
+      "nom": "Chaque chiffre a une source, aucun lien cassé",
+      "statut": "OK",
+      "detail": "chiffres sans source : aucun ; liens cassés : aucun"
+    },
+    {
+      "numero": 4,
+      "nom": "Originalité (< 15 %)",
+      "statut": "OK",
+      "detail": "max 0.9% avec decision-avant-campagne-publicitaire.html ; comparé au blog, à l'ebook et à 6/10 pages du top 10 Google (6 lisibles au minimum)"
+    },
+    {
+      "numero": 5,
+      "nom": "Mot-clé dans title, H1, URL, début ; longueurs",
+      "statut": "OK",
+      "detail": "title 53/60, description 137/155"
+    },
+    {
+      "numero": 6,
+      "nom": "Bouton unique ×3 (mode suivant) et 2 liens internes",
+      "statut": "OK",
+      "detail": "3 boutons vers /blog/erreurs-campagne-meta-ads.html ; liens internes : ['/blog/decision-avant-campagne-publicitaire.html', '/blog/erreurs-campagne-meta-ads.html']"
+    },
+    {
+      "numero": 7,
+      "nom": "Accessibilité (contrastes, alt, axe)",
+      "statut": "OK",
+      "detail": "axe (Lighthouse) : 0 erreur, score 100 ; contrastes ≥ 4,5:1 dans les deux thèmes"
+    },
+    {
+      "numero": 8,
+      "nom": "Poids < 300 Ko, LCP mobile < 2,5 s",
+      "statut": "OK",
+      "detail": "112 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 2.04 s (page en local 3.41 s × référence en ligne 2.03 s / référence en local 3.39 s)"
+    },
+    {
+      "numero": 9,
+      "nom": "Vocabulaire (étudiants, FCFA, budgets en $)",
+      "statut": "OK",
+      "detail": "conforme"
+    },
+    {
+      "numero": 10,
+      "nom": "Premier écran 390 px : titre, verdict, bouton",
+      "statut": "OK",
+      "detail": "limite visible 556 px (bannière de consentement comprise) ; bas du titre 225, du verdict 443, du bouton 511 ; verdict 40 mots ; capture : blog/_moteur/rapports/booster-publication-facebook-390.png"
+    }
+  ]
+}

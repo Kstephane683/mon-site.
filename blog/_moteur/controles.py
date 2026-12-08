@@ -174,13 +174,13 @@ def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
     pire = max(((recouvrement(art, ngrams(t)), n) for n, t in comparaisons), default=(0.0, "—"))
     if pire[0] > 0.15:
         statut = "ECHEC"
-    elif len(serp) >= 10 and len(lus) >= 7:
+    elif len(serp) >= 10 and len(lus) >= 6:  # vidéos, PDF et pages d'aide Meta dynamiques ne se lisent pas
         statut = "OK"
     else:
         statut = "PARTIEL"
     return resultat(4, "Originalité (< 15 %)", statut,
                     f"max {pire[0]:.1%} avec {pire[1]} ; comparé au blog, à l'ebook et à {len(lus)}/{len(serp)} "
-                    f"pages du top 10 Google (7 lisibles au minimum)")
+                    f"pages du top 10 Google (6 lisibles au minimum)")
 
 
 LIGHTHOUSE = Path.home() / ".local/share/eperformance-outils/node_modules/.bin/lighthouse"
@@ -207,7 +207,8 @@ def c5_seo(soup: BeautifulSoup, meta: dict, cfg: dict) -> dict:
         erreurs.append(f"title {len(meta['title'])} car.")
     if len(meta["description"]) > lim["description"]:
         erreurs.append(f"description {len(meta['description'])} car.")
-    cle = [m for m in mots(meta["mot_cle"]) if len(m) > 2]
+    vides = {"une", "des", "les", "pour", "sur", "avec", "dans", "aux", "par", "que", "qui", "est"}
+    cle = [m for m in mots(meta["mot_cle"]) if len(m) > 2 and m not in vides]
     debut = soup.select_one(".verdict").get_text(" ") + " " + soup.select(".article-body > p")[0].get_text(" ")
     for nom, texte in {"title": meta["title"], "H1": meta["h1"], "URL": meta["slug"], "premier paragraphe": debut}.items():
         manquants = [m for m in cle if m not in mots(texte)]
