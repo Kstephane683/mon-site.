@@ -57,6 +57,8 @@ def prochain_creneau_libre(apres: date) -> date:
 def notifier(texte: str) -> bool:
     """Alerte Telegram (canal d'alertes existant). Sans jeton (essai local), écrit seulement le message."""
     jeton, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if os.environ.get("ESSAI") == "1":
+        texte = f"[ESSAI, rien n'est publié] {texte}"
     print(f"[alerte] {texte}")
     if not (jeton and chat):
         return False
