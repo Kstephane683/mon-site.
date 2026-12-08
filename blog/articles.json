@@ -8,7 +8,8 @@
     "date": "23/11/2026",
     "reading": "5 min de lecture",
     "author": "K. Stéphane",
-    "category": "Acquisition"
+    "category": "Acquisition",
+    "date_iso": "2026-11-23"
   },
   {
     "slug": "decision-avant-campagne-publicitaire",
@@ -19,18 +20,21 @@
     "date": "23/11/2026",
     "reading": "5 min de lecture",
     "author": "K. Stéphane",
-    "category": "Acquisition"
+    "category": "Acquisition",
+    "date_iso": "2026-11-23"
   },
   {
     "slug": "combien-coute-formation-meta-ads",
     "title": "Combien coûte une formation Meta Ads, et comment le vérifier",
-    "excerpt": "190 000 FCFA pour quatre séances de 90 minutes : ce que couvre la formation, comment calculer son seuil de rentabilité et quoi vérifier avant de payer.",
+    "excerpt": "Combien coûte une formation Meta Ads ? Deux calculs avec vos chiffres pour savoir si elle sera rentable, et sept questions à poser avant de payer.",
     "image": "/blog/assets/formation-meta-ads-prix-cover.svg",
-    "image_alt": "Combien coûte une formation Meta Ads : les trois parcours et leurs prix publics",
+    "image_alt": "Combien coûte une formation Meta Ads : les calculs à faire avant de payer",
     "date": "22/11/2026",
     "reading": "12 min de lecture",
     "author": "K. Stéphane",
-    "category": "Formation"
+    "category": "Formation",
+    "date_iso": "2026-11-22",
+    "date_modif": "2026-12-08"
   },
   {
     "slug": "diagnostic-avant-campagne",
@@ -41,6 +45,7 @@
     "date": "21/11/2026",
     "reading": "12 min de lecture",
     "author": "K. Stéphane",
-    "category": "Acquisition"
+    "category": "Acquisition",
+    "date_iso": "2026-11-21"
   }
 ]

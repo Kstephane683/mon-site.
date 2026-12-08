@@ -1,21 +1,48 @@
 {
   "site": "https://eperformance.pro",
-  "blog_cta_url": "https://eperformance.pro/",
-  "cta_label": "Voir comment rentabiliser vos pubs",
-  "cta_label_essai": "Faire la leçon gratuite",
+  "cta_mode": "suivant",
+  "cta_modes": "suivant = avant l'ouverture d'academy : « Lire l'article suivant » (consigne blog 4, §4) ; url = blog_cta_url (/essai, à l'ouverture, avec UTM). Jamais de lien WhatsApp.",
+  "blog_cta_url": "https://eperformance.pro/essai",
+  "cta_label": "Faire la leçon gratuite",
+  "cta_label_suivant": "Lire l'article suivant",
   "cta_texte": "Calculez ce qu'un client peut vous coûter avant de payer votre prochaine campagne.",
   "auteur": {
     "nom": "K. Stéphane",
-    "url": "https://eperformance.pro/blog/auteur/k-stephane",
+    "url": "https://eperformance.pro/kstephane.html",
     "linkedin": "https://www.linkedin.com/in/kstephane/"
   },
   "marque": "ePerformance Pro",
-  "og": {"largeur": 1200, "hauteur": 630, "poids_max_ko": 300},
-  "limites": {"title": 60, "description": 155, "verdict_mots": 40, "similarite_max": 0.15, "poids_max_ko": 300},
+  "og": {
+    "largeur": 1200,
+    "hauteur": 630,
+    "poids_max_ko": 300
+  },
+  "limites": {
+    "title": 60,
+    "description": 155,
+    "verdict_mots": 40,
+    "similarite_max": 0.15,
+    "poids_max_ko": 300
+  },
   "mots_interdits": [
-    "gagnez", "garanti", "garantie de résultat", "devenez riche", "revenu passif",
-    "chariow", "ouverture prévue", "préviens-moi", "prévenez-moi", "liste d'attente",
-    "diagnostic gratuit", "témoignage"
+    "gagnez",
+    "garanti",
+    "garantie de résultat",
+    "devenez riche",
+    "revenu passif",
+    "chariow",
+    "ouverture prévue",
+    "préviens-moi",
+    "prévenez-moi",
+    "liste d'attente",
+    "diagnostic gratuit",
+    "témoignage"
   ],
-  "vocabulaire_interdit": {"élèves": "étudiants", "apprenants": "étudiants", "€": "FCFA ou $", "euros": "FCFA ou $"}
+  "vocabulaire_interdit": {
+    "élèves": "étudiants",
+    "apprenants": "étudiants",
+    "€": "FCFA ou $",
+    "euros": "FCFA ou $"
+  },
+  "indexnow_cle": "5aca0588d72dcde192a09b51813090a3"
 }

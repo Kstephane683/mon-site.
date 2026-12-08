@@ -1,5 +1,5 @@
 /* Blog ePerformance : mesure des articles (consigne du 7 déc. 2026, §5).
-   Umami (sans cookie) : blog_cta_click {article, position}, blog_scroll_75,
+   Umami (sans cookie) : blog_cta {article, position, cible} (consigne blog 4, §4), blog_scroll_75,
    blog_sommaire_click, blog_lien_interne {article, cible}.
    Pixel Meta, seulement si le visiteur a accepté la publicité (consent.js) :
    ViewContent {content_category = intention, content_name = slug}, BlogCTA (personnalisé).
@@ -40,7 +40,7 @@
     if (!lien) return;
     var position = lien.getAttribute('data-blog-cta');
     if (position) {
-      umami('blog_cta_click', { article: article, position: position });
+      umami('blog_cta', { article: article, position: position, cible: lien.getAttribute('href') });
       if (publiciteAutorisee()) {
         window.fbq('trackCustom', 'BlogCTA', { content_name: article, position: position });
       }

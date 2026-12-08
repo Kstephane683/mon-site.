@@ -69,11 +69,24 @@ def url_cta(cfg: dict, slug: str, position: str) -> str:
     return f"{cfg['blog_cta_url']}?{params}"
 
 
-def bloc_cta(cfg: dict, slug: str, position: str) -> str:
-    texte = "" if position == "haut" else f"<p>{html.escape(cfg['cta_texte'])}</p>"
+def bloc_cta(cfg: dict, meta: dict, position: str) -> str:
+    """Un seul bouton, une seule destination par article (3 positions).
+
+    Mode « suivant » (avant l'ouverture d'academy) : lien interne vers l'article le plus proche.
+    Mode « url » : blog_cta_url (/essai) avec UTM. Jamais de lien WhatsApp.
+    """
+    if cfg["cta_mode"] == "suivant":
+        suivant = meta["suivant"]
+        cible, libelle = suivant["url"], cfg["cta_label_suivant"]
+        texte = f"<p>À lire ensuite : {html.escape(suivant['titre'])}</p>"
+    else:
+        cible, libelle = url_cta(cfg, meta["slug"], position), cfg["cta_label"]
+        texte = f"<p>{html.escape(cfg['cta_texte'])}</p>"
+    if position == "haut":
+        texte = ""
     return (f'<div class="cta-bloc cta-{position}">{texte}'
-            f'<a class="btn btn-gold" data-blog-cta="{position}" href="{html.escape(url_cta(cfg, slug, position))}">'
-            f'{html.escape(cfg["cta_label"])}</a></div>')
+            f'<a class="btn btn-gold" data-blog-cta="{position}" href="{html.escape(cible)}">'
+            f'{html.escape(libelle)}</a></div>')
 
 
 def tableau(lignes: list[str]) -> str:
@@ -126,7 +139,7 @@ def convertir(corps: str, meta: dict, cfg: dict) -> tuple[str, list[tuple[str, s
                 sortie.append(f'<div class="verdict"><span class="verdict-label">La réponse courte</span>'
                               f'<p>{en_ligne(" ".join(contenu))}</p></div>')
             elif nom == "cta":
-                sortie.append(bloc_cta(cfg, meta["slug"], arg[0] if arg else "fin"))
+                sortie.append(bloc_cta(cfg, meta, arg[0] if arg else "fin"))
             elif nom == "sommaire":
                 sortie.append("{{SOMMAIRE}}")
             elif nom == "tableau":
@@ -197,19 +210,25 @@ def jsonld(meta: dict, cfg: dict, paires: list[tuple[str, str]], canonique: str,
     return json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False).replace("</", "<\\/")
 
 
-def habillage() -> dict:
-    ancien = BeautifulSoup((BLOG / "_article-template.html").read_text(encoding="utf-8"), "html.parser")
+def banniere_consentement() -> str:
+    """Bannière de consentement reprise de index.html (fichier commun lu, jamais modifié)."""
     accueil = BeautifulSoup((RACINE / "index.html").read_text(encoding="utf-8"), "html.parser")
     consent = accueil.find("div", id="consent-banner")
     for a in consent.find_all("a", href=True):
         if not a["href"].startswith(("/", "http", "#", "mailto:")):
             a["href"] = "/" + a["href"]
-    return {"HEADER": str(ancien.find("header", class_="site-header")),
-            "FOOTER": str(ancien.find("footer", class_="site-footer")),
-            "CONSENT": str(consent)}
+    return str(consent)
 
 
-def construire(source: Path, apercu: bool) -> Path:
+def habillage() -> dict:
+    """En-tête et pied propres au blog (sans « Diagnostic gratuit », sans WhatsApp)."""
+    return {"HEADER": (GABARITS / "entete.html").read_text(encoding="utf-8").strip(),
+            "FOOTER": (GABARITS / "pied.html").read_text(encoding="utf-8").strip(),
+            "CONSENT": banniere_consentement()}
+
+
+def construire(source: Path, apercu: bool, destination: Path | None = None) -> Path:
+    """Construit la page ; `destination` remplace blog/<slug>.html (file d'attente)."""
     meta, corps = lire_source(source)
     cfg = reglages()
     slug = meta["slug"]
@@ -221,7 +240,7 @@ def construire(source: Path, apercu: bool) -> Path:
         "TITLE": meta["title"], "DESCRIPTION": meta["description"], "CANONICAL": canonique,
         "ROBOTS": "noindex,nofollow" if apercu else "index,follow,max-image-preview:large",
         "AUTHOR": cfg["auteur"]["nom"], "AUTHOR_URL": cfg["auteur"]["url"],
-        "AUTHOR_PATH": "/blog/auteur/k-stephane", "OG_TITLE": meta["h1"], "OG_IMAGE": image,
+        "AUTHOR_PATH": "/kstephane.html", "OG_TITLE": meta["h1"], "OG_IMAGE": image,
         "OG_IMAGE_ALT": f"{meta['og_kicker']} : {meta['og_titre']}", "DATE_PUB": meta["date_publication"],
         "DATE_MOD": meta["date_modification"], "DATE_FR": f"{d.day} {MOIS[d.month - 1]} {d.year}",
         "SLUG": slug, "INTENTION": meta["intention"], "CATEGORY": meta["categorie"], "H1": meta["h1"],
@@ -236,7 +255,8 @@ def construire(source: Path, apercu: bool) -> Path:
     reste = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if reste:
         raise ValueError(f"espaces réservés non remplis : {reste}")
-    sortie = BLOG / f"{slug}.html"
+    sortie = destination or BLOG / f"{slug}.html"
+    sortie.parent.mkdir(parents=True, exist_ok=True)
     sortie.write_text(page, encoding="utf-8")
     return sortie
 

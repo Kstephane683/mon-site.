@@ -151,17 +151,54 @@ def c3_sources(soup: BeautifulSoup, reseau: bool) -> dict:
     return resultat(3, "Chaque chiffre a une source, aucun lien cassé", statut, detail)
 
 
-def c4_originalite(corps: str, slug: str) -> dict:
+def texte_web(url: str) -> str | None:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (controle d'originalite)",
+                                                   "Accept-Language": "fr-FR,fr;q=0.9"})
+        brut = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001 — une page illisible est comptée comme non comparée
+        return None
+    return BeautifulSoup(brut, "html.parser").get_text(" ")
+
+
+def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
     art = ngrams(corps)
     comparaisons = [(f.name, texte_fichier(f)) for f in BLOG.glob("*.html")
                     if f.stem not in {slug, "index"} and not f.name.startswith("_")]
     if CORPUS.exists():
         comparaisons += [(Path(e).name, texte_fichier(Path(e)))
                          for e in json.loads(CORPUS.read_text(encoding="utf-8")).get("ebooks", []) if Path(e).exists()]
+    serp = meta.get("serp_top10", []) if reseau else []
+    lus = [(u, t) for u, t in ((u, texte_web(u)) for u in serp) if t and len(mots(t)) > 150]
+    comparaisons += lus
     pire = max(((recouvrement(art, ngrams(t)), n) for n, t in comparaisons), default=(0.0, "—"))
-    statut = "PARTIEL" if pire[0] <= 0.15 else "ECHEC"
+    if pire[0] > 0.15:
+        statut = "ECHEC"
+    elif len(serp) >= 10 and len(lus) >= 7:
+        statut = "OK"
+    else:
+        statut = "PARTIEL"
     return resultat(4, "Originalité (< 15 %)", statut,
-                    f"max {pire[0]:.1%} avec {pire[1]} (blog + ebook). Les 10 premiers résultats Google ne sont pas encore comparés.")
+                    f"max {pire[0]:.1%} avec {pire[1]} ; comparé au blog, à l'ebook et à {len(lus)}/{len(serp)} "
+                    f"pages du top 10 Google (7 lisibles au minimum)")
+
+
+LIGHTHOUSE = Path.home() / ".local/share/eperformance-outils/node_modules/.bin/lighthouse"
+REFERENCE = "/blog/erreurs-campagne-meta-ads.html"  # même habillage, mesurée en local et en ligne
+
+
+def lighthouse(url: str, categories: str) -> dict | None:
+    if not LIGHTHOUSE.exists():
+        return None
+    with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tmp:
+        sortie = Path(tmp.name)
+    try:
+        subprocess.run([str(LIGHTHOUSE), url, "--quiet", "--chrome-flags=--headless=new", "--form-factor=mobile",
+                        f"--only-categories={categories}", "--output=json", f"--output-path={sortie}"],
+                       capture_output=True, timeout=240)
+        return json.loads(sortie.read_text(encoding="utf-8")) if sortie.stat().st_size else None
+    finally:
+        sortie.unlink(missing_ok=True)
 
 
 def c5_seo(soup: BeautifulSoup, meta: dict, cfg: dict) -> dict:
@@ -186,15 +223,26 @@ def c6_liens(soup: BeautifulSoup, slug: str, cfg: dict) -> dict:
     positions = sorted(a["data-blog-cta"] for a in ctas)
     if positions != ["fin", "haut", "milieu"]:
         erreurs.append(f"boutons {positions}")
+    cibles = {a["href"] for a in ctas}
+    if len(cibles) != 1:
+        erreurs.append(f"plusieurs destinations : {sorted(cibles)}")
     for a in ctas:
-        u = urlparse(a["href"])
-        if f"{u.scheme}://{u.netloc}{u.path}" != cfg["blog_cta_url"] or parse_qs(u.query).get("utm_campaign") != [slug]:
-            erreurs.append(f"bouton {a['data-blog-cta']} : {a['href']}")
+        href = a["href"]
+        if "wa.me" in href or "whatsapp" in href.lower():
+            erreurs.append(f"bouton {a['data-blog-cta']} vers WhatsApp (interdit avant l'achat)")
+        elif cfg["cta_mode"] == "suivant":
+            cible = RACINE / urlparse(href).path.lstrip("/")
+            if not href.startswith("/blog/") or slug in href or not cible.exists():
+                erreurs.append(f"bouton {a['data-blog-cta']} : article suivant introuvable ({href})")
+        else:
+            u = urlparse(href)
+            if f"{u.scheme}://{u.netloc}{u.path}" != cfg["blog_cta_url"] or parse_qs(u.query).get("utm_campaign") != [slug]:
+                erreurs.append(f"bouton {a['data-blog-cta']} : {href}")
     internes = {a["href"] for a in soup.select(".article-body a[href^='/blog/']") if slug not in a["href"]}
     if len(internes) < 2:
         erreurs.append(f"{len(internes)} lien(s) vers d'autres articles (2 attendus)")
-    return resultat(6, "Bouton blog_cta_url (×3) et 2 liens internes", "ECHEC" if erreurs else "OK",
-                    "; ".join(erreurs) or f"3 boutons vers {cfg['blog_cta_url']} avec UTM ; liens internes : {sorted(internes)}")
+    return resultat(6, f"Bouton unique ×3 (mode {cfg['cta_mode']}) et 2 liens internes", "ECHEC" if erreurs else "OK",
+                    "; ".join(erreurs) or f"3 boutons vers {sorted(cibles)[0]} ; liens internes : {sorted(internes)}")
 
 
 def jetons_couleurs() -> dict[str, dict[str, str]]:
@@ -204,7 +252,7 @@ def jetons_couleurs() -> dict[str, dict[str, str]]:
     return {"clair": lire(css[:sombre_debut]), "sombre": lire(css[sombre_debut:sombre_debut + 4000])}
 
 
-def c7_accessibilite(soup: BeautifulSoup) -> dict:
+def c7_accessibilite(soup: BeautifulSoup, url: str) -> dict:
     erreurs = [f"image sans alt : {i.get('src')}" for i in soup.select("main img") if not i.get("alt")]
     erreurs += ["SVG sans <title>" for s in soup.select("main svg") if not s.find("title")]
     j = jetons_couleurs()
@@ -215,21 +263,39 @@ def c7_accessibilite(soup: BeautifulSoup) -> dict:
                 r = contraste(t[cle], t["card"])
                 if r < 4.5:
                     erreurs.append(f"{theme} : {nom} sur carte {r:.2f}:1")
-    statut = "ECHEC" if erreurs else "PARTIEL"
-    return resultat(7, "Accessibilité (contrastes, alt, axe)", statut,
-                    "; ".join(erreurs) or "alt et titres SVG présents ; contrastes ≥ 4,5:1 dans les deux thèmes. axe non exécuté (outil absent).")
+    rapport = lighthouse(url, "accessibility")
+    if rapport is None:
+        return resultat(7, "Accessibilité (contrastes, alt, axe)", "ECHEC" if erreurs else "PARTIEL",
+                        "; ".join(erreurs) or "axe non exécuté (Lighthouse absent)")
+    refs = [r["id"] for r in rapport["categories"]["accessibility"]["auditRefs"]]
+    echecs = [k for k in refs if rapport["audits"][k].get("score") == 0]
+    erreurs += [f"axe : {k}" for k in echecs]
+    score = round(rapport["categories"]["accessibility"]["score"] * 100)
+    return resultat(7, "Accessibilité (contrastes, alt, axe)", "ECHEC" if erreurs else "OK",
+                    "; ".join(erreurs) or f"axe (Lighthouse) : 0 erreur, score {score} ; contrastes ≥ 4,5:1 dans les deux thèmes")
 
 
-def c8_poids(page: Path) -> dict:
+def c8_poids(page: Path, url: str, port: int, reseau: bool) -> dict:
     soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
     total = page.stat().st_size
     for el in soup.select("link[rel=stylesheet][href^='/'], script[src^='/']"):
         f = RACINE / (el.get("href") or el.get("src")).lstrip("/")
         total += f.stat().st_size if f.exists() else 0
     ko = total / 1024
-    statut = "PARTIEL" if ko < 300 else "ECHEC"
+    lcp = lambda r: r["audits"]["largest-contentful-paint"]["numericValue"] if r else None
+    page_local = lcp(lighthouse(url, "performance"))
+    ref_local = lcp(lighthouse(f"http://127.0.0.1:{port}{REFERENCE}", "performance"))
+    ref_ligne = lcp(lighthouse(f"https://eperformance.pro{REFERENCE}", "performance")) if reseau else None
+    if ko >= 300:
+        return resultat(8, "Poids < 300 Ko, LCP mobile < 2,5 s", "ECHEC", f"{ko:.0f} Ko avant défilement")
+    if None in (page_local, ref_local, ref_ligne):
+        return resultat(8, "Poids < 300 Ko, LCP mobile < 2,5 s", "PARTIEL", f"{ko:.0f} Ko ; LCP non mesuré")
+    estime = page_local * ref_ligne / ref_local
+    statut = "OK" if estime < 2500 else "ECHEC"
     return resultat(8, "Poids < 300 Ko, LCP mobile < 2,5 s", statut,
-                    f"HTML + CSS + JS locaux : {ko:.0f} Ko (hors polices). LCP non mesuré (Lighthouse absent).")
+                    f"{ko:.0f} Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne {estime / 1000:.2f} s "
+                    f"(page en local {page_local / 1000:.2f} s × référence en ligne {ref_ligne / 1000:.2f} s "
+                    f"/ référence en local {ref_local / 1000:.2f} s)")
 
 
 def c9_vocabulaire(corps: str) -> dict:
@@ -286,11 +352,30 @@ def controler(slug: str, reseau: bool, port: int) -> list[dict]:
     corps = soup.select_one(".article-body").get_text(" ")
     rapports = MOTEUR / "rapports"
     rapports.mkdir(exist_ok=True)
+    url = f"http://127.0.0.1:{port}/blog/{page.name}"
     return [
-        c1_lecons(corps), c2_interdits(corps, cfg), c3_sources(soup, reseau), c4_originalite(corps, slug),
-        c5_seo(soup, meta, cfg), c6_liens(soup, slug, cfg), c7_accessibilite(soup), c8_poids(page),
+        c1_lecons(corps), c2_interdits(corps, cfg), c3_sources(soup, reseau), c4_originalite(corps, slug, meta, reseau),
+        c5_seo(soup, meta, cfg), c6_liens(soup, slug, cfg), c7_accessibilite(soup, url), c8_poids(page, url, port, reseau),
         c9_vocabulaire(corps), c10_premier_ecran(page, cfg, rapports / f"{slug}-390.png", port),
     ]
+
+
+def statiques(slug: str, page: Path) -> list[dict]:
+    """Contrôles relancés au moment de publier (GitHub Actions, sans Chrome ni corpus) : 2, 3, 5, 6, 9.
+
+    Les contrôles 1, 4, 7, 8 et 10 ont été passés à la rédaction (résultats dans entree.json).
+    """
+    cfg = json.loads((MOTEUR / "reglages.json").read_text(encoding="utf-8"))
+    src = (BLOG / "_sources" / f"{slug}.md").read_text(encoding="utf-8")
+    meta = json.loads(re.match(r"---json\n(.*?)\n---\n", src, re.S).group(1))
+    soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+    corps = soup.select_one(".article-body").get_text(" ")
+    res = [c2_interdits(corps, cfg), c3_sources(soup, False), c5_seo(soup, meta, cfg),
+           c6_liens(soup, slug, cfg), c9_vocabulaire(corps)]
+    for r in res:  # sans réseau, le n° 3 est PARTIEL : les liens externes ont été testés à la rédaction
+        if r["numero"] == 3 and r["statut"] == "PARTIEL":
+            r["statut"] = "OK"
+    return res
 
 
 def main() -> int:
