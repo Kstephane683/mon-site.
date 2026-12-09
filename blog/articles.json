@@ -1,5 +1,18 @@
 [
   {
+    "slug": "prix-publicite-facebook",
+    "href": "/blog/prix-publicite-facebook",
+    "title": "Prix d'une publicité Facebook : combien payer pour obtenir un client, pas des clics",
+    "excerpt": "Pas de tarif fixe chez Meta : votre budget se calcule à partir de votre marge, pas d'un tarif moyen. La méthode en 2 minutes, avec un exemple en FCFA.",
+    "image": "/blog/assets/og/prix-publicite-facebook.jpg",
+    "image_alt": "Prix d'une publicité Facebook : Combien payer pour un client, pas pour des clics",
+    "date": "09/12/2026",
+    "date_iso": "2026-12-09",
+    "reading": "7 min de lecture",
+    "author": "K. Stéphane",
+    "category": "Décision"
+  },
+  {
     "slug": "erreurs-campagne-meta-ads",
     "title": "Campagne Meta Ads sans résultats : 6 erreurs à vérifier",
     "excerpt": "Une campagne Meta Ads qui tourne sans résultat cache souvent six erreurs de pilotage. Ce qu'il faut vérifier, dans quel ordre, avant de la relancer.",
