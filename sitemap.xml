@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://eperformance.pro/blog/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -94,6 +94,12 @@
   <url>
     <loc>https://eperformance.pro/blog/prix-publicite-facebook</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eperformance.pro/blog/booster-publication-facebook</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
