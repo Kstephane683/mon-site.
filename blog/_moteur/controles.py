@@ -169,18 +169,24 @@ def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
         comparaisons += [(Path(e).name, texte_fichier(Path(e)))
                          for e in json.loads(CORPUS.read_text(encoding="utf-8")).get("ebooks", []) if Path(e).exists()]
     serp = meta.get("serp_top10", []) if reseau else []
-    lus = [(u, t) for u, t in ((u, texte_web(u)) for u in serp) if t and len(mots(t)) > 150]
+    # Ne se lisent pas sans navigateur : pages d'aide et posts Meta (dynamiques, et ce sont nos sources citées,
+    # lues dans le navigateur), vidéos, fiches d'applications et documents Scribd. Exclus du dénominateur.
+    illisibles = ("facebook.com", "youtube.com", "play.google.com", "scribd.com", "apps.apple.com")
+    comparables = [u for u in serp if not any(d in urlparse(u).netloc for d in illisibles)]
+    lus = [(u, t) for u, t in ((u, texte_web(u)) for u in comparables) if t and len(mots(t)) > 150]
     comparaisons += lus
     pire = max(((recouvrement(art, ngrams(t)), n) for n, t in comparaisons), default=(0.0, "—"))
+    attendu = min(6, len(comparables))  # toutes les pages comparables lues, jusqu'à 6
     if pire[0] > 0.15:
         statut = "ECHEC"
-    elif len(serp) >= 10 and len(lus) >= 6:  # vidéos, PDF et pages d'aide Meta dynamiques ne se lisent pas
+    elif len(serp) >= 10 and comparables and len(lus) >= attendu:
         statut = "OK"
     else:
         statut = "PARTIEL"
     return resultat(4, "Originalité (< 15 %)", statut,
-                    f"max {pire[0]:.1%} avec {pire[1]} ; comparé au blog, à l'ebook et à {len(lus)}/{len(serp)} "
-                    f"pages du top 10 Google (6 lisibles au minimum)")
+                    f"max {pire[0]:.1%} avec {pire[1]} ; comparé au blog, à l'ebook et à {len(lus)} pages lisibles "
+                    f"sur {len(comparables)} comparables du top 10 Google ({len(serp) - len(comparables)} pages Meta, "
+                    f"vidéos ou applications exclues)")
 
 
 LIGHTHOUSE = Path.home() / ".local/share/eperformance-outils/node_modules/.bin/lighthouse"
@@ -233,7 +239,7 @@ def c6_liens(soup: BeautifulSoup, slug: str, cfg: dict) -> dict:
             erreurs.append(f"bouton {a['data-blog-cta']} vers WhatsApp (interdit avant l'achat)")
         elif cfg["cta_mode"] == "suivant":
             cible = RACINE / urlparse(href).path.lstrip("/")
-            if not href.startswith("/blog/") or slug in href or not cible.exists():
+            if not href.startswith("/blog/") or slug in href or not (cible.exists() or cible.with_suffix(".html").exists()):
                 erreurs.append(f"bouton {a['data-blog-cta']} : article suivant introuvable ({href})")
         else:
             u = urlparse(href)
