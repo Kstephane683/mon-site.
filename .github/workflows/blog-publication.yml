@@ -5,8 +5,15 @@
 name: Blog · publication programmée
 
 on:
+  # Le cron de GitHub peut avoir des heures de retard (15 h le 9 déc., 17 h le 11 déc.) :
+  # plusieurs tentatives dans la journée ; publier.py ne publie jamais avant 07:00 UTC
+  # et le verrou empêche toute double publication. Minutes décalées de l'heure pile (moins chargée).
   schedule:
-    - cron: "0 7 * * 1,3,5"
+    - cron: "7 7 * * 1,3,5"
+    - cron: "37 7 * * 1,3,5"
+    - cron: "17 9 * * 1,3,5"
+    - cron: "17 12 * * 1,3,5"
+    - cron: "17 16 * * 1,3,5"
   workflow_dispatch:
     inputs:
       date:

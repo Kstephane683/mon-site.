@@ -18,7 +18,7 @@ import json
 import os
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -74,7 +74,19 @@ def publier(jour: date) -> int:
         print("BLOG_PAUSE actif : aucune publication.")
         sortie_github(publie="", pause="1")
         return 0
-    dus = [d for d in elements() if entree(d)["date_iso"] <= jour.isoformat()]
+    maintenant = datetime.now(timezone.utc)
+
+    def du(e: dict) -> bool:
+        """Dû si sa date est passée, ou si c'est aujourd'hui et que l'heure prévue (UTC) est atteinte."""
+        if e["date_iso"] < jour.isoformat():
+            return True
+        if e["date_iso"] > jour.isoformat():
+            return False
+        if jour != maintenant.date():  # date simulée (--date) : l'heure n'est pas vérifiée
+            return True
+        return maintenant.strftime("%H:%M") >= e.get("heure_utc", "07:00")
+
+    dus = [d for d in elements() if du(entree(d))]
     if not dus:
         print(f"Rien à publier le {jour}.")
         sortie_github(publie="", file=str(verifier_tampon()))
@@ -116,7 +128,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--date", help="AAAA-MM-JJ (par défaut : aujourd'hui, UTC)")
     args = p.parse_args()
-    jour = date.fromisoformat(args.date) if args.date else date.today()
+    jour = date.fromisoformat(args.date) if args.date else datetime.now(timezone.utc).date()
     try:
         return publier(jour)
     except (OSError, ValueError, KeyError) as e:
