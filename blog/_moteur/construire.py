@@ -252,6 +252,8 @@ def construire(source: Path, apercu: bool, destination: Path | None = None) -> P
     for cle, val in {**habillage(), "BODY": corps_html,
                      "JSONLD": jsonld(meta, cfg, paires, canonique, image)}.items():
         page = page.replace("{{" + cle + "}}", val)
+    if apercu:  # pas de mesure sur les aperçus : les contrôles locaux ne doivent pas compter de fausses vues
+        page = re.sub(r'<script[^>]*analytics\.eperformance\.pro[^>]*></script>\n?', "", page)
     reste = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if reste:
         raise ValueError(f"espaces réservés non remplis : {reste}")

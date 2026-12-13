@@ -200,6 +200,7 @@ def lighthouse(url: str, categories: str) -> dict | None:
         sortie = Path(tmp.name)
     try:
         subprocess.run([str(LIGHTHOUSE), url, "--quiet", "--chrome-flags=--headless=new", "--form-factor=mobile",
+                        "--blocked-url-patterns=*analytics.eperformance.pro*",  # aucune fausse vue dans Umami
                         f"--only-categories={categories}", "--output=json", f"--output-path={sortie}"],
                        capture_output=True, timeout=240)
         return json.loads(sortie.read_text(encoding="utf-8")) if sortie.stat().st_size else None
