@@ -1,0 +1,78 @@
+{
+  "slug": "erreurs-campagne-meta-ads",
+  "href": "/blog/erreurs-campagne-meta-ads.html",
+  "title": "Votre publicité Facebook ne marche pas ? 7 causes à vérifier avant de payer plus",
+  "excerpt": "Des clics, des messages, mais pas de ventes ? Les 7 causes à vérifier, dans l'ordre, avant d'augmenter votre budget publicitaire.",
+  "image": "/blog/assets/og/erreurs-campagne-meta-ads.jpg",
+  "image_alt": "Publicité Facebook qui ne marche pas : 7 causes à vérifier avant de payer plus",
+  "date": "16/12/2026",
+  "date_iso": "2026-12-16",
+  "heure_utc": "07:00",
+  "reading": "7 min de lecture",
+  "author": "K. Stéphane",
+  "category": "Blocage",
+  "fiche": "A4",
+  "anciennes_adresses": [],
+  "controles": [
+    {
+      "numero": 1,
+      "nom": "Aucun contenu de leçon (D36)",
+      "statut": "OK",
+      "detail": "recouvrement max 0.2% avec c-lecon-06.html (seuil 3 %, n-grammes de 6 mots)"
+    },
+    {
+      "numero": 2,
+      "nom": "Promesses, faux témoignages, Chariow, offres non ouvertes",
+      "statut": "OK",
+      "detail": "aucun terme interdit"
+    },
+    {
+      "numero": 3,
+      "nom": "Chaque chiffre a une source, aucun lien cassé",
+      "statut": "OK",
+      "detail": "chiffres sans source : aucun ; liens cassés : aucun"
+    },
+    {
+      "numero": 4,
+      "nom": "Originalité (< 15 %)",
+      "statut": "OK",
+      "detail": "max 3.8% avec prix-publicite-facebook.html ; comparé au blog, à l'ebook et à 5 pages lisibles sur 5 comparables du top 10 Google (5 pages Meta, vidéos ou applications exclues)"
+    },
+    {
+      "numero": 5,
+      "nom": "Mot-clé dans title, H1, URL, début ; longueurs",
+      "statut": "OK",
+      "detail": "title 55/60, description 129/155"
+    },
+    {
+      "numero": 6,
+      "nom": "Bouton unique ×3 (mode suivant) et 2 liens internes",
+      "statut": "OK",
+      "detail": "3 boutons vers /blog/prix-publicite-facebook ; liens internes : ['/blog/booster-publication-facebook', '/blog/decision-avant-campagne-publicitaire.html', '/blog/prix-publicite-facebook']"
+    },
+    {
+      "numero": 7,
+      "nom": "Accessibilité (contrastes, alt, axe)",
+      "statut": "OK",
+      "detail": "axe (Lighthouse) : 0 erreur, score 100 ; contrastes ≥ 4,5:1 dans les deux thèmes"
+    },
+    {
+      "numero": 8,
+      "nom": "Poids < 300 Ko, LCP mobile < 2,5 s",
+      "statut": "OK",
+      "detail": "113 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 1.52 s (page en local 3.27 s × référence en ligne 1.52 s / référence en local 3.28 s)"
+    },
+    {
+      "numero": 9,
+      "nom": "Vocabulaire (étudiants, FCFA, budgets en $)",
+      "statut": "OK",
+      "detail": "conforme"
+    },
+    {
+      "numero": 10,
+      "nom": "Premier écran 390 px : titre, verdict, bouton",
+      "statut": "OK",
+      "detail": "limite visible 556 px (bannière de consentement comprise) ; bas du titre 225, du verdict 443, du bouton 511 ; verdict 39 mots ; capture : blog/_moteur/rapports/erreurs-campagne-meta-ads-390.png"
+    }
+  ]
+}

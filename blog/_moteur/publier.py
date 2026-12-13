@@ -43,8 +43,9 @@ def sortie_github(**valeurs: str) -> None:
                 f.write(f"{cle}={val}\n")
 
 
-def deja_en_ligne(page: Path) -> bool:
-    return page.exists() and "noindex" not in page.read_text(encoding="utf-8")
+def deja_en_ligne(page: Path, nouvelle: Path) -> bool:
+    """Verrou : la version en file est déjà celle en ligne (une refonte remplace une page différente)."""
+    return page.exists() and page.read_bytes() == nouvelle.read_bytes()
 
 
 def reporter(dossier: Path, e: dict, jour: date, raison: str) -> int:
@@ -96,7 +97,7 @@ def publier(jour: date) -> int:
     slug = e["slug"]
     page = BLOG / f"{slug}.html"
     image = BLOG / "assets" / "og" / f"{slug}.jpg"
-    if deja_en_ligne(page):
+    if deja_en_ligne(page, dossier / "page.html"):
         shutil.rmtree(dossier)
         print(f"{slug} est déjà en ligne : rien à faire (verrou).")
         sortie_github(publie="", file=str(len(elements())))

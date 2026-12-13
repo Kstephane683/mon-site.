@@ -34,14 +34,21 @@ def dater_source(source: Path, jour: str) -> None:
 def mettre_en_file(source: Path, jour: str, port: int) -> Path:
     meta, _ = lire_source(source)
     slug = meta["slug"]
-    if (BLOG / f"{slug}.html").exists() and "noindex" not in (BLOG / f"{slug}.html").read_text(encoding="utf-8"):
-        raise ValueError(f"{slug} est déjà publié : une mise à jour passe par construire.py, pas par la file")
+    publie = (BLOG / f"{slug}.html").exists() and "noindex" not in (BLOG / f"{slug}.html").read_text(encoding="utf-8")
+    if publie and not meta.get("refonte"):
+        raise ValueError(f"{slug} est déjà publié : une mise à jour passe par construire.py, pas par la file "
+                         "(ou « refonte »: true dans la source pour remplacer l'article à la même adresse)")
+    if publie:  # refonte : on garde l'ancienne version de côté le temps des contrôles
+        shutil.copy2(BLOG / f"{slug}.html", FILE.parent / f"_{slug}.avant-refonte.html")
     dater_source(source, jour)
     apercu = construire(source, apercu=True)
     og.generer(slug, port)
     resultats = controles.controler(slug, True, port)
     rouges = [f"{r['numero']}. {r['nom']} : {r['statut']}" for r in resultats if r["statut"] != "OK"]
     if rouges:
+        sauvegarde = FILE.parent / f"_{slug}.avant-refonte.html"
+        if sauvegarde.exists():  # refonte refusée : l'article en ligne reste intact
+            shutil.move(str(sauvegarde), apercu)
         raise ValueError("contrôles non verts, article non mis en file :\n  " + "\n  ".join(rouges))
     dossier = FILE / f"{jour}-{slug}"
     if dossier.exists():
@@ -50,7 +57,7 @@ def mettre_en_file(source: Path, jour: str, port: int) -> Path:
     shutil.move(str(BLOG / "assets" / "og" / f"{slug}.jpg"), dossier / "og.jpg")
     a, m, j = jour.split("-")
     entree = {
-        "slug": slug, "href": f"/blog/{slug}", "title": meta["h1"], "excerpt": meta["description"],
+        "slug": slug, "href": meta.get("adresse", f"/blog/{slug}"), "title": meta["h1"], "excerpt": meta["description"],
         "image": f"/blog/assets/og/{slug}.jpg", "image_alt": f"{meta['og_kicker']} : {meta['og_titre']}",
         "date": f"{j}/{m}/{a}", "date_iso": jour, "heure_utc": HEURE_UTC, "reading": meta["lecture"],
         "author": "K. Stéphane", "category": meta["categorie"], "fiche": meta.get("fiche"),
@@ -58,7 +65,11 @@ def mettre_en_file(source: Path, jour: str, port: int) -> Path:
         "controles": resultats,
     }
     (dossier / "entree.json").write_text(json.dumps(entree, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    apercu.unlink(missing_ok=True)
+    sauvegarde = FILE.parent / f"_{slug}.avant-refonte.html"
+    if sauvegarde.exists():  # refonte : l'ancienne version reste en ligne jusqu'au jour de parution
+        shutil.move(str(sauvegarde), apercu)
+    else:
+        apercu.unlink(missing_ok=True)
     return dossier
 
 
