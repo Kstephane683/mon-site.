@@ -55,6 +55,28 @@ def rendre_index() -> Path:
     return sortie
 
 
+def rendre_auteur() -> Path:
+    """Page auteur /blog/auteur/k-stephane (consigne blog 5, §5), régénérée à chaque publication."""
+    cfg = json.loads((BLOG / "_moteur" / "reglages.json").read_text(encoding="utf-8"))
+    articles = lire_articles()
+    e = lambda t: html.escape(str(t), quote=True)
+    liste = "".join(f'<li><a href="{e(href(a))}">{e(a["title"])}</a> <span class="note-exemple">· {e(a["date"])}</span></li>'
+                    for a in articles)
+    personne = {"@type": "Person", "name": cfg["auteur"]["nom"], "url": f"{SITE}/blog/auteur/k-stephane",
+                "jobTitle": cfg["auteur"]["titre"], "image": SITE + cfg["auteur"]["portrait"],
+                "sameAs": [cfg["auteur"]["linkedin"], cfg["auteur"]["linkedin_entreprise"]], "worksFor": {"@type": "Organization", "name": "ePerformance Pro", "url": SITE}}
+    graphe = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": personne,
+              "url": f"{SITE}/blog/auteur/k-stephane"}
+    page = (GABARITS / "auteur.html").read_text(encoding="utf-8")
+    for cle, val in {**habillage(), "ARTICLES": liste, "LINKEDIN": e(cfg["auteur"]["linkedin"]), "LINKEDIN_ENTREPRISE": e(cfg["auteur"]["linkedin_entreprise"]),
+                     "JSONLD": json.dumps(graphe, ensure_ascii=False).replace("</", "<\\/")}.items():
+        page = page.replace("{{" + cle + "}}", val)
+    sortie = BLOG / "auteur" / "k-stephane.html"
+    sortie.parent.mkdir(exist_ok=True)
+    sortie.write_text(page, encoding="utf-8")
+    return sortie
+
+
 def _bloc(loc: str, lastmod: str) -> str:
     return (f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n"
             f"    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n")

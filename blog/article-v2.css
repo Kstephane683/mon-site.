@@ -50,6 +50,11 @@
 .sources { font-size: .9rem; color: var(--muted); }
 .sources a { color: var(--muted); }
 
+/* Page auteur */
+.auteur-photo { margin: 0 0 1.5rem; }
+.auteur-photo img { display: block; width: 100%; max-width: 320px; height: auto; border-radius: var(--arrondi-bloc); }
+.auteur-articles li { margin: 6px 0; }
+
 /* ---------- Illustrations vivantes (ilx) ---------- */
 .ilx { margin: 2rem 0; border: 1px solid var(--border); border-radius: var(--arrondi-bloc); padding: 16px; background: var(--card); }
 .ilx svg { display: block; width: 100%; height: auto; max-width: 640px; margin: 0 auto; }

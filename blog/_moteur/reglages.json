@@ -8,8 +8,11 @@
   "cta_texte": "Calculez ce qu'un client peut vous coûter avant de payer votre prochaine campagne.",
   "auteur": {
     "nom": "K. Stéphane",
-    "url": "https://eperformance.pro/kstephane.html",
-    "linkedin": "https://www.linkedin.com/in/kstephane/"
+    "url": "https://eperformance.pro/blog/auteur/k-stephane",
+    "linkedin": "https://www.linkedin.com/in/kstephane",
+    "linkedin_entreprise": "https://www.linkedin.com/company/eperformance-pro",
+    "titre": "Fondateur et formateur Meta Ads",
+    "portrait": "/blog/assets/auteur/portrait-k-stephane-800.webp"
   },
   "marque": "ePerformance Pro",
   "og": {

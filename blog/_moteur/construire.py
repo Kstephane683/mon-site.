@@ -240,7 +240,7 @@ def construire(source: Path, apercu: bool, destination: Path | None = None) -> P
         "TITLE": meta["title"], "DESCRIPTION": meta["description"], "CANONICAL": canonique,
         "ROBOTS": "noindex,nofollow" if apercu else "index,follow,max-image-preview:large",
         "AUTHOR": cfg["auteur"]["nom"], "AUTHOR_URL": cfg["auteur"]["url"],
-        "AUTHOR_PATH": "/kstephane.html", "OG_TITLE": meta["h1"], "OG_IMAGE": image,
+        "AUTHOR_PATH": "/blog/auteur/k-stephane", "OG_TITLE": meta["h1"], "OG_IMAGE": image,
         "OG_IMAGE_ALT": f"{meta['og_kicker']} : {meta['og_titre']}", "DATE_PUB": meta["date_publication"],
         "DATE_MOD": meta["date_modification"], "DATE_FR": f"{d.day} {MOIS[d.month - 1]} {d.year}",
         "SLUG": slug, "INTENTION": meta["intention"], "CATEGORY": meta["categorie"], "H1": meta["h1"],

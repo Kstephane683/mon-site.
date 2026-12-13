@@ -102,6 +102,7 @@ def publier(jour: date) -> int:
     articles.append({k: e[k] for k in CHAMPS_INDEX})
     pages.ecrire_articles(articles)
     pages.rendre_index()
+    pages.rendre_auteur()
     pages.maj_sitemap()
     shutil.rmtree(dossier)
     url = f"{pages.SITE}/blog/{slug}"
