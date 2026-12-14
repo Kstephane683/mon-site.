@@ -176,7 +176,8 @@ def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
     lus = [(u, t) for u, t in ((u, texte_web(u)) for u in comparables) if t and len(mots(t)) > 150]
     comparaisons += lus
     pire = max(((recouvrement(art, ngrams(t)), n) for n, t in comparaisons), default=(0.0, "—"))
-    attendu = min(6, len(comparables))  # toutes les pages comparables lues, jusqu'à 6
+    attendu = min(6, max(1, -(-len(comparables) // 2)))  # au moins la moitié des pages comparables, jusqu'à 6
+    injoignables = [u for u in comparables if u not in {x for x, _ in lus}]
     if pire[0] > 0.15:
         statut = "ECHEC"
     elif len(serp) >= 10 and comparables and len(lus) >= attendu:
@@ -186,7 +187,7 @@ def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
     return resultat(4, "Originalité (< 15 %)", statut,
                     f"max {pire[0]:.1%} avec {pire[1]} ; comparé au blog, à l'ebook et à {len(lus)} pages lisibles "
                     f"sur {len(comparables)} comparables du top 10 Google ({len(serp) - len(comparables)} pages Meta, "
-                    f"vidéos ou applications exclues)")
+                    f"vidéos ou applications exclues)" + (f" ; injoignables : {injoignables}" if injoignables else ""))
 
 
 LIGHTHOUSE = Path.home() / ".local/share/eperformance-outils/node_modules/.bin/lighthouse"

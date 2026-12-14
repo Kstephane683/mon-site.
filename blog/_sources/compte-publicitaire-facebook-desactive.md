@@ -16,7 +16,18 @@
   "suivant": {"url": "/blog/erreurs-campagne-meta-ads.html", "titre": "Votre publicité Facebook ne marche pas ? 7 causes à vérifier avant de payer plus"},
   "og_kicker": "Compte publicitaire désactivé",
   "og_titre": "La cause, l'appel, et comment éviter la récidive",
-  "serp_top10": [],
+  "serp_top10": [
+    "https://fr-fr.facebook.com/business/help/1798922733589154",
+    "https://fr-fr.facebook.com/business/help/331993756945799",
+    "https://fr-fr.facebook.com/business/learn/video/fix-disabled-ad-account-payment-failure",
+    "https://odysem.com/recuperation-compte-facebook-desactive/",
+    "https://www.reddit.com/r/FacebookAds/comments/13gnx7e/my_facebook_ad_account_got_disabled_our_decision/?tl=fr",
+    "https://daniloduchesnes.com/blog/compte-publicitaire-facebook-desactive/",
+    "https://fr-fr.facebook.com/business/help/675406303122941",
+    "https://www.youtube.com/watch?v=ZhsxpG8bLeU",
+    "https://fr-fr.facebook.com/business/help/422289316306981",
+    "https://www.youtube.com/watch?v=fDLZCMFErks"
+  ],
   "sources": [
     {"id": "restreint", "titre": "Meta, Résoudre les problèmes de compte désactivé ou restreint", "url": "https://www.facebook.com/business/help/422289316306981"},
     {"id": "standards", "titre": "Meta, Présentation des Standards publicitaires", "url": "https://transparency.meta.com/fr-fr/policies/ad-standards/"},
