@@ -37,7 +37,7 @@
 ---
 
 :::verdict
-Un compte publicitaire Facebook désactivé se récupère seulement par la procédure officielle de Meta, depuis l'Accueil assistance business. Personne ne peut le « débloquer » contre paiement. Identifiez d'abord la cause, sinon le blocage revient.
+Un compte publicitaire Facebook désactivé se traite par la procédure officielle de Meta, depuis l'Accueil assistance business. Méfiez-vous des « débloqueurs » payants. Identifiez d'abord la cause, sinon le blocage risque de revenir.
 :::
 
 :::cta haut
@@ -83,13 +83,13 @@ Seul un administrateur du compte peut demander un examen. Si vous n'êtes pas ad
 
 ## Ce qu'il ne faut jamais faire
 
-- **Payer un service de « déblocage ».** Les seules portes de sortie sont celles que Meta affiche dans votre compte. Un prestataire qui promet de débloquer votre compte vous demande en général vos accès, ce qui met en danger tout votre compte business.
+- **Payer un service de « déblocage ».** Les pages d'aide de Meta décrivent une seule voie : les étapes affichées dans votre compte. Confier vos accès à un tiers qui promet de débloquer le compte met en danger tout votre compte business.
 - **Créer un compte pour contourner le blocage.** Meta indique qu'il surveille le comportement des annonceurs, pas seulement chaque publicité ([Meta, Standards publicitaires](https://transparency.meta.com/fr-fr/policies/ad-standards/)). Recommencer à l'identique ailleurs, c'est reproduire la cause.
-- **Laisser traîner.** Meta précise qu'un compte désactivé pour infraction qui reste inéligible à la réactivation pendant 6 mois ne peut plus être réactivé, et que le solde prépayé non utilisé peut être perdu ([Meta, compte désactivé ou restreint](https://www.facebook.com/business/help/422289316306981)).
+- **Laisser traîner.** Meta précise qu'un compte désactivé pour infraction qui reste inéligible à la réactivation pendant 6 mois ne peut plus être réactivé, que le solde prépayé non utilisé peut être perdu, et qu'il peut, dans certaines situations, désactiver un compte définitivement avant ce délai ([Meta, compte désactivé ou restreint](https://www.facebook.com/business/help/422289316306981)).
 
 ## Éviter la récidive
 
-Une fois le compte rétabli, supprimez la cause, sinon le blocage revient.
+Une fois le compte rétabli, supprimez la cause, sinon le blocage risque de revenir.
 
 - **Paiement stable** : un moyen de paiement accepté dans votre pays, activé pour les achats en ligne, et approvisionné avant le seuil de facturation.
 - **Compte sécurisé** : double authentification activée pour chaque personne qui a accès au compte.
@@ -101,7 +101,7 @@ Si vos publicités tournent à nouveau mais ne vendent pas, voyez [les sept caus
 ? Comment réactiver mon compte publicitaire Facebook ?
 Sur un ordinateur, ouvrez l'Accueil assistance business de Meta, sélectionnez le compte dans « Vue d'ensemble du compte », puis suivez les étapes de « Ce que vous pouvez faire » : vérification d'identité, sécurisation ou demande d'examen ([Meta, compte désactivé ou restreint](https://www.facebook.com/business/help/422289316306981)).
 ? Combien de temps prend un appel ?
-Meta n'annonce pas de délai pour l'examen d'un compte. Pour une publicité, l'examen automatique se termine généralement dans les 24 heures, parfois plus ([Meta, Standards publicitaires](https://transparency.meta.com/fr-fr/policies/ad-standards/)).
+Les pages d'aide consultées n'annoncent pas de délai pour l'examen d'un compte. Pour une publicité, l'examen automatique se termine généralement dans les 24 heures, parfois plus ([Meta, Standards publicitaires](https://transparency.meta.com/fr-fr/policies/ad-standards/)).
 ? Puis-je créer un nouveau compte publicitaire ?
 Mieux vaut d'abord régler le compte bloqué. Un nouveau compte qui reproduit la même cause risque le même sort, puisque Meta surveille le comportement des annonceurs et pas seulement chaque publicité.
 :::
@@ -109,7 +109,7 @@ Mieux vaut d'abord régler le compte bloqué. Un nouveau compte qui reproduit la
 :::retenir
 - Publicité rejetée, compte restreint, compte désactivé : trois situations, trois réponses.
 - La cause se lit dans l'Accueil assistance business, section « Ce que vous pouvez faire ».
-- Seul un admin du compte peut demander un examen ; aucun service payant ne débloque un compte.
+- Seul un admin du compte peut demander un examen ; ne confiez pas vos accès à un « débloqueur ».
 - Réglez la cause (paiement, sécurité, règles) pour éviter la récidive.
 :::
 

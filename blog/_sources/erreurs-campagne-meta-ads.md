@@ -43,7 +43,7 @@
 ---
 
 :::verdict
-Si votre publicité Facebook ne marche pas mais attire des clics, le problème est rarement la pub elle-même : c'est souvent l'offre, la page ou la réponse aux messages. Vérifiez ces sept causes, dans l'ordre, avant d'augmenter le budget.
+Si votre publicité Facebook ne marche pas mais attire des clics, le problème n'est pas forcément la pub : il peut venir de l'offre, de la page ou de la réponse aux messages. Vérifiez ces sept causes, dans l'ordre, avant d'augmenter le budget.
 :::
 
 :::cta haut
@@ -62,24 +62,24 @@ Regardez la colonne « Diffusion » à chaque niveau. Une publicité refusée, u
 
 ## Cause 2 : la campagne vise le mauvais objectif
 
-Meta optimise pour l'objectif que vous choisissez. Le Gestionnaire de publicités en propose six, de « Notoriété » à « Ventes » ([Meta, objectifs publicitaires](https://www.facebook.com/business/help/1438417719786914)). Une campagne « Engagement » vous apporte des réactions et des messages ; elle ne cherche pas des acheteurs.
+Meta cherche le résultat correspondant à l'objectif que vous choisissez. Le Gestionnaire de publicités en propose six, de « Notoriété » à « Ventes » ([Meta, objectifs publicitaires](https://www.facebook.com/business/help/1438417719786914)). Selon Meta, « Engagement » cherche les personnes les plus susceptibles d'interagir, de vous envoyer un message ou de faire une action sur votre publicité ou votre Page ; « Ventes » cherche celles qui sont les plus susceptibles d'acheter.
 
-Si votre but est de vendre, l'objectif doit le dire. Sinon, Meta trouve exactement ce que vous lui avez demandé, et ce n'est pas des ventes.
+Si votre but est de vendre, vérifiez que l'objectif choisi correspond bien au résultat que vous comptez : un message n'est pas encore une vente.
 
 ## Cause 3 : la publicité attire les mauvaises personnes
 
-Meta ne montre pas forcément la publicité qui paie le plus : il retient celle qui a la plus grande valeur totale, qui tient compte de la qualité de la publicité et de la probabilité que la personne agisse ([Meta, enchères](https://www.facebook.com/business/help/430291176997542)).
+Meta ne montre pas forcément la publicité qui paie le plus : il retient celle qui a la plus grande valeur totale, sous réserve d'un prix plancher, qui tient compte de la qualité de la publicité et de la probabilité estimée que la personne agisse ([Meta, enchères](https://www.facebook.com/business/help/430291176997542)).
 
 Une image qui plaît à tout le monde attire des clics de curieux. Une publicité qui dit clairement ce que vous vendez, à qui et à quel prix, attire moins de clics, mais de meilleurs.
 
 ## Cause 4 : la page ou WhatsApp perd les gens après le clic
 
-C'est la cause que les listes techniques oublient. La publicité a fait son travail : la personne a cliqué, a écrit. La vente se perd ensuite.
+C'est la cause que les listes techniques en tête des résultats abordent peu. Ici, la publicité a fait son travail : la personne a cliqué, a écrit. La vente se perd ensuite.
 
 - **Sur une page** : trop lente sur téléphone, prix introuvable, bouton d'achat caché.
 - **Sur WhatsApp** : réponse qui arrive des heures plus tard, prix donné sans explication, aucune relance.
 
-Comptez combien de messages reçoivent une réponse dans l'heure, et combien de conversations se terminent par une vente. C'est souvent là que se trouve la fuite.
+Comptez combien de messages reçoivent une réponse dans l'heure, et combien de conversations se terminent par une vente. Vous saurez ainsi si la fuite est là.
 
 :::illustration
 :::
@@ -93,7 +93,7 @@ Aucun réglage ne compense une offre que les gens ne comprennent pas ou ne veule
 
 ## Cause 6 : vous jugez sur les clics, pas sur les ventes
 
-Un coût par clic bas ne dit rien de l'argent qui revient. Le seul chiffre qui tranche est votre coût par client : la dépense divisée par les ventes réellement encaissées, comparée à votre marge. Si vos ventes se font sur WhatsApp ou au téléphone, Meta ne peut pas les compter à votre place : notez chaque vente et la publicité qui l'a amenée.
+Un coût par clic bas ne dit rien de l'argent qui revient. Le seul chiffre qui tranche est votre coût par client : la dépense divisée par les ventes réellement encaissées, comparée à votre marge. Si vos ventes se font sur WhatsApp ou au téléphone sans suivi, le Gestionnaire de publicités ne les voit pas : notez chaque vente et la publicité qui l'a amenée.
 
 Pour fixer ce que vous pouvez payer par client, voyez [le prix d'une publicité Facebook calculé à partir de votre marge](/blog/prix-publicite-facebook).
 
@@ -101,7 +101,7 @@ Pour fixer ce que vous pouvez payer par client, voyez [le prix d'une publicité 
 
 Une campagne neuve passe par une phase d'apprentissage. Elle en sort le plus souvent après environ 50 résultats dans la semaine qui suit la dernière modification importante, et une modification pendant cette phase relance l'apprentissage ([Meta, phase d'apprentissage](https://www.facebook.com/business/help/112167992830700)).
 
-Un budget trop faible pour obtenir ces résultats laisse la campagne instable. À l'inverse, augmenter fortement le budget d'une campagne qui ne vend pas, c'est payer plus pour le même problème. Si vous fixez un objectif de coût par résultat, Meta demande un budget quotidien d'au moins cinq fois cet objectif ([Meta, budgets minimaux](https://www.facebook.com/business/help/203183363050448)).
+Un budget trop faible pour obtenir ces résultats risque de laisser la campagne longtemps dans cette phase, où ses résultats sont moins stables. À l'inverse, augmenter fortement le budget d'une campagne qui ne vend pas, c'est payer plus pour le même problème. Si vous fixez un objectif de coût par résultat, Meta demande un budget quotidien d'au moins cinq fois cet objectif ([Meta, budgets minimaux](https://www.facebook.com/business/help/203183363050448)).
 
 ## Dans quel ordre vérifier
 
@@ -120,7 +120,7 @@ Avant de relancer une campagne, relisez aussi [les conditions à remplir avant d
 
 :::faq
 ? Pourquoi ma publicité Facebook ne fonctionne pas ?
-Le plus souvent, elle fonctionne mais vise le mauvais résultat, ou la vente se perd après le clic : page lente, réponse tardive sur WhatsApp, offre peu claire. Vérifiez d'abord qu'elle diffuse, puis suivez l'ordre de cet article.
+Elle peut diffuser normalement mais viser un autre résultat que la vente, ou perdre la vente après le clic : page lente, réponse tardive sur WhatsApp, offre peu claire. Vérifiez d'abord qu'elle diffuse, puis suivez l'ordre de cet article.
 ? Combien de temps attendre avant de juger une publicité ?
 Laissez-la sortir de la phase d'apprentissage : Meta indique qu'un ensemble de publicités en sort le plus souvent après environ 50 résultats dans la semaine qui suit la dernière modification importante ([Meta, phase d'apprentissage](https://www.facebook.com/business/help/112167992830700)). Évitez de la modifier pendant ce temps.
 ? Faut-il augmenter le budget si la publicité ne vend pas ?
@@ -129,7 +129,7 @@ Non, pas avant d'avoir trouvé la cause. Plus de budget sur une campagne qui per
 
 :::retenir
 - Vérifiez d'abord que la publicité diffuse et vise un objectif de vente.
-- La vente se perd souvent après le clic : réponse lente, prix flou, aucune relance.
+- La vente peut se perdre après le clic : réponse lente, prix flou, aucune relance. Mesurez-le.
 - Jugez sur le coût par client, pas sur le coût par clic.
 - N'augmentez pas le budget tant que la cause n'est pas trouvée.
 :::

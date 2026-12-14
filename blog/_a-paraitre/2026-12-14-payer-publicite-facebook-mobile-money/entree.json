@@ -20,7 +20,7 @@
       "numero": 1,
       "nom": "Aucun contenu de leçon (D36)",
       "statut": "OK",
-      "detail": "recouvrement max 0.0% avec — (seuil 3 %, n-grammes de 6 mots)"
+      "detail": "recouvrement max 0.1% avec ia-lecon-02.html (seuil 3 %, n-grammes de 6 mots)"
     },
     {
       "numero": 2,
@@ -62,7 +62,7 @@
       "numero": 8,
       "nom": "Poids < 300 Ko, LCP mobile < 2,5 s",
       "statut": "OK",
-      "detail": "114 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 2.28 s (page en local 3.27 s × référence en ligne 2.42 s / référence en local 3.46 s)"
+      "detail": "115 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 1.86 s (page en local 3.17 s × référence en ligne 1.94 s / référence en local 3.31 s)"
     },
     {
       "numero": 9,
@@ -74,7 +74,7 @@
       "numero": 10,
       "nom": "Premier écran 390 px : titre, verdict, bouton",
       "statut": "OK",
-      "detail": "limite visible 556 px (bannière de consentement comprise) ; bas du titre 225, du verdict 443, du bouton 511 ; verdict 40 mots ; capture : blog/_moteur/rapports/payer-publicite-facebook-mobile-money-390.png"
+      "detail": "limite visible 556 px (bannière de consentement comprise) ; bas du titre 225, du verdict 419, du bouton 486 ; verdict 35 mots ; capture : blog/_moteur/rapports/payer-publicite-facebook-mobile-money-390.png"
     }
   ]
 }
