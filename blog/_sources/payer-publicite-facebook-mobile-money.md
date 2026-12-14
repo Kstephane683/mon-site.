@@ -6,13 +6,13 @@
   "categorie": "Blocage",
   "h1": "Payer une publicité Facebook avec Mobile Money : ce qui passe vraiment en 2026",
   "title": "Publicité Facebook, payer en Mobile Money · ePerformance Pro",
-  "description": "Carte refusée par Meta ? Ce que Meta accepte vraiment, comment payer vos publicités avec votre Mobile Money, et l'erreur qui met vos pubs en pause.",
+  "description": "Orange, MTN, Moov ou Wave : où trouver le Mobile Money dans votre compte publicitaire Meta, que faire s'il n'apparaît pas, et éviter le refus.",
   "mot_cle": "payer publicité facebook mobile money",
   "mots_cles_secondaires": ["carte refusée facebook ads", "moyen de paiement meta ads", "recharger compte publicitaire", "ajouter de l'argent compte publicitaire"],
   "date_publication": "2026-12-14",
   "date_modification": "2026-12-14",
   "lecture": "6 min de lecture",
-  "illustration": "trajet-argent",
+  "illustration": "ajouter-des-fonds-mobile-money",
   "suivant": {"url": "/blog/prix-publicite-facebook", "titre": "Prix d'une publicité Facebook : combien payer pour obtenir un client, pas des clics"},
   "anciennes_adresses": ["/articles/paiement-mobile-money/"],
   "og_kicker": "Payer une publicité Facebook",
@@ -40,26 +40,50 @@
 ---
 
 :::verdict
-En Côte d'Ivoire et au Sénégal, Meta cite des cartes Visa, Mastercard, American Express et PayPal, pas le Mobile Money. Votre Mobile Money peut en revanche alimenter une carte. Le piège : le paiement refusé.
+Oui, vous pouvez payer une publicité Facebook avec Mobile Money : dans « Ajouter des fonds », Meta propose Orange, MTN, Moov Africa et Wave sur des comptes en Côte d'Ivoire. Sinon, alimentez une carte avec votre Mobile Money.
 :::
 
 :::cta haut
 :::
 
-Un paiement refusé ne coûte pas seulement du temps : il met vos publicités en pause. Voici ce que Meta accepte vraiment, comment payer une publicité Facebook avec l'argent de votre Mobile Money, et les vérifications qui évitent le blocage.
+Un paiement refusé ne coûte pas seulement du temps : il met vos publicités en pause. Voici où trouver le Mobile Money dans votre compte publicitaire, que faire s'il n'y est pas, et les vérifications qui évitent le blocage.
 
 :::sommaire
 :::
 
-## Le Mobile Money n'apparaît pas dans la liste officielle de Meta
+## Le Mobile Money apparaît dans « Ajouter des fonds »
 
-Pour la Côte d'Ivoire comme pour le Sénégal, la page officielle de Meta cite les mêmes moyens : les cartes de crédit ou de débit co-marquées, « notamment » Visa, Mastercard et American Express (dans les devises qu'elle accepte), et PayPal ([Meta, options de paiement](https://www.facebook.com/business/help/212763688755026)). Aucun service de Mobile Money n'y figure. Meta prévient aussi qu'un autre moyen de paiement peut être disponible selon la devise de votre compte : la liste n'est donc pas forcément complète.
+Quand vous ajoutez des fonds disponibles à votre compte publicitaire, Meta propose désormais « Mobile Money » à côté de la carte de débit ou de crédit, avec les logos Orange, MTN, Moov Africa et Wave. Nous l'avons constaté le 14 décembre 2026 sur un compte publicitaire en Côte d'Ivoire, réglé en franc CFA ([capture de l'écran Meta](/blog/assets/payer-mobile-money-ajouter-des-fonds.webp)).
 
-Le Cameroun, le Burkina Faso, le Togo et le Bénin n'ont pas de rubrique propre sur cette page. Meta précise que les moyens proposés dépendent du pays et de la devise de votre compte publicitaire : la liste qui fait foi est celle qui s'affiche dans « Facturation et paiements » au moment d'ajouter un moyen de paiement.
+:::illustration
+:::
 
-Meta accepte pourtant certains portefeuilles mobiles ailleurs : sa liste des paiements manuels cite par exemple M-Pesa au Kenya et en Tanzanie ([Meta, paiements par fonds disponibles](https://www.facebook.com/business/help/311330675698510)). Au 13 décembre 2026, aucun portefeuille en franc CFA n'y figure. Un article de presse de juillet 2026 annonce un paiement par Mobile Money « pour certains annonceurs » ([Hi-Tech Afrique](https://hi-techafriquetv.net/article/328/publicite-facebook---le-paiement-par-mobile-money-desormais-disponible-pour-certains-annonceurs/1)), sans confirmation sur les pages d'aide de Meta à ce jour. Si cette option apparaît dans votre compte, c'est la plus simple ; sinon, ne comptez pas dessus.
+Les fonds disponibles fonctionnent à l'avance : vous ajoutez un solde, et Meta le déduit à mesure que vos publicités sont diffusées ([Meta, facturation](https://www.facebook.com/business/help/716180208457684)).
 
-Conséquence : dans la plupart des cas, pour payer avec l'argent de votre Mobile Money, il faut passer par une carte Visa ou Mastercard.
+Les pages d'aide de Meta ne suivent pas encore. Au 14 décembre 2026, la page des options de paiement cite pour la Côte d'Ivoire et le Sénégal des cartes co-marquées, « notamment » Visa, Mastercard et American Express, et PayPal ([Meta, options de paiement](https://www.facebook.com/business/help/212763688755026)) ; la liste des paiements par fonds disponibles ne cite aucun portefeuille en franc CFA ([Meta, paiements par fonds disponibles](https://www.facebook.com/business/help/311330675698510)). Meta prévient lui-même qu'un autre moyen peut être disponible selon la devise de votre compte. Un article de presse de juillet 2026 annonçait ce paiement « pour certains annonceurs » ([Hi-Tech Afrique](https://hi-techafriquetv.net/article/328/publicite-facebook---le-paiement-par-mobile-money-desormais-disponible-pour-certains-annonceurs/1)).
+
+Conséquence : la liste qui fait foi est celle de votre compte, pas celle d'un article. Nous ne savons pas encore si l'option s'affiche pour tous les comptes ni dans tous les pays de la zone franc CFA.
+
+## Ajouter des fonds avec votre Mobile Money
+
+- **D'abord**, ouvrez « Facturation et paiements » dans votre compte publicitaire, puis « Ajouter des fonds ».
+- **Ensuite**, choisissez le montant. Meta affiche le montant maximum que vous pouvez ajouter pour le moment.
+- **Enfin**, dans « Ajouter un moyen de paiement », sélectionnez « Mobile Money », puis « Suivant », et suivez les étapes affichées.
+
+Surveillez ensuite votre solde : vos publicités consomment ces fonds au fil de la diffusion. Rechargez avant d'arriver à zéro, pas après.
+
+## Si l'option n'apparaît pas : passer par une carte
+
+Si « Mobile Money » ne s'affiche pas dans votre compte, utilisez une carte Visa ou Mastercard que vous approvisionnez depuis votre Mobile Money. Renseignez-vous auprès de votre banque ou de votre opérateur sur les cartes qu'ils proposent.
+
+Avant d'en choisir une, vérifiez quatre points :
+
+- **Paiements en ligne autorisés**, et paiements à l'étranger si votre banque les distingue : demandez-le à votre banque.
+- **Code de sécurité présent** au dos ou sur le devant de la carte.
+- **Frais réels** : frais de recharge depuis le Mobile Money et frais de conversion de devise, à demander par écrit.
+- **Plafond** : il doit couvrir votre budget publicitaire du mois.
+
+PayPal est une autre possibilité listée par Meta, dans l'une des devises acceptées par PayPal ([Meta, options de paiement](https://www.facebook.com/business/help/212763688755026)). Vérifiez qu'il apparaît bien dans votre compte publicitaire.
 
 ## Pourquoi votre carte est refusée, et ce n'est pas toujours votre banque
 
@@ -71,22 +95,6 @@ Meta liste les vérifications à faire avant d'ajouter un moyen de paiement ([Me
 - **Vous ne recevez pas le code de confirmation** : le moyen de paiement doit être associé à un numéro de téléphone sur lequel vous recevez un mot de passe à usage unique.
 - **La carte est déjà liée à plusieurs comptes publicitaires** : Meta peut limiter ce nombre pour protéger les comptes.
 
-## Payer avec votre Mobile Money : passer par une carte
-
-Si vous n'avez pas de carte bancaire classique, la solution consiste à utiliser une carte Visa ou Mastercard que vous approvisionnez depuis votre Mobile Money. Renseignez-vous auprès de votre banque ou de votre opérateur Mobile Money sur les cartes qu'ils proposent.
-
-Avant d'en choisir une, vérifiez quatre points :
-
-- **Paiements en ligne autorisés**, et paiements à l'étranger si votre banque les distingue : demandez-le à votre banque.
-- **Code de sécurité présent** au dos ou sur le devant de la carte.
-- **Frais réels** : frais de recharge depuis le Mobile Money et frais de conversion de devise, à demander par écrit.
-- **Plafond** : il doit couvrir votre budget publicitaire du mois.
-
-PayPal est une autre possibilité listée par Meta, dans l'une des devises acceptées par PayPal ([Meta, options de paiement](https://www.facebook.com/business/help/212763688755026)). Vérifiez qu'il apparaît bien dans votre compte publicitaire.
-
-:::illustration
-:::
-
 :::cta milieu
 :::
 
@@ -97,7 +105,7 @@ Meta propose deux façons de payer ([Meta, facturation](https://www.facebook.com
 - **La facturation automatique** : votre moyen de paiement est débité quand vous atteignez votre seuil de facturation, ou à la date de facturation mensuelle.
 - **Les fonds disponibles** : vous ajoutez un solde à l'avance, et Meta le débite chaque jour.
 
-Avec une carte rechargée depuis votre Mobile Money, le risque est d'avoir un solde de carte trop bas le jour où Meta débite. Rechargez la carte avant le seuil, pas après le refus.
+Avec des fonds disponibles, vos publicités s'arrêtent de consommer quand le solde est vide. Avec une carte rechargée depuis votre Mobile Money, le risque est un solde de carte trop bas le jour où Meta débite : rechargez avant le seuil, pas après le refus.
 
 ## Ce qu'il ne faut jamais faire
 
@@ -109,7 +117,7 @@ Si un paiement échoue malgré tout, vos publicités sont mises en pause et votr
 
 ## Le vrai coût : les frais s'ajoutent au prix d'un client
 
-Les frais de recharge et de conversion ne figurent nulle part dans le Gestionnaire de publicités, mais vous les payez. Ajoutez-les à votre dépense quand vous calculez [ce que vous pouvez payer pour un client](/blog/prix-publicite-facebook). Si vos campagnes tournent déjà sans résultat, vérifiez aussi [les erreurs de pilotage les plus courantes](/blog/erreurs-campagne-meta-ads.html).
+Les éventuels frais de votre opérateur, de recharge ou de conversion ne figurent pas dans vos résultats de campagne, mais vous les payez. Ajoutez-les à votre dépense quand vous calculez [ce que vous pouvez payer pour un client](/blog/prix-publicite-facebook). Si vos campagnes tournent déjà sans résultat, vérifiez aussi [les erreurs de pilotage les plus courantes](/blog/erreurs-campagne-meta-ads.html).
 
 :::faq
 ? Comment ajouter de l'argent à mon compte publicitaire ?
@@ -117,15 +125,16 @@ Selon les options proposées pour votre compte, vous ajoutez des fonds disponibl
 ? Pourquoi Facebook refuse ma carte ?
 Vérifiez les points que Meta demande de contrôler : paiements en ligne activés, code de sécurité présent, code de confirmation reçu sur votre téléphone, moyen accepté dans votre pays, carte non liée à trop de comptes publicitaires ([Meta, échec de paiement](https://www.facebook.com/business/help/268196136699959)).
 ? Peut-on payer ses publicités Facebook avec Orange Money ou Wave ?
-Pas directement, sauf si l'option apparaît dans votre compte : pour la Côte d'Ivoire et le Sénégal, la page de Meta cite des cartes Visa, Mastercard, American Express et PayPal, et aucun Mobile Money. Votre Mobile Money peut en revanche alimenter une carte Visa ou Mastercard qui, elle, paie Meta.
+Oui, si l'option apparaît dans votre compte : dans « Ajouter des fonds », Meta propose « Mobile Money » avec Orange, MTN, Moov Africa et Wave, constaté sur un compte en Côte d'Ivoire le 14 décembre 2026 ([capture de l'écran Meta](/blog/assets/payer-mobile-money-ajouter-des-fonds.webp)). Sinon, votre Mobile Money peut alimenter une carte Visa ou Mastercard qui, elle, paie Meta.
 ? Que se passe-t-il si un paiement échoue ?
 Vos publicités sont mises en pause et le compte publicitaire est désactivé jusqu'au règlement du montant dû. Meta ne facture rien de plus en attendant ; ajoutez un moyen de paiement valide ou des fonds pour relancer la diffusion.
 :::
 
 :::retenir
-- La page de Meta ne cite aucun Mobile Money pour la Côte d'Ivoire et le Sénégal : passez en général par une carte Visa ou Mastercard alimentée depuis votre Mobile Money.
-- Avant de payer, vérifiez paiements en ligne, code de sécurité, téléphone pour le code SMS et plafond.
-- Rechargez la carte avant le seuil de facturation, pas après un refus.
+- Regardez d'abord dans « Ajouter des fonds » : Meta y propose le Mobile Money sur des comptes en Côte d'Ivoire.
+- S'il n'y est pas, passez par une carte Visa ou Mastercard alimentée depuis votre Mobile Money.
+- Avec une carte, vérifiez paiements en ligne, code de sécurité, téléphone pour le code de confirmation et plafond.
+- Rechargez avant d'arriver à zéro ou au seuil de facturation, pas après un refus.
 - Ajoutez les frais de recharge et de change à votre coût par client.
 :::
 
