@@ -311,11 +311,11 @@
   var sujet = (new URLSearchParams(window.location.search).get('sujet') || '').toLowerCase();
   if (fSubject && (sujet === 'entreprise' || sujet === 'devis')) fSubject.value = 'Formation en entreprise / devis';
 
-  var tsState = 'idle', tsToken = '';
+  var tsState = 'idle', tsProof = '';
   if (cfg.turnstileSiteKey && tsMount) {
     if (tsFallback) tsFallback.style.display = 'none';
-    window.epOnTurnstileSuccess = function (tok) { tsToken = tok; tsState = 'ok'; };
-    window.epOnTurnstileExpired = function () { tsToken = ''; tsState = 'idle'; };
+    window.epOnTurnstileSuccess = function (tok) { tsProof = tok; tsState = 'ok'; };
+    window.epOnTurnstileExpired = function () { tsProof = ''; tsState = 'idle'; };
     var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     tsMount.innerHTML = '<div class="cf-turnstile" data-sitekey="' + esc(cfg.turnstileSiteKey) + '" data-callback="epOnTurnstileSuccess" data-expired-callback="epOnTurnstileExpired" data-theme="' + theme + '"></div>';
     var sc = document.createElement('script');
@@ -329,7 +329,7 @@
       tsBox.innerHTML = '<span class="spinner"></span>';
       tsLabel.textContent = 'Vérification en cours...';
       setTimeout(function () {
-        tsState = 'ok'; tsToken = 'local-preview-verified';
+        tsState = 'ok'; tsProof = 'ok-preview';
         tsBox.classList.add('ok'); tsBox.textContent = 'OK';
         tsLabel.textContent = 'Vérification validée (Cloudflare Turnstile)';
       }, 350);
@@ -358,7 +358,7 @@
       form.reset(); form.style.display = 'flex'; okBox.style.display = 'none';
       if (errBox) errBox.style.display = 'none';
       if (!cfg.turnstileSiteKey && tsBox && tsLabel) {
-        tsState = 'idle'; tsToken = ''; tsBox.classList.remove('ok'); tsBox.textContent = '';
+        tsState = 'idle'; tsProof = ''; tsBox.classList.remove('ok'); tsBox.textContent = '';
         tsLabel.textContent = 'Confirmer que vous êtes humain';
       }
     });
@@ -367,7 +367,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (errBox) errBox.style.display = 'none';
-    var d = { subject: fSubject.value, name: fName.value.trim(), email: fEmail.value.trim(), org: fOrg.value.trim(), message: fMsg.value.trim(), turnstileToken: tsToken };
+    var d = { subject: fSubject.value, name: fName.value.trim(), email: fEmail.value.trim(), org: fOrg.value.trim(), message: fMsg.value.trim(), turnstileToken: tsProof };
     if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || d.message.length < 10) return showErr('Veuillez renseigner votre nom, un e-mail valide et votre message (10 caractères minimum).');
     if (tsState !== 'ok') return showErr('Veuillez valider la vérification Cloudflare Turnstile avant l\'envoi.');
     if (cfg.endpoint) {
