@@ -21,6 +21,8 @@ def exclusions() -> list[str]:
 
 def publie(chemin: pathlib.Path, exclus: list[str]) -> bool:
     rel = chemin.relative_to(RACINE)
+    if rel.as_posix() == "_redirects":
+        return True
     if any(p.startswith((".", "_")) for p in rel.parts):
         return False
     texte = rel.as_posix()
