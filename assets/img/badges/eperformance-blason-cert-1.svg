@@ -1,0 +1,37 @@
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blason Pro OPÉRATEUR META ADS">
+            <g style="">
+              
+            <defs>
+              <clipPath id="bp1_cert">
+                <path d="M68,36 H532 V336 C532,462 428,534 300,568 C172,534 68,462 68,336 Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#bp1_cert)">
+              <!-- Bandeau supérieur plein couleur de palier -->
+              <rect x="60" y="30" width="480" height="92" fill="#5F7394"/>
+              <!-- Zone centrale IVOIRE -->
+              <rect x="60" y="122" width="480" height="252" fill="#f7f5f0"/>
+              <!-- Zone basse NOIR MAT -->
+              <rect x="60" y="374" width="480" height="210" fill="#08080c"/>
+              <!-- Ruban traversant couleur de palier -->
+              <rect x="60" y="374" width="480" height="58" fill="#5F7394"/>
+            </g>
+            <!-- Bordure extérieure franche -->
+            <path d="M68,36 H532 V336 C532,462 428,534 300,568 C172,534 68,462 68,336 Z" fill="none" stroke="#8FA2C2" stroke-width="14" stroke-linejoin="miter"/>
+            
+            <!-- Texte bandeau haut -->
+            <text x="300" y="88" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans,sans-serif" font-size="22" font-weight="800" letter-spacing="3.2">CERTIFICATION · NIVEAU 1</text>
+            <!-- Poinçon marque -->
+            <text x="300" y="176" text-anchor="middle" fill="#856B37" font-family="Cormorant Garamond,Georgia,serif" font-size="30" font-weight="700" letter-spacing="1.5">eP · ePerformance Academy</text>
+            <line x1="176" y1="196" x2="424" y2="196" stroke="#C9A96E" stroke-width="2.5"/>
+            <!-- Titre massif du grade -->
+            <text x="300" y="274" text-anchor="middle" fill="#08080c" font-family="DM Sans,sans-serif" font-size="50" font-weight="800" letter-spacing="1">OPÉRATEUR</text>
+               <text x="300" y="328" text-anchor="middle" fill="#08080c" font-family="DM Sans,sans-serif" font-size="46" font-weight="800" letter-spacing="1">META ADS</text>
+            <!-- Ruban META ADS 360 -->
+            <text x="300" y="412" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans,sans-serif" font-size="24" font-weight="800" letter-spacing="4">META ADS 360</text>
+            <!-- Repères losanges nets -->
+            <polygon points="300,466 316,482 300,498 284,482" fill="#8FA2C2"/>
+          
+            </g>
+            
+          </svg>
