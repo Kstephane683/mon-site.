@@ -1,358 +1,144 @@
 <!DOCTYPE html>
-
-<html class="no-js" data-theme="light" lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<script>
-(function(){try{var t=localStorage.getItem('eperf-theme');
-if(t!=='dark'&&t!=='light'){t='light';}
-document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-<title>K. Stéphane, fondateur d’ePerformance | Acquisition digitale</title>
-<meta content="K. Stéphane, fondateur d’ePerformance : diagnostic, publicité Meta, sites et formation pour entrepreneurs en Côte d’Ivoire et à distance." name="description"/>
-<meta content="index,follow,max-image-preview:large" name="robots"/>
-<link href="https://eperformance.pro/kstephane.html" rel="canonical"/>
-<meta content="#fdfcfa" name="theme-color"/>
-<meta content="K. Stéphane" name="author"/>
-<!-- Icônes -->
-<link href="assets/img/favicon-32.png" rel="icon" sizes="32x32"/>
-<link href="assets/img/favicon-16.png" rel="icon" sizes="16x16"/>
-<link href="assets/img/icon-192.png" rel="apple-touch-icon"/>
-<!-- Open Graph -->
-<meta content="website" property="og:type"/>
-<meta content="ePerformance" property="og:site_name"/>
-<meta content="fr_CI" property="og:locale"/>
-<meta content="K. Stéphane, fondateur d’ePerformance | Acquisition digitale" property="og:title"/>
-<meta content="K. Stéphane, fondateur d’ePerformance : diagnostic, publicité Meta, sites et formation pour entrepreneurs en Côte d’Ivoire et à distance." property="og:description"/>
-<meta content="https://eperformance.pro/kstephane.html" property="og:url"/>
-<meta content="https://eperformance.pro/assets/img/og-kstephane.jpg" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="630" property="og:image:height"/>
-<meta content="K. Stéphane, fondateur d’ePerformance" property="og:image:alt"/>
-<!-- Twitter -->
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="K. Stéphane, fondateur d’ePerformance | Acquisition digitale" name="twitter:title"/>
-<meta content="K. Stéphane, fondateur d’ePerformance : diagnostic, publicité Meta, sites et formation pour entrepreneurs en Côte d’Ivoire et à distance." name="twitter:description"/>
-<meta content="https://eperformance.pro/assets/img/og-kstephane.jpg" name="twitter:image"/>
-<meta content="@eperformancepro" name="twitter:creator"/>
-<!-- Polices : préconnexion, préchargement des deux polices critiques,
-       puis chargement non bloquant de la feuille complète -->
-<!-- Polices : auto-hébergées, déclarées dans eperf.css.
-       On précharge les deux graisses du premier écran pour que le
-       texte soit peint dans la bonne police dès le premier rendu. -->
-<link as="font" crossorigin="" href="assets/fonts/cormorant-garamond-700.woff2" rel="preload" type="font/woff2"/>
-<link as="font" crossorigin="" href="assets/fonts/dm-sans-400.woff2" rel="preload" type="font/woff2"/>
-<!-- Design system : une seule feuille externe pour tout le site. -->
-<link href="assets/css/eperf.css" rel="stylesheet"/>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://eperformance.pro/#organization",
-      "name": "ePerformance",
-      "alternateName": "ePerformance par K. Stéphane",
-      "url": "https://eperformance.pro",
-      "email": "bonjour@eperformance.pro",
-      "telephone": "+2250151170666",
-      "founder": {
-        "@type": "Person",
-        "@id": "https://eperformance.pro/#founder",
-        "name": "K. Stéphane",
-        "jobTitle": "Fondateur, stratège acquisition",
-        "url": "https://eperformance.pro/kstephane.html"
-      },
-      "areaServed": [
-        {
-          "@type": "Country",
-          "name": "Côte d'Ivoire"
-        },
-        {
-          "@type": "Country",
-          "name": "Burkina Faso"
-        },
-        {
-          "@type": "Place",
-          "name": "Afrique de l'Ouest"
-        }
-      ],
-      "knowsLanguage": "fr",
-      "sameAs": [
-        "https://blog.eperformance.pro/"
-      ]
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://eperformance.pro/#localbusiness",
-      "name": "ePerformance",
-      "description": "Diagnostic et audit d’acquisition. Basé en Côte d’Ivoire, 100 % en ligne.",
-      "url": "https://eperformance.pro",
-      "email": "bonjour@eperformance.pro",
-      "telephone": "+2250151170666",
-      "parentOrganization": {
-        "@id": "https://eperformance.pro/#organization"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Abidjan",
-        "addressCountry": "CI"
-      },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Côte d'Ivoire"
-      },
-      "priceRange": "100000-350000 XOF",
-      "currenciesAccepted": "XOF",
-      "paymentAccepted": "Orange Money, Wave, MTN MoMo, Moov Money, Visa, Mastercard",
-      "availableLanguage": "fr"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://eperformance.pro/#website",
-      "url": "https://eperformance.pro",
-      "name": "ePerformance",
-      "description": "Diagnostic et audit d’acquisition. Basé en Côte d’Ivoire, 100 % en ligne.",
-      "publisher": {
-        "@id": "https://eperformance.pro/#organization"
-      },
-      "inLanguage": "fr-CI"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://eperformance.pro/kstephane.html#webpage",
-      "url": "https://eperformance.pro/kstephane.html",
-      "name": "K. Stéphane — fondateur d'ePerformance | Abidjan",
-      "description": "K. Stéphane accompagne les entrepreneurs d'Afrique de l'Ouest sur leur acquisition digitale depuis 2017. Sites web, IA, automatisation, formation.",
-      "isPartOf": {
-        "@id": "https://eperformance.pro/#website"
-      },
-      "about": {
-        "@id": "https://eperformance.pro/#organization"
-      },
-      "inLanguage": "fr-CI"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://eperformance.pro/kstephane.html#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://eperformance.pro/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "À propos",
-          "item": "https://eperformance.pro/kstephane.html"
-        }
-      ]
-    }
-  ]
-}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('eperf-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <title>À propos de K. Stéphane · ePerformance depuis 2017</title>
+  <meta name="description" content="Fondée à Abidjan par K. Stéphane, ePerformance structure l'acquisition digitale et la formation Meta Ads orientées marge nette depuis 2017." />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="K. Stéphane" />
+  <meta name="theme-color" content="#08080c" />
+  <link rel="canonical" href="https://eperformance.pro/kstephane.html" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="ePerformance" />
+  <meta property="og:locale" content="fr_CI" />
+  <meta property="og:title" content="À propos de K. Stéphane · ePerformance depuis 2017" />
+  <meta property="og:description" content="Fondée à Abidjan par K. Stéphane, ePerformance structure l'acquisition digitale et la formation Meta Ads orientées marge nette depuis 2017." />
+  <meta property="og:url" content="https://eperformance.pro/kstephane.html" />
+  <meta property="og:image" content="https://eperformance.pro/assets/img/og-kstephane.jpg" />
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/assets/img/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/eperf-v5.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"K. Stéphane","jobTitle":"Fondateur d'ePerformance et stratège en acquisition digitale","url":"https://eperformance.pro/kstephane.html","image":"https://eperformance.pro/assets/img/portrait-k-stephane-800.webp","worksFor":{"@type":"Organization","name":"ePerformance","url":"https://eperformance.pro"},"address":{"@type":"PostalAddress","addressLocality":"Abidjan","addressCountry":"CI"}}
   </script>
-<meta content="K. Stéphane, fondateur d’ePerformance" name="twitter:image:alt"/></head>
+</head>
 <body>
-<a class="skip-link" href="#main">Aller au contenu</a>
-<header class="site-header">
-<div class="container header-inner">
-<a aria-label="ePerformance — accueil" class="logo" href="index.html">
-<img alt="ePerformance" class="logo-img-light" decoding="async" fetchpriority="high" height="30" loading="eager" src="assets/img/logo-light.webp" srcset="assets/img/logo-light.webp 1x, assets/img/logo-light@2x.webp 2x" width="182"/>
-<img alt="Logo Dark" aria-hidden="true" class="logo-img-dark" decoding="async" height="30" loading="eager" src="assets/img/logo-dark.webp" srcset="assets/img/logo-dark.webp 1x, assets/img/logo-dark@2x.webp 2x" width="188"/>
-</a>
-<nav aria-label="Navigation principale" class="nav" id="primary-nav">
-<a href="https://app.eperformance.pro/diagnostic">Diagnostic</a>
-</nav>
-<div class="header-actions">
-<button aria-label="Activer le thème sombre" aria-pressed="false" class="theme-toggle" data-theme-toggle="" type="button">
-<svg aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-</svg>
-<svg aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-</svg>
-</button>
-<a class="btn btn-gold btn-desktop" href="https://app.eperformance.pro/diagnostic">Diagnostic gratuit</a>
-<button aria-controls="primary-nav" aria-expanded="false" aria-label="Ouvrir le menu" class="nav-toggle" type="button">
-<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="20">
-<path d="M3 6h18M3 12h18M3 18h18"></path>
-</svg>
-</button>
-</div>
-</div>
-</header>
-<nav aria-label="Fil d'Ariane" class="breadcrumb container">
-<ol>
-<li><a href="index.html">Accueil</a></li>
-<li aria-current="page">À propos</li>
-</ol>
-</nav>
-<main id="main">
-<section class="hero" style="padding-bottom:34px">
-<div class="container">
-<span class="eyebrow">Fondateur · ePerformance</span>
-<h1 class="mt-3">K. Stéphane<br/><em>fondateur d’ePerformance.</em></h1>
-<p class="lead mt-3" style="max-width:720px">J’aide les entrepreneurs à transformer leur acquisition en système lisible : diagnostic, publicité Meta, site qui convertit et formation. Depuis 2017, en Côte d’Ivoire et à distance.</p>
-<div class="row mt-4" style="gap:12px;flex-wrap:wrap">
-<a class="btn btn-gold" href="https://app.eperformance.pro/diagnostic">Lancer mon diagnostic</a>
-<a class="btn btn-outline" href="mailto:bonjour@eperformance.pro">Me contacter</a>
-</div>
-</div>
-</section>
-<section class="section" style="padding-top:22px">
-<div class="container">
-<div class="grid grid-2" style="align-items:center;gap:clamp(28px,5vw,72px)">
-<figure style="margin:0;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--surface2)">
-<img alt="Portrait de K. Stéphane, fondateur d’ePerformance" decoding="async" height="2706" loading="eager" src="photos/IMG_2806.webp" style="display:block;width:100%;height:auto;object-fit:cover" width="2048"/>
-</figure>
-<div>
-<span class="eyebrow">Le parcours</span>
-<h2 class="mt-2">Neuf ans à rendre l’acquisition plus claire.</h2>
-<p class="mt-3">Je viens du terrain : vente directe, réseaux MLM, campagnes Meta et sites. J’ai vu trop d’entreprises payer pour de la visibilité sans savoir ce qu’elle produit.</p>
-<p class="mt-3">ePerformance existe pour remettre de l’ordre : une promesse, un parcours, une mesure. Pas un catalogue de promesses.</p>
-<div class="grid grid-3 mt-4" style="gap:10px">
-<div class="card" style="padding:16px"><b style="font-family:var(--font-title);font-size:28px">2017</b><p class="muted" style="margin:4px 0 0">Début de l’activité</p></div>
-<div class="card" style="padding:16px"><b style="font-family:var(--font-title);font-size:28px">100 %</b><p class="muted" style="margin:4px 0 0">À distance</p></div>
-<div class="card" style="padding:16px"><b style="font-family:var(--font-title);font-size:28px">1</b><p class="muted" style="margin:4px 0 0">Interlocuteur</p></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="container">
-<span class="eyebrow">Ce que je fais</span>
-<h2 class="mt-2">Quatre façons de travailler ensemble.</h2>
-<div class="grid grid-4 mt-4">
-<article class="card"><span class="eyebrow">01</span><h3 class="mt-2">Diagnostic</h3><p>Comprendre où se perdent les demandes et ce qu’il faut corriger.</p><a class="text-gold" href="https://app.eperformance.pro/diagnostic">Faire le diagnostic →</a></article>
-<article class="card"><span class="eyebrow">02</span><h3 class="mt-2">Publicité Meta</h3><p>Créer, cibler et piloter des campagnes qui ont un objectif business.</p>Voir l’approche →</article>
-<article class="card"><span class="eyebrow">03</span><h3 class="mt-2">Site &amp; conversion</h3><p>Un site clair, un parcours WhatsApp, une mesure simple.</p>Voir les formules →</article>
-<article class="card"><span class="eyebrow">04</span><h3 class="mt-2">Formation</h3><p>Apprendre Meta Ads en pratique, avec les guides en bonus.</p><a class="text-gold" href="https://app.eperformance.pro/formation/meta-ads">Voir la formation →</a></article>
-</div>
-</div>
-</section>
-<section class="section">
-<div class="container container-narrow">
-<span class="eyebrow">Preuve terrain</span>
-<h2 class="mt-2">Un distributeur MLM. Un système complet. Une preuve chiffrée.</h2>
-<p class="lead mt-3">Seize mois de données Search Console, 15 666 clics organiques, zéro publicité Google. Le détail de la méthode est public.</p>
-<a class="btn btn-outline mt-4" href="cas-client-mlm.html">Lire l’étude de cas →</a>
-</div>
-</section>
-<section class="section" style="padding-bottom:70px">
-<div class="container container-narrow" style="text-align:center">
-<span class="eyebrow">Me contacter</span>
-<h2 class="mt-2">Décrivez votre situation. Je réponds moi-même.</h2>
-<p class="lead mt-3">Un message suffit : ce que vous vendez, comment vous acquérez aujourd’hui, ce qui bloque.</p>
-<div class="row mt-4" style="justify-content:center;gap:12px;flex-wrap:wrap">
-<a class="btn btn-gold" href="https://app.eperformance.pro/diagnostic">Lancer mon diagnostic</a>
-<a class="btn btn-outline" href="mailto:bonjour@eperformance.pro">bonjour@eperformance.pro</a>
-</div>
-<p class="muted mt-3">100 % en ligne · Côte d’Ivoire · réponse en visio ou par écrit</p>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<div class="container">
-<div class="footer-grid">
-<div class="footer-col">
-<img alt="ePerformance" class="footer-logo logo-img-light" decoding="async" height="25" loading="eager" src="assets/img/logo-light.webp" srcset="assets/img/logo-light.webp 1x, assets/img/logo-light@2x.webp 2x" width="152"/>
-<img alt="Logo Dark" aria-hidden="true" class="footer-logo logo-img-dark" decoding="async" height="25" loading="eager" src="assets/img/logo-dark.webp" srcset="assets/img/logo-dark.webp 1x, assets/img/logo-dark@2x.webp 2x" width="157"/>
-<p class="card-text mt-3" style="max-width:34ch">Diagnostic et audit d’acquisition. Basé en Côte d’Ivoire, 100 % en ligne.</p>
-</div>
-<div class="footer-col">
-<h2>Après l’audit</h2>
-<ul>
-<li><a href="index.html#methode">stratégie d'acquisition</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h2>Ressources</h2>
-<ul>
-<li><a href="https://app.eperformance.pro/diagnostic">Diagnostic gratuit</a></li>
-<li><a href="formation.html">Formations</a></li>
-<li><a href="ebook.html">Ebooks</a></li>
-<li><a href="https://blog.eperformance.pro/" rel="noopener">Blog</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h2>Contact</h2>
-<ul>
-<li><a href="https://wa.me/2250151170666" rel="noopener">+225 01 51 17 06 66</a></li>
-<li><a href="mailto:bonjour@eperformance.pro">bonjour@eperformance.pro</a></li>
-</ul>
-</div>
-</div>
-<div class="footer-bottom">
-<p>© 2026 ePerformance — par K. Stéphane. Tous droits réservés.</p>
-<p><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a> · <a href="cookies.html">Cookies</a> · <a href="cgv.html">CGV</a></p>
-</div>
-</div>
-</footer>
-<div class="sticky-cta">
-<a class="btn btn-gold" href="https://app.eperformance.pro/diagnostic">Diagnostic gratuit</a>
-<a aria-label="Écrire sur WhatsApp" class="btn btn-wa" data-cta="whatsapp" href="https://wa.me/2250151170666" rel="noopener" style="flex:0 0 auto"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20.4 11.6a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.4-4.3A8.4 8.4 0 1 1 20.4 11.6z"></path><path d="M9.4 9.2a4.6 4.6 0 0 0 5.4 5.4"></path></svg> WhatsApp</a>
-</div>
-<!-- Bouton WhatsApp flottant — desktop uniquement. Voir .wa-float dans eperf.css :
-     sur mobile la barre ci-dessus fait déjà le travail, et le bas à droite est
-     réservé au widget chatbot. -->
-<a aria-label="Écrire sur WhatsApp" class="wa-float" data-cta="whatsapp" href="https://wa.me/2250151170666" rel="noopener" target="_blank">
-<svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20.4 11.6a8.4 8.4 0 0 1-12.5 7.4L3.6 20.4l1.4-4.3A8.4 8.4 0 1 1 20.4 11.6z"></path><path d="M9.4 9.2a4.6 4.6 0 0 0 5.4 5.4"></path></svg>
-</a>
-<div class="consent" hidden="" id="consent-banner">
-<div class="consent-inner">
-<div class="consent-text">
-<p><strong>Vous choisissez ce que nous mesurons.</strong></p>
-<p>Nous utilisons des traceurs pour comprendre comment le site est utilisé et pour
-         mesurer nos campagnes. Aucun ne se déclenche avant votre accord.
-         <a href="politique-confidentialite.html">Politique de confidentialité</a> ·
-         <a href="cookies.html">En savoir plus</a></p>
-</div>
-<div class="consent-actions">
-<button class="btn btn-ghost" data-consent="refuse" type="button">Tout refuser</button>
-<button class="btn btn-outline" data-consent="customize" type="button">Paramétrer</button>
-<button class="btn btn-gold" data-consent="accept" type="button">Tout accepter</button>
-</div>
-</div>
-<div class="consent-detail" hidden="" id="consent-detail">
-<fieldset class="fieldset">
-<legend>Vos préférences</legend>
-<label class="consent-row consent-row-locked">
-<input checked="" disabled="" type="checkbox"/>
-<span>
-<strong>Nécessaires</strong>
-<span class="field-hint">Mémorisation de votre choix de thème et de vos préférences.
-            Toujours actifs : le site ne peut pas fonctionner sans.</span>
-</span>
-</label>
-<label class="consent-row">
-<input id="consent-analytics" type="checkbox"/>
-<span>
-<strong>Mesure d'audience</strong>
-<span class="field-hint">Google Analytics 4 et Microsoft Clarity. Nous aide à voir
-            quelles pages sont utiles et où les visiteurs abandonnent.</span>
-</span>
-</label>
-<label class="consent-row">
-<input id="consent-ads" type="checkbox"/>
-<span>
-<strong>Publicité</strong>
-<span class="field-hint">Meta Pixel. Mesure l'efficacité de nos campagnes
-            Facebook et Instagram.</span>
-</span>
-</label>
-</fieldset>
-<div class="consent-actions">
-<button class="btn btn-outline" data-consent="back" type="button">Retour</button>
-<button class="btn btn-gold" data-consent="save" type="button">Enregistrer mes choix</button>
-</div>
-</div>
-</div>
-<script defer="" src="assets/js/consent.js"></script>
-<script defer="" src="assets/js/eperf.js"></script>
-<script defer="" src="assets/js/tracking.js"></script>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Accueil ePerformance"><span class="brand-name">ePerformance</span><span class="brand-rule" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="nav-link">Academy</a>
+        <a href="/#expertises" class="nav-link">Expertises</a>
+        <a href="/kstephane.html" class="nav-link active" aria-current="page">À propos</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="theme-btn" data-theme-toggle>Mode clair</button>
+        <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary btn-sm cta-desktop" data-umami-event="site-nav-essai">Essai gratuit (42 min)</a>
+        <button type="button" class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigation mobile">
+      <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="drawer-link">Academy</a>
+      <a href="/#expertises" class="drawer-link">Expertises</a>
+      <a href="/kstephane.html" class="drawer-link active" aria-current="page">À propos</a>
+      <a href="/contact" class="drawer-link">Contact</a>
+      <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:6px;">Essai gratuit (42 min)</a>
+    </nav>
+  </header>
+  <main class="main" id="contenu">
+    <section class="hero-grid" style="align-items:start;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <span class="eyebrow" style="margin:0;">À PROPOS · K. STÉPHANE · DEPUIS 2017</span>
+        <h1 class="h1">Une pratique terrain de l'acquisition rentable depuis 2017.</h1>
+        <p class="lead">Fondée à Abidjan (Côte d'Ivoire) par <strong>K. Stéphane</strong>, ePerformance accompagne les entrepreneurs, PME et équipes marketing en Afrique francophone et à l'international.</p>
+        <p style="font-size:14px;color:var(--text-sec);">Notre conviction est constante : la publicité digitale ne doit jamais reposer sur le hasard. Chaque campagne doit être cadrée par vos marges réelles, une mesure fiable et des règles d'arbitrage claires.</p>
+        <div class="cta-row" style="margin-top:8px;">
+          <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary">Démarrer l'essai gratuit (42 min)</a>
+          <a href="/contact" class="btn btn-secondary">Prendre contact</a>
+        </div>
+      </div>
+      <figure class="media-card">
+        <div class="media-stage r-4-5"><img src="/assets/img/portrait-k-stephane-800.webp" alt="K. Stéphane · Fondateur d'ePerformance" width="800" height="1000" fetchpriority="high" /></div>
+        <figcaption class="media-caption"><strong>K. Stéphane · Fondateur d'ePerformance</strong><span>Abidjan, Côte d'Ivoire · Afrique francophone et international.</span></figcaption>
+      </figure>
+    </section>
+    <section class="grid-3" aria-label="Nos trois piliers">
+      <article class="card"><span class="eyebrow">PILIER 01</span><h2 class="h3" style="margin-bottom:6px;">Rigueur chiffrée</h2><p style="font-size:13.5px;color:var(--text-sec);">Marge nette, coût d'acquisition cible et seuil de rentabilité guident chaque décision.</p></article>
+      <article class="card"><span class="eyebrow">PILIER 02</span><h2 class="h3" style="margin-bottom:6px;">Clarté opérationnelle</h2><p style="font-size:13.5px;color:var(--text-sec);">Un langage direct et des procédures applicables immédiatement sur vos comptes.</p></article>
+      <article class="card"><span class="eyebrow">PILIER 03</span><h2 class="h3" style="margin-bottom:6px;">Indépendance</h2><p style="font-size:13.5px;color:var(--text-sec);">Rendre vos équipes et votre entreprise autonomes dans le pilotage de votre acquisition.</p></article>
+    </section>
+    <section class="card card-accent">
+      <div class="grid-2" style="align-items:center;">
+        <figure class="media-card">
+          <div class="media-stage r-16-10"><img src="/assets/img/cnpro2025-formateur-en-action-800.webp" alt="CNPRO 2025 · 25 janvier 2025 · Abidjan-Plateau" width="800" height="500" loading="lazy" /></div>
+          <figcaption class="media-caption"><strong>CNPRO 2025 · 25 janvier 2025 · Abidjan-Plateau</strong><span>Partage de la méthode d'acquisition rentable devant plus de 300 participants.</span></figcaption>
+        </figure>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <span class="eyebrow" style="margin:0;">INTERVENTION TERRAIN</span>
+          <h2 class="h2">Transmettre une méthode éprouvée</h2>
+          <p style="font-size:14px;color:var(--text-sec);">Lors de la CNPRO 2025 à Abidjan-Plateau, K. Stéphane a exposé devant plus de 300 participants les fondamentaux d'une publicité rentable. Cette même exigence structure aujourd'hui chaque module d'ePerformance Academy.</p>
+          <div><a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Découvrir META ADS 360</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="card archive-box">
+      <div style="max-width:680px;">
+        <span class="eyebrow" style="margin-bottom:4px;">ARCHIVE TERRAIN SEO</span>
+        <p style="font-size:13px;color:var(--text-sec);">L'étude de cas historique <code style="color:var(--gold);">cas-client-mlm.html</code> (15 666 clics organiques documentés) est conservée en archive dédiée hors navigation principale afin de préserver la clarté de notre positionnement Meta Ads.</p>
+      </div>
+      <a href="/cas-client-mlm.html" class="btn btn-secondary btn-sm">Consulter l'archive SEO</a>
+    </section>
+  </main>
+  <aside class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Gestion des cookies">
+    <strong style="font-size:13px;color:var(--text);">Gestion des cookies</strong>
+    <p style="line-height:1.5;">Umami mesure l'audience sans cookie. Avec votre accord, Microsoft Clarity et Meta Pixel nous aident à améliorer nos pages et campagnes.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="ckAccept" style="flex:1;">Tout accepter</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="ckRefuse">Refuser</button>
+      <a href="/cookies.html" class="btn btn-secondary btn-sm">Personnaliser</a>
+    </div>
+  </aside>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span class="brand-name" style="font-size:21px;">ePerformance</span>
+        <p style="font-size:13px;color:var(--text-sec);max-width:300px;">Acquisition digitale et formation Meta Ads orientées rentabilité depuis 2017. Abidjan, Afrique francophone et international.</p>
+        <a href="mailto:bonjour@eperformance.pro" style="font-size:13px;font-weight:600;color:var(--gold);">bonjour@eperformance.pro</a>
+      </div>
+      <div>
+        <div class="footer-title">Navigation</div>
+        <ul class="footer-list">
+          <li><a href="/">Accueil</a></li>
+          <li><a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener">ePerformance Academy</a></li>
+          <li><a href="/#expertises">Nos 3 expertises terrain</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/kstephane.html">À propos</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Informations légales</div>
+        <ul class="footer-list">
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="/cookies.html">Gestion des cookies</a></li>
+          <li><a href="https://academy.eperformance.pro/cgv" target="_blank" rel="noopener">CGV Academy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ePerformance · Tous droits réservés.</span>
+      <a href="/cookies.html" style="color:var(--text-sec);text-decoration:underline;font-size:12px;">Préférences cookies</a>
+    </div>
+    <p class="footer-note">Les résultats dépendent de votre produit, de votre budget et de votre exécution. Aucun revenu n'est garanti. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc.</p>
+  </footer>
+  <script src="/assets/js/eperf-v5.js" defer></script>
 </body>
 </html>

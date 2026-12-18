@@ -258,3 +258,126 @@
     });
   }
 })();
+
+(function () {
+  'use strict';
+  var consent = window.epCookieConsent || {};
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* Panneau interactif cookies.html */
+  var swClarity = document.getElementById('swClarity');
+  var swMeta = document.getElementById('swMeta');
+  var btnSave = document.getElementById('btnSaveCookies');
+  var savedMsg = document.getElementById('cookiesSavedMsg');
+  if (swClarity && swMeta && btnSave) {
+    var cur = (typeof consent.read === 'function' && consent.read()) || { clarity: false, meta: false };
+    var draft = { clarity: Boolean(cur.clarity), meta: Boolean(cur.meta) };
+    function paint() {
+      swClarity.classList.toggle('on', draft.clarity);
+      swClarity.setAttribute('aria-checked', String(draft.clarity));
+      swMeta.classList.toggle('on', draft.meta);
+      swMeta.setAttribute('aria-checked', String(draft.meta));
+    }
+    paint();
+    swClarity.addEventListener('click', function () { draft.clarity = !draft.clarity; paint(); if (savedMsg) savedMsg.style.display = 'none'; });
+    swMeta.addEventListener('click', function () { draft.meta = !draft.meta; paint(); if (savedMsg) savedMsg.style.display = 'none'; });
+    btnSave.addEventListener('click', function () {
+      if (typeof consent.save === 'function') consent.save(draft);
+      if (savedMsg) savedMsg.style.display = 'inline';
+    });
+  }
+
+  /* Formulaire /contact + Cloudflare Turnstile + Meta Pixel Lead */
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+
+  var cfg = window.EP_CONTACT_CONFIG || {};
+  var fSubject = document.getElementById('fSubject');
+  var fName = document.getElementById('fName');
+  var fEmail = document.getElementById('fEmail');
+  var fOrg = document.getElementById('fOrg');
+  var fMsg = document.getElementById('fMsg');
+  var errBox = document.getElementById('contactErr');
+  var okBox = document.getElementById('contactSuccess');
+  var btnSubmit = document.getElementById('btnContactSubmit');
+  var tsMount = document.getElementById('turnstileMount');
+  var tsFallback = document.getElementById('turnstileFallback');
+  var btnTs = document.getElementById('btnTurnstile');
+  var tsBox = document.getElementById('tsCheckBox');
+  var tsLabel = document.getElementById('tsLabel');
+
+  var sujet = (new URLSearchParams(window.location.search).get('sujet') || '').toLowerCase();
+  if (fSubject && (sujet === 'entreprise' || sujet === 'devis')) fSubject.value = 'Formation en entreprise / devis';
+
+  var tsState = 'idle', tsToken = '';
+  if (cfg.turnstileSiteKey && tsMount) {
+    if (tsFallback) tsFallback.style.display = 'none';
+    window.epOnTurnstileSuccess = function (tok) { tsToken = tok; tsState = 'ok'; };
+    window.epOnTurnstileExpired = function () { tsToken = ''; tsState = 'idle'; };
+    var theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    tsMount.innerHTML = '<div class="cf-turnstile" data-sitekey="' + esc(cfg.turnstileSiteKey) + '" data-callback="epOnTurnstileSuccess" data-expired-callback="epOnTurnstileExpired" data-theme="' + theme + '"></div>';
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    sc.async = true; sc.defer = true;
+    document.head.appendChild(sc);
+  } else if (btnTs && tsBox && tsLabel) {
+    btnTs.addEventListener('click', function () {
+      if (tsState !== 'idle') return;
+      tsState = 'loading';
+      tsBox.innerHTML = '<span class="spinner"></span>';
+      tsLabel.textContent = 'Vérification en cours...';
+      setTimeout(function () {
+        tsState = 'ok'; tsToken = 'local-preview-verified';
+        tsBox.classList.add('ok'); tsBox.textContent = 'OK';
+        tsLabel.textContent = 'Vérification validée (Cloudflare Turnstile)';
+      }, 350);
+    });
+  }
+
+  function showErr(msg) { if (errBox) { errBox.textContent = msg; errBox.style.display = 'block'; } }
+  function trackLead(subject) {
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track('site-contact-submit', { sujet: subject });
+    if (subject === 'Formation en entreprise / devis' && typeof window.fbq === 'function') {
+      var eid = typeof consent.genEventId === 'function' ? consent.genEventId('lead') : 'lead_' + Date.now();
+      window.fbq('track', 'Lead', { content_name: 'Devis Formation Entreprise', content_category: 'ePerformance Academy' }, { eventID: eid });
+    }
+  }
+  function showSuccess(d, sent) {
+    form.style.display = 'none';
+    var mailto = 'mailto:bonjour@eperformance.pro?subject=' + encodeURIComponent('[ePerformance] ' + d.subject) +
+      '&body=' + encodeURIComponent('Nom : ' + d.name + '\nE-mail : ' + d.email + (d.org ? '\nOrganisation : ' + d.org : '') + '\n\nMessage :\n' + d.message);
+    okBox.innerHTML = '<div class="alert-ok"><span class="pill pill-ok" style="align-self:flex-start;">' + (sent ? 'Demande enregistrée' : 'Demande prête à l\'envoi') + '</span>' +
+      '<h2 class="h3">' + (sent ? 'Votre message a bien été transmis.' : 'Finalisez votre envoi vers bonjour@eperformance.pro') + '</h2>' +
+      '<p style="font-size:13.5px;color:var(--text);">Merci <strong>' + esc(d.name) + '</strong>. ' + (sent ? 'Réponse sous 24 à 48 h ouvrées à <strong>' + esc(d.email) + '</strong>.' : 'Cliquez ci-dessous pour ouvrir votre message pré-rempli vers <strong>bonjour@eperformance.pro</strong>.') + '</p>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;">' + (!sent ? '<a href="' + mailto + '" class="btn btn-primary btn-sm">Ouvrir le message pré-rempli</a>' : '') +
+      '<button type="button" class="btn btn-secondary btn-sm" id="btnNewMsg">Envoyer un autre message</button></div></div>';
+    okBox.style.display = 'block';
+    document.getElementById('btnNewMsg').addEventListener('click', function () {
+      form.reset(); form.style.display = 'flex'; okBox.style.display = 'none';
+      if (errBox) errBox.style.display = 'none';
+      if (!cfg.turnstileSiteKey && tsBox && tsLabel) {
+        tsState = 'idle'; tsToken = ''; tsBox.classList.remove('ok'); tsBox.textContent = '';
+        tsLabel.textContent = 'Confirmer que vous êtes humain';
+      }
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (errBox) errBox.style.display = 'none';
+    var d = { subject: fSubject.value, name: fName.value.trim(), email: fEmail.value.trim(), org: fOrg.value.trim(), message: fMsg.value.trim(), turnstileToken: tsToken };
+    if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || d.message.length < 10) return showErr('Veuillez renseigner votre nom, un e-mail valide et votre message (10 caractères minimum).');
+    if (tsState !== 'ok') return showErr('Veuillez valider la vérification Cloudflare Turnstile avant l\'envoi.');
+    if (cfg.endpoint) {
+      btnSubmit.disabled = true; btnSubmit.textContent = 'Envoi en cours...';
+      fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); trackLead(d.subject); showSuccess(d, true); })
+        .catch(function () { showErr('L\'envoi automatique a échoué. Vous pouvez écrire directement à bonjour@eperformance.pro.'); })
+        .finally(function () { btnSubmit.disabled = false; btnSubmit.textContent = 'Envoyer votre demande'; });
+    } else {
+      trackLead(d.subject); showSuccess(d, false);
+    }
+  });
+})();

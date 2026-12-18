@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>(function(){try{var t=localStorage.getItem('eperf-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <title>Contacter ePerformance · Devis entreprise et ePerformance Academy</title>
+  <meta name="description" content="Contactez ePerformance pour toute question sur META ADS 360, une demande de devis de formation en entreprise ou un partenariat. Réponse sous 24 à 48 h ouvrées." />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="K. Stéphane" />
+  <meta name="theme-color" content="#08080c" />
+  <link rel="canonical" href="https://eperformance.pro/contact" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ePerformance" />
+  <meta property="og:locale" content="fr_CI" />
+  <meta property="og:title" content="Contacter ePerformance · Devis entreprise et ePerformance Academy" />
+  <meta property="og:description" content="Contactez ePerformance pour toute question sur META ADS 360, une demande de devis de formation en entreprise ou un partenariat. Réponse sous 24 à 48 h ouvrées." />
+  <meta property="og:url" content="https://eperformance.pro/contact" />
+  <meta property="og:image" content="https://eperformance.pro/assets/img/og-home-v2.jpg" />
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
+  <link rel="icon" href="/assets/img/favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/eperf-v5.css" />
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Accueil ePerformance"><span class="brand-name">ePerformance</span><span class="brand-rule" aria-hidden="true"></span></a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="nav-link">Academy</a>
+        <a href="/#expertises" class="nav-link">Expertises</a>
+        <a href="/kstephane.html" class="nav-link">À propos</a>
+        <a href="/contact" class="nav-link active" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-right">
+        <button type="button" class="theme-btn" data-theme-toggle>Mode clair</button>
+        <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary btn-sm cta-desktop" data-umami-event="site-nav-essai">Essai gratuit (42 min)</a>
+        <button type="button" class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigation mobile">
+      <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="drawer-link">Academy</a>
+      <a href="/#expertises" class="drawer-link">Expertises</a>
+      <a href="/kstephane.html" class="drawer-link">À propos</a>
+      <a href="/contact" class="drawer-link active" aria-current="page">Contact</a>
+      <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:6px;">Essai gratuit (42 min)</a>
+    </nav>
+  </header>
+  <main class="main" id="contenu">
+    <section>
+      <span class="eyebrow">CONTACT QUALIFIÉ · RÉPONSE SOUS 24 À 48 H OUVRÉES</span>
+      <h1 class="h1">Contacter ePerformance</h1>
+      <p class="lead" style="margin-top:10px;">Pour toute question sur ePerformance Academy, une demande de devis entreprise ou un partenariat, veuillez utiliser le formulaire ci-dessous.</p>
+    </section>
+    <section class="grid-2" style="align-items:start;">
+      <div class="card">
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:14px;" novalidate>
+          <div class="field"><label for="fSubject">Objet de votre demande *</label><select id="fSubject" name="subject" class="select" required><option value="Question sur ePerformance Academy">Question sur ePerformance Academy</option><option value="Formation en entreprise / devis">Formation en entreprise / devis</option><option value="Partenariat ou autre demande">Partenariat ou autre demande</option></select></div>
+          <div class="field"><label for="fName">Nom et prénom *</label><input type="text" id="fName" name="name" class="input" placeholder="Ex. Kouassi Jean-Marc" autocomplete="name" required /></div>
+          <div class="field"><label for="fEmail">E-mail professionnel *</label><input type="email" id="fEmail" name="email" class="input" placeholder="nom@entreprise.com" autocomplete="email" required /></div>
+          <div class="field"><label for="fOrg">Organisation / entreprise (facultatif)</label><input type="text" id="fOrg" name="organization" class="input" placeholder="Nom de votre entreprise" autocomplete="organization" /></div>
+          <div class="field"><label for="fMsg">Message *</label><textarea id="fMsg" name="message" class="textarea" placeholder="Précisez votre besoin ou votre question..." required></textarea></div>
+          <div id="turnstileMount"></div>
+          <div class="turnstile" id="turnstileFallback"><button type="button" class="ts-btn" id="btnTurnstile"><span class="ts-check" id="tsCheckBox"></span><span id="tsLabel">Confirmer que vous êtes humain</span></button><span style="font-size:10.5px;color:var(--text-muted);">Cloudflare Turnstile</span></div>
+          <div id="contactErr" class="alert-err" role="alert"></div>
+          <button type="submit" id="btnContactSubmit" class="btn btn-primary" style="width:100%;">Envoyer votre demande</button>
+        </form>
+        <div id="contactSuccess" style="display:none;" aria-live="polite"></div>
+      </div>
+      <aside style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card card-accent" style="display:flex;flex-direction:column;gap:10px;">
+          <span class="eyebrow" style="margin:0;">ADRESSE DIRECTE</span>
+          <a href="mailto:bonjour@eperformance.pro" style="font-size:17px;font-weight:700;color:var(--gold);">bonjour@eperformance.pro</a>
+          <p style="font-size:13.5px;color:var(--text-sec);">Abidjan (Côte d'Ivoire) : interventions à distance en Afrique francophone et à l'international.</p>
+          <p style="font-size:12.5px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:10px;">Aucune demande commerciale n'est traitée par messagerie instantanée avant inscription.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <span class="eyebrow" style="margin:0;">ACCÈS IMMÉDIAT</span>
+          <p style="font-size:13.5px;color:var(--text-sec);">Vous souhaitez évaluer la pédagogie d'ePerformance Academy dès maintenant ?</p>
+          <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-secondary">Démarrer l'essai gratuit (42 min)</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <aside class="cookie-banner hidden" id="cookieBanner" role="dialog" aria-label="Gestion des cookies">
+    <strong style="font-size:13px;color:var(--text);">Gestion des cookies</strong>
+    <p style="line-height:1.5;">Umami mesure l'audience sans cookie. Avec votre accord, Microsoft Clarity et Meta Pixel nous aident à améliorer nos pages et campagnes.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="ckAccept" style="flex:1;">Tout accepter</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="ckRefuse">Refuser</button>
+      <a href="/cookies.html" class="btn btn-secondary btn-sm">Personnaliser</a>
+    </div>
+  </aside>
+  <footer class="footer">
+    <div class="footer-grid">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span class="brand-name" style="font-size:21px;">ePerformance</span>
+        <p style="font-size:13px;color:var(--text-sec);max-width:300px;">Acquisition digitale et formation Meta Ads orientées rentabilité depuis 2017. Abidjan, Afrique francophone et international.</p>
+        <a href="mailto:bonjour@eperformance.pro" style="font-size:13px;font-weight:600;color:var(--gold);">bonjour@eperformance.pro</a>
+      </div>
+      <div>
+        <div class="footer-title">Navigation</div>
+        <ul class="footer-list">
+          <li><a href="/">Accueil</a></li>
+          <li><a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener">ePerformance Academy</a></li>
+          <li><a href="/#expertises">Nos 3 expertises terrain</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/kstephane.html">À propos</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Informations légales</div>
+        <ul class="footer-list">
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/politique-confidentialite.html">Politique de confidentialité</a></li>
+          <li><a href="/cookies.html">Gestion des cookies</a></li>
+          <li><a href="https://academy.eperformance.pro/cgv" target="_blank" rel="noopener">CGV Academy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ePerformance · Tous droits réservés.</span>
+      <a href="/cookies.html" style="color:var(--text-sec);text-decoration:underline;font-size:12px;">Préférences cookies</a>
+    </div>
+    <p class="footer-note">Les résultats dépendent de votre produit, de votre budget et de votre exécution. Aucun revenu n'est garanti. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc.</p>
+  </footer>
+  <script>window.EP_CONTACT_CONFIG={endpoint:"",turnstileSiteKey:""};</script>
+  <script src="/assets/js/eperf-v5.js" defer></script>
+</body>
+</html>
