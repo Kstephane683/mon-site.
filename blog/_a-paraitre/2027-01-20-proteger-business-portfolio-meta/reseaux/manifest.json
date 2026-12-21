@@ -1,0 +1,51 @@
+{
+  "slug": "proteger-business-portfolio-meta",
+  "cas_id": "cas-11",
+  "title": "Protéger son Business Portfolio Meta : éviter l'effet domino",
+  "article_url": "https://eperformance.pro/blog/proteger-business-portfolio-meta",
+  "facebook": {
+    "caption_file": "facebook-post.txt",
+    "video_feed": "facebook-4x5.mp4",
+    "video_reels": "facebook-9x16.mp4",
+    "images_etapes": [
+      "fb-etape-1.jpg",
+      "fb-etape-2.jpg",
+      "fb-etape-3.jpg"
+    ]
+  },
+  "instagram": {
+    "caption_file": "instagram-post.txt",
+    "slides": [
+      "ig-01.jpg",
+      "ig-02.jpg",
+      "ig-03.jpg",
+      "ig-04.jpg",
+      "ig-05.jpg",
+      "ig-06.jpg",
+      "ig-07.jpg",
+      "ig-08.jpg"
+    ]
+  },
+  "linkedin": {
+    "caption_file": "linkedin-post.txt",
+    "pdf_title": "Protéger son Business Portfolio Meta : architecture sûre",
+    "pdf": "proteger-business-portfolio-meta-carrousel-linkedin.pdf",
+    "pdf_pages": [
+      "li-01.jpg",
+      "li-02.jpg",
+      "li-03.jpg",
+      "li-04.jpg",
+      "li-05.jpg",
+      "li-06.jpg",
+      "li-07.jpg",
+      "li-08.jpg",
+      "li-09.jpg",
+      "li-10.jpg"
+    ]
+  },
+  "fiche_google": {
+    "caption_file": "fiche-google-post.txt",
+    "link_utm": "https://eperformance.pro/blog/proteger-business-portfolio-meta?utm_source=gbp&utm_medium=post&utm_campaign=proteger-business-portfolio-meta",
+    "image": "fiche-google.jpg"
+  }
+}

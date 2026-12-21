@@ -159,7 +159,7 @@ def convertir(corps: str, meta: dict, cfg: dict) -> tuple[str, list[tuple[str, s
                 sortie.append(
                     f'<figure class="article-figure"><img src="{html.escape(src_img)}" '
                     f'alt="{html.escape(alt_img, quote=True)}" width="{html.escape(w_img)}" '
-                    f'height="{html.escape(h_img)}" loading="lazy"/>{cap_tag}</figure>'
+                    f'height="{html.escape(h_img)}" loading="lazy" decoding="async" fetchpriority="low"/>{cap_tag}</figure>'
                 )
             elif nom == "faq":
                 bloc, paires = faq(contenu)

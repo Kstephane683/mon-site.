@@ -1,0 +1,78 @@
+{
+  "slug": "fatigue-creative-publicite-facebook",
+  "href": "/blog/fatigue-creative-publicite-facebook",
+  "title": "Fatigue créative sur une publicité Facebook : pourquoi changer l'accroche échoue",
+  "excerpt": "Six vidéos neuves dans le même format démonstration stagnent : comprendre la fatigue de format et déployer 4 concepts opposés.",
+  "image": "/blog/assets/og/fatigue-creative-publicite-facebook.jpg",
+  "image_alt": "FATIGUE DE FORMAT · CRÉATIVES : 6 vidéos neuves, mêmes coûts ×3,5",
+  "date": "18/01/2027",
+  "date_iso": "2027-01-18",
+  "heure_utc": "07:00",
+  "reading": "6 min de lecture",
+  "author": "K. Stéphane",
+  "category": "Compréhension",
+  "fiche": "cas-10",
+  "anciennes_adresses": [],
+  "controles": [
+    {
+      "numero": 1,
+      "nom": "Aucun contenu de leçon (D36)",
+      "statut": "OK",
+      "detail": "recouvrement max 0.7% avec cas-concrets-14.json (seuil 3 %, n-grammes de 6 mots)"
+    },
+    {
+      "numero": 2,
+      "nom": "Promesses, faux témoignages, Chariow, offres non ouvertes",
+      "statut": "OK",
+      "detail": "aucun terme interdit"
+    },
+    {
+      "numero": 3,
+      "nom": "Chaque chiffre a une source, aucun lien cassé",
+      "statut": "OK",
+      "detail": "chiffres sans source : aucun ; liens cassés : aucun"
+    },
+    {
+      "numero": 4,
+      "nom": "Originalité (< 15 %)",
+      "statut": "OK",
+      "detail": "max 3.6% avec booster-publication-facebook.html ; comparé au blog, à l'ebook et à 5 pages lisibles sur 5 comparables du top 10 Google (5 pages Meta, vidéos ou applications exclues)"
+    },
+    {
+      "numero": 5,
+      "nom": "Mot-clé dans title, H1, URL, début ; longueurs",
+      "statut": "OK",
+      "detail": "title 55/60, description 126/155"
+    },
+    {
+      "numero": 6,
+      "nom": "Bouton unique ×3 (mode url) et 2 liens internes",
+      "statut": "OK",
+      "detail": "3 boutons vers https://academy.eperformance.pro/essai?utm_source=blog&utm_medium=article&utm_campaign=fatigue-creative-publicite-facebook ; liens internes : ['/blog/booster-publication-facebook', '/blog/publicite-facebook-petit-budget-ventes-arretent']"
+    },
+    {
+      "numero": 7,
+      "nom": "Accessibilité (contrastes, alt, axe)",
+      "statut": "OK",
+      "detail": "axe (Lighthouse) : 0 erreur, score 100 ; contrastes ≥ 4,5:1 dans les deux thèmes"
+    },
+    {
+      "numero": 8,
+      "nom": "Poids < 300 Ko, LCP mobile < 2,5 s",
+      "statut": "OK",
+      "detail": "91 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 2.25 s (page en local 2.85 s × référence en ligne 2.25 s / référence en local 2.86 s)"
+    },
+    {
+      "numero": 9,
+      "nom": "Vocabulaire v5.1 (hors scolaire, FCFA/$, sans em-dash ni émoji)",
+      "statut": "OK",
+      "detail": "conforme"
+    },
+    {
+      "numero": 10,
+      "nom": "Premier écran 390 px : titre, verdict, bouton",
+      "statut": "OK",
+      "detail": "limite visible 608 px (bannière de consentement comprise) ; bas du titre 171, du verdict 356, du bouton 424 ; verdict 31 mots ; capture : blog/_moteur/rapports/fatigue-creative-publicite-facebook-390.png"
+    }
+  ]
+}

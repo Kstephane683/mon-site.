@@ -1,0 +1,20 @@
+126 000 FCFA dépensés en une semaine sur Meta Ads avec un nouveau pixel : 450 visites sur le site, 1 seul ajout au panier et 0 vente.
+
+En ouvrant la colonne Répartition par Pays, 82 % du budget était parti vers deux pays voisins où le clic coûtait moins cher, loin de la zone de livraison principale.
+
+Voici les 3 réglages qui bloquent souvent un redémarrage multi-pays :
+1. Mélanger plusieurs pays disparates dans un même ensemble laisse l'enchère la moins chère aspirer le budget.
+2. Importer une liste de 19 clients pour créer une audience similaire ajoute du bruit sur un pixel neuf (il faut minimum 100 acheteurs qualifiés).
+3. Passer l'optimisation sur Ajout au panier entraîne l'algorithme à chercher des curieux plutôt que de vrais acheteurs.
+
+La méthode claire :
+- Concentre d'abord 100 % de ton budget sur ton marché national le plus fiable.
+- Passe en ciblage large (sans micro-lookalike) et garde l'optimisation sur Achat.
+- Clarifie frais de livraison, délais et réassurance dès la fiche produit.
+
+Lire l'analyse complète : https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook?utm_source=facebook&utm_medium=social&utm_campaign=cibler-plusieurs-pays-publicite-facebook
+
+As-tu déjà remarqué qu'un seul pays consomme presque tout ton budget sur Meta ?
+
+K. Stéphane · ePerformance
+#MetaAds #FacebookAds #CiblagePublicitaire #ePerformance

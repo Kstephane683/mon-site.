@@ -1,0 +1,19 @@
+Tu montes le budget Meta Ads de +40 % en 48 heures (de 25k à 35k FCFA/j)... et le lendemain : 0 achat affiché dans Meta alors que ta boutique encaisse 4 commandes réelles (140 000 FCFA) !
+
+Faut-il baisser tout de suite ? Non.
+Regarde d'abord ces deux indices dans les chiffres :
+- Meta : 10 ajouts au panier, 4 paiements initiés, 0 achat.
+- Boutique : 21 ajouts au panier, 12 paiements initiés, 4 achats.
+
+Deux constats vitaux :
+1. Une hausse brutale (+40 % en 2 jours) provoque 2 à 3 jours de flottement normal : ne touche rien pendant 3 à 5 jours et juge sur 7 jours glissants.
+2. Perdre plus de 50 % des paniers entre ta boutique et Meta révèle un défaut critique de Pixel + API Conversions (CAPI) : audite la correspondance et la déduplication sans attendre !
+
+Prochaines montées de budget : maximum +20 % tous les 3 à 4 jours.
+
+Lire le guide complet : https://eperformance.pro/blog/augmenter-budget-publicite-facebook?utm_source=facebook&utm_medium=social&utm_campaign=augmenter-budget-publicite-facebook
+
+As-tu déjà comparé le nombre exact d'ajouts au panier entre ton site et Ads Manager ?
+
+K. Stéphane · ePerformance
+#MetaAds #CAPI #Scaling #FacebookAds #ePerformance

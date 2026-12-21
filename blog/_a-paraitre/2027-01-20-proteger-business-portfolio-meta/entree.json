@@ -1,0 +1,78 @@
+{
+  "slug": "proteger-business-portfolio-meta",
+  "href": "/blog/proteger-business-portfolio-meta",
+  "title": "Protéger son Business Portfolio Meta : pourquoi tout tombe en chaîne",
+  "excerpt": "Gérer plusieurs clients sur un seul portefeuille expose Pages, Instagram et WhatsApp à une contagion totale. Architecture par accès partenaire.",
+  "image": "/blog/assets/og/proteger-business-portfolio-meta.jpg",
+  "image_alt": "ARCHITECTURE & GESTION MULTI-COMPTES : Un compte sanctionné bloque tout",
+  "date": "20/01/2027",
+  "date_iso": "2027-01-20",
+  "heure_utc": "07:00",
+  "reading": "6 min de lecture",
+  "author": "K. Stéphane",
+  "category": "Décision",
+  "fiche": "cas-11",
+  "anciennes_adresses": [],
+  "controles": [
+    {
+      "numero": 1,
+      "nom": "Aucun contenu de leçon (D36)",
+      "statut": "OK",
+      "detail": "recouvrement max 2.2% avec cas-concrets-validation.html (seuil 3 %, n-grammes de 6 mots)"
+    },
+    {
+      "numero": 2,
+      "nom": "Promesses, faux témoignages, Chariow, offres non ouvertes",
+      "statut": "OK",
+      "detail": "aucun terme interdit"
+    },
+    {
+      "numero": 3,
+      "nom": "Chaque chiffre a une source, aucun lien cassé",
+      "statut": "OK",
+      "detail": "chiffres sans source : aucun ; liens cassés : aucun"
+    },
+    {
+      "numero": 4,
+      "nom": "Originalité (< 15 %)",
+      "statut": "OK",
+      "detail": "max 2.9% avec booster-publication-facebook.html ; comparé au blog, à l'ebook et à 5 pages lisibles sur 6 comparables du top 10 Google (4 pages Meta, vidéos ou applications exclues) ; injoignables : ['https://transparency.meta.com/fr-fr/policies/ad-standards/']"
+    },
+    {
+      "numero": 5,
+      "nom": "Mot-clé dans title, H1, URL, début ; longueurs",
+      "statut": "OK",
+      "detail": "title 60/60, description 143/155"
+    },
+    {
+      "numero": 6,
+      "nom": "Bouton unique ×3 (mode url) et 2 liens internes",
+      "statut": "OK",
+      "detail": "3 boutons vers https://academy.eperformance.pro/essai?utm_source=blog&utm_medium=article&utm_campaign=proteger-business-portfolio-meta ; liens internes : ['/blog/decision-avant-campagne-publicitaire', '/blog/erreurs-campagne-meta-ads.html']"
+    },
+    {
+      "numero": 7,
+      "nom": "Accessibilité (contrastes, alt, axe)",
+      "statut": "OK",
+      "detail": "axe (Lighthouse) : 0 erreur, score 100 ; contrastes ≥ 4,5:1 dans les deux thèmes"
+    },
+    {
+      "numero": 8,
+      "nom": "Poids < 300 Ko, LCP mobile < 2,5 s",
+      "statut": "OK",
+      "detail": "92 Ko (HTML + CSS + JS, hors polices) ; LCP estimé en ligne 2.37 s (page en local 2.87 s × référence en ligne 2.36 s / référence en local 2.86 s)"
+    },
+    {
+      "numero": 9,
+      "nom": "Vocabulaire v5.1 (hors scolaire, FCFA/$, sans em-dash ni émoji)",
+      "statut": "OK",
+      "detail": "conforme"
+    },
+    {
+      "numero": 10,
+      "nom": "Premier écran 390 px : titre, verdict, bouton",
+      "statut": "OK",
+      "detail": "limite visible 608 px (bannière de consentement comprise) ; bas du titre 171, du verdict 356, du bouton 424 ; verdict 30 mots ; capture : blog/_moteur/rapports/proteger-business-portfolio-meta-390.png"
+    }
+  ]
+}
