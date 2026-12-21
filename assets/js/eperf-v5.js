@@ -69,6 +69,7 @@
 
   /* 3. Tracking : Umami (sans cookie par defaut), Clarity & Meta Pixel apres consentement */
   function loadUmami() {
+    if (document.documentElement.hasAttribute('data-no-analytics')) return;
     if (document.querySelector('script[data-website-id="' + UMAMI_ID + '"]')) return;
     var s = document.createElement('script');
     s.defer = true;

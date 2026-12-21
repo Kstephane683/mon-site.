@@ -12,8 +12,8 @@
   "description": "Des clics, des messages, mais pas de ventes ? Les 7 causes à vérifier, dans l'ordre, avant d'augmenter votre budget publicitaire.",
   "mot_cle": "publicité facebook ne marche pas",
   "mots_cles_secondaires": ["pourquoi mes meta ads ne convertissent pas", "campagne meta ads sans résultat", "facebook ads pas de ventes"],
-  "date_publication": "2026-12-16",
-  "date_modification": "2026-12-16",
+  "date_publication": "2026-12-23",
+  "date_modification": "2026-12-23",
   "lecture": "7 min de lecture",
   "illustration": "entonnoir",
   "suivant": {"url": "/blog/prix-publicite-facebook", "titre": "Prix d'une publicité Facebook : combien payer pour obtenir un client, pas des clics"},
@@ -43,7 +43,7 @@
 ---
 
 :::verdict
-Si votre publicité Facebook ne marche pas mais attire des clics, le problème n'est pas forcément la pub : il peut venir de l'offre, de la page ou de la réponse aux messages. Vérifiez ces sept causes, dans l'ordre, avant d'augmenter le budget.
+Si votre publicité Facebook ne marche pas malgré les clics, le problème peut venir de l'offre, de la page ou des réponses aux messages. Vérifiez ces sept causes, dans l'ordre, avant d'augmenter le budget.
 :::
 
 :::cta haut

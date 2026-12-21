@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Vérifie que chaque page publiée contient tous les blocs critiques.
+"""Vérifie que chaque page publiée respecte les blocs critiques v5.1 et exclut les héritages GA4/v4.
 
-Contrôle des blocs techniques critiques des pages publiées.
-Le chatbot Mia a été retiré le 14/11/2026 : ses dépendances ne sont plus
-exigées. Le contrôle conserve le tracking, le consentement, le comportement
-et la feuille de style.
-
-Ce contrôle s'exécute sur les fichiers de la racine — ceux qui partent en
-production — et non sur le preview. Il doit tourner AVANT toute copie vers la
-racine, et il tourne en CI à chaque push.
+Contrôle exécuté sur les fichiers publiés avant commit et en CI GitHub Actions.
+Les gabarits v5.1 du blog (blog/_templates/ et blog/_moteur/construire.py) sont
+contrôlés en parallèle des pages générées.
 
 Usage :
     python3 scripts/verifier-blocs-critiques.py          # contrôle
@@ -21,50 +16,46 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 
-# Chaque bloc : (nom, motif à trouver, pourquoi il compte)
+# Blocs critiques v5.1 exigés sur chaque page HTML publiée
 BLOCS = [
-    ("Tracking",
-     r"assets/js/tracking\.js",
-     "sans lui aucune conversion ne remonte à GA4"),
-    ("Consentement",
-     r"assets/js/consent\.js",
-     "sans lui les traceurs ne se chargent pas du tout"),
-    ("Comportement",
-     r"assets/js/eperf\.js",
-     "thème et interactions"),
-    ("Feuille de style",
-     r"assets/css/eperf\.css",
-     "sans elle la page n'est pas stylée"),
+    ("Feuille de style v5.1",
+     r"assets/css/eperf-v5\.css",
+     "sans elle la page ne suit pas le design system v5.1"),
+    ("Script v5.1 (thème, consentement, Umami)",
+     r"assets/js/eperf-v5\.js",
+     "sans lui ni thème ni mesure ni consentement ne fonctionnent"),
+    ("Bannière de consentement v5.1",
+     r'id=["\']cookieBanner["\']',
+     "sans elle le visiteur ne peut pas gérer Clarity ni Meta Pixel"),
 ]
 
-# Marqueurs de gabarit qui ne doivent JAMAIS atteindre une page publiée.
-# Ajouté après le 19/09/2026 : les pages légales étaient en ligne avec
-# [À COMPLÉTER] visible, et aucun contrôle ne portait sur le contenu rédactionnel.
+# Éléments strictement bannis en v5.1 (GA4 + anciennes feuilles/scripts v4)
+INTERDITS = [
+    ("Traceur GA4 interdit", r"G-Z7QW8BCYQ1", "GA4 a été supprimé au profit d'Umami"),
+    ("Feuille héritée eperf.css", r"assets/css/eperf\.css", "remplacée par assets/css/eperf-v5.css"),
+    ("Script hérité consent.js", r"assets/js/consent\.js", "remplacé par assets/js/eperf-v5.js"),
+    ("Script hérité tracking.js", r"assets/js/tracking\.js", "remplacé par assets/js/eperf-v5.js"),
+    ("Script hérité eperf.js", r"assets/js/eperf\.js", "remplacé par assets/js/eperf-v5.js"),
+]
+
 MARQUEURS = re.compile(
-    r'\[À COMPLÉTER|\[A COMPLETER|\[TODO|\[XXX|\[PLACEHOLDER'
-    r'|Document à compléter|doivent être renseignées par l.éditeur'
-    r'|legal-warning|legal-todo')
-
-# Blocs attendus sur toutes les pages, mais qui peuvent manquer sur certaines
-BLOCS_SOUPLES = [
-    ("Bouton WhatsApp", r'data-cta="whatsapp"', "les pages sans CTA n'en ont pas"),
-]
+    r"\[À COMPLÉTER|\[A COMPLETER|\[TODO|\[XXX|\[PLACEHOLDER"
+    r"|Document à compléter|doivent être renseignées par l.éditeur"
+    r"|legal-warning|legal-todo"
+)
 
 
 def pages_publiees():
-    """Les pages de la racine, hors dossiers techniques et preview."""
-    ignorees = {"preview", "_build", "_content", "_templates", "scripts",
-                "docs", "assets", "node_modules", "application", ".git", ".github"}
+    """Toutes les pages HTML publiées à la racine et dans contact/, blog/ (hors dossiers internes)."""
+    ignorees = {"preview", "_build", "_content", "_templates", "_moteur", "_sources", "_a-paraitre",
+                "_site", "_cloudflare", "scripts", "docs", "assets", "node_modules", "application", ".git", ".github"}
     pages = []
     for f in sorted(RACINE.rglob("*.html")):
-        parties = set(f.relative_to(RACINE).parts[:-1])
-        if parties & ignorees:
+        rel = f.relative_to(RACINE)
+        if any(part in ignorees or part.startswith("_") for part in rel.parts[:-1]) or rel.name.startswith("_"):
             continue
-        # Les pages de redirection (dossier/index.html renvoyant vers la page
-        # racine homonyme) ne portent ni feuille de style ni script : ce sont
-        # des coquilles de réécriture d'URL, pas des pages.
         texte = f.read_text(encoding="utf-8")
-        if len(texte) < 1200 and "http-equiv=\"refresh\"" in texte:
+        if len(texte) < 1200 and 'http-equiv="refresh"' in texte:
             continue
         pages.append(f)
     return pages
@@ -73,94 +64,86 @@ def pages_publiees():
 def controler():
     pages = pages_publiees()
     if not pages:
-        return ["aucune page trouvée à la racine"], []
+        return ["aucune page trouvée"], [], []
 
-    manquants, souples = [], []
+    SANS_BANNIERE = {"404.html", "cookies.html"}
+    manquants, interdits, marqueurs = [], [], []
     for f in pages:
+        nom_page = str(f.relative_to(RACINE))
         s = f.read_text(encoding="utf-8")
         for nom, motif, raison in BLOCS:
+            if nom == "Bannière de consentement v5.1" and nom_page in SANS_BANNIERE:
+                continue
             if not re.search(motif, s):
-                manquants.append((str(f.relative_to(RACINE)), nom, raison))
-        for nom, motif, _ in BLOCS_SOUPLES:
-            if not re.search(motif, s):
-                souples.append(str(f.relative_to(RACINE)))
-    return manquants, souples
+                manquants.append((nom_page, nom, raison))
+        for nom, motif, raison in INTERDITS:
+            if re.search(motif, s):
+                interdits.append((nom_page, nom, raison))
+        for m in MARQUEURS.finditer(s):
+            marqueurs.append((nom_page, m.group(0)))
+    return manquants, interdits, marqueurs
 
 
 def controler_generateur():
-    """Le générateur émet-il les blocs ? C'est la cause racine de l'incident."""
-    compose = RACINE / "preview" / "_build" / "compose.py"
-    if not compose.exists():
-        return ["preview/_build/compose.py introuvable"]
-    s = compose.read_text(encoding="utf-8")
+    """Vérifie que les gabarits blog/_templates/* et blog/_moteur/construire.py émettent bien v5.1."""
     absents = []
-    for nom, motif, _ in BLOCS:
-        if not re.search(motif, s):
-            absents.append(nom)
+    for gabarit in ("article.html", "index.html", "auteur.html"):
+        p = RACINE / "blog" / "_templates" / gabarit
+        if not p.exists():
+            absents.append(f"gabarit manquant : {gabarit}")
+            continue
+        s = p.read_text(encoding="utf-8")
+        for nom, motif, _ in BLOCS[:2]:
+            if not re.search(motif, s):
+                absents.append(f"{gabarit} sans {nom}")
+        if "{{CONSENT}}" not in s:
+            absents.append(f"{gabarit} sans {{{{CONSENT}}}}")
+        for nom, motif, _ in INTERDITS:
+            if re.search(motif, s):
+                absents.append(f"{gabarit} contient {nom}")
+    cons = RACINE / "blog" / "_moteur" / "construire.py"
+    if not cons.exists() or "cookieBanner" not in cons.read_text(encoding="utf-8"):
+        absents.append("construire.py ne référence pas #cookieBanner")
     return absents
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--strict", action="store_true",
-                    help="code de sortie 1 si un bloc manque")
+                    help="code de sortie 1 si un bloc manque ou qu'un traceur interdit subsiste")
     args = ap.parse_args()
 
-    manquants, souples = controler()
+    manquants, interdits, marqueurs = controler()
     gen = controler_generateur()
     pages = pages_publiees()
 
     print(f"  {len(pages)} page(s) publiée(s) contrôlée(s)")
 
     if gen:
-        print(f"  ✗ GÉNÉRATEUR : bloc(s) non émis → {', '.join(gen)}")
-        print("      Recommposer effacerait ces blocs des pages.")
+        print(f"  ✗ GÉNÉRATEUR : {', '.join(gen)}")
     else:
-        print("  ✓ générateur : émet tous les blocs critiques")
+        print("  ✓ générateur blog v5.1 : conforme")
 
-    # Une page ne passe pas par le composeur : merci-candidature.html. Elle date
-    # d'avant la refonte et garde ses propres styles. Sa conformité a été corrigée
-    # le 18/09/2026 — GA4 et le pixel Meta y étaient chargés en dur, sans
-    # consentement ; ils passent désormais par consent.js et le bandeau est en
-    # place. Reste à la migrer vers le composeur, ce qui n'est pas urgent : elle
-    # fonctionne. `merci-ebook.html` en faisait partie ; elle a été supprimée le
-    # 18/09/2026 et `/merci-ebook/` redirige maintenant vers `/ebook.html`.
-    LEGACY = {"merci-candidature.html"}
-    regression = [m for m in manquants if m[0] not in LEGACY]
-    heritage = [m for m in manquants if m[0] in LEGACY]
-
-    if regression:
-        print(f"  ✗ {len(regression)} bloc(s) manquant(s) — RÉGRESSION :")
-        for nom_page, bloc, raison in regression[:12]:
+    if manquants:
+        print(f"  ✗ {len(manquants)} bloc(s) v5.1 manquant(s) :")
+        for nom_page, bloc, raison in manquants:
             print(f"      {nom_page} : {bloc} — {raison}")
-    if heritage:
-        pages_legacy = sorted({m[0] for m in heritage})
-        print(f"  · {len(pages_legacy)} page(s) hors composeur, à migrer un jour : {', '.join(pages_legacy)}")
-        print("      Conformité corrigée ; il reste à les passer au composeur.")
     else:
-        print(f"  ✓ pages : les {len(BLOCS)} blocs critiques sont présents partout")
+        print(f"  ✓ pages : les {len(BLOCS)} blocs v5.1 sont présents partout")
 
-    if souples:
-        print(f"  · {len(souples)} page(s) sans bouton WhatsApp (normal hors CTA)")
+    if interdits:
+        print(f"  ✗ {len(interdits)} élément(s) banni(s) présent(s) :")
+        for nom_page, elt, raison in interdits:
+            print(f"      {nom_page} : {elt} — {raison}")
+    else:
+        print("  ✓ aucun traceur GA4 ni ancien actif v4 présent")
 
-    marqueurs = []
-    for f in pages:
-        for m in MARQUEURS.finditer(f.read_text(encoding="utf-8")):
-            marqueurs.append((str(f.relative_to(RACINE)), m.group(0)))
     if marqueurs:
         print(f"  ✗ {len(marqueurs)} marqueur(s) de gabarit dans les pages publiées :")
         for nom, motif in marqueurs[:8]:
             print(f"      {nom} : {motif}")
 
-    echec = bool(regression or gen or marqueurs)
-    if echec:
-        print()
-        print("  NE PAS COPIER VERS LA RACINE. Corriger le générateur d'abord,")
-        print("  puis recomposer et relancer ce contrôle.")
-    else:
-        print()
-        print("  Publication sûre : les pages contiennent tous les blocs.")
-
+    echec = bool(manquants or interdits or gen or marqueurs)
     return 1 if (echec and args.strict) else 0
 
 

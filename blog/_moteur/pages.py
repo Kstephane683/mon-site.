@@ -41,10 +41,10 @@ def carte(a: dict) -> str:
 
 def rendre_index() -> Path:
     articles = lire_articles()
-    graphe = {"@context": "https://schema.org", "@type": "Blog", "name": "Journal ePerformance Pro",
-              "url": f"{SITE}/blog/", "publisher": {"@type": "Organization", "name": "ePerformance Pro", "url": SITE},
+    graphe = {"@context": "https://schema.org", "@type": "Blog", "name": "Journal ePerformance",
+              "url": f"{SITE}/blog/", "publisher": {"@type": "Organization", "name": "ePerformance", "url": SITE},
               "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": SITE + href(a)} for a in articles]}
-    image = next((SITE + a["image"] for a in articles if a["image"].endswith(".jpg")), f"{SITE}/og-image.jpg")
+    image = next((SITE + a["image"] for a in articles if a["image"].endswith(".jpg")), f"{SITE}/assets/img/og-image.jpg")
     page = (GABARITS / "index.html").read_text(encoding="utf-8")
     valeurs = {**habillage(), "CARTES": "".join(carte(a) for a in articles), "OG_IMAGE": image,
                "JSONLD": json.dumps(graphe, ensure_ascii=False).replace("</", "<\\/")}
@@ -64,7 +64,7 @@ def rendre_auteur() -> Path:
                     for a in articles)
     personne = {"@type": "Person", "name": cfg["auteur"]["nom"], "url": f"{SITE}/blog/auteur/k-stephane",
                 "jobTitle": cfg["auteur"]["titre"], "image": SITE + cfg["auteur"]["portrait"],
-                "sameAs": [cfg["auteur"]["linkedin"], cfg["auteur"]["linkedin_entreprise"]], "worksFor": {"@type": "Organization", "name": "ePerformance Pro", "url": SITE}}
+                "sameAs": [cfg["auteur"]["linkedin"], cfg["auteur"]["linkedin_entreprise"]], "worksFor": {"@type": "Organization", "name": "ePerformance", "url": SITE}}
     graphe = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": personne,
               "url": f"{SITE}/blog/auteur/k-stephane"}
     page = (GABARITS / "auteur.html").read_text(encoding="utf-8")

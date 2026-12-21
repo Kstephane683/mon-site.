@@ -1,9 +1,8 @@
-/* Blog ePerformance : mesure des articles (consigne du 7 déc. 2026, §5).
-   Umami (sans cookie) : blog_cta {article, position, cible} (consigne blog 4, §4), blog_scroll_75,
-   blog_sommaire_click, blog_lien_interne {article, cible}.
-   Pixel Meta, seulement si le visiteur a accepté la publicité (consent.js) :
-   ViewContent {content_category = intention, content_name = slug}, BlogCTA (personnalisé).
-   Aucune donnée personnelle n'est envoyée. */
+/* Blog ePerformance : mesure des articles (v5.1).
+   Umami (sans cookie, injecte par /assets/js/eperf-v5.js) : blog_cta, blog_scroll_75,
+   blog_sommaire_click, blog_lien_interne.
+   Pixel Meta, seulement si le visiteur a accepte Meta Pixel (epCookieConsent.read().meta) :
+   ViewContent, BlogCTA (personnalise). Aucune donnee personnelle n'est envoyee. */
 (function () {
   'use strict';
 
@@ -19,11 +18,11 @@
   }
 
   function publiciteAutorisee() {
-    var c = window.eperfConsent && window.eperfConsent.get && window.eperfConsent.get();
-    return !!(c && c.ads && typeof window.fbq === 'function');
+    var c = window.epCookieConsent && typeof window.epCookieConsent.read === 'function' && window.epCookieConsent.read();
+    return !!(c && c.meta && typeof window.fbq === 'function');
   }
 
-  /* Le pixel ne se charge qu'après l'accord : on attend au plus 60 secondes. */
+  /* Le pixel ne se charge qu'apres l'accord : on attend au plus 60 secondes. */
   var essais = 0;
   var attente = window.setInterval(function () {
     essais += 1;

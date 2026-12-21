@@ -1,0 +1,175 @@
+/* ==========================================================================
+   ARCHIVE CAS CLIENT MLM — Design System v5.1
+   S'appuie exclusivement sur les jetons de /assets/css/eperf-v5.css.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.container-narrow { max-width: 780px; }
+
+.mt-1 { margin-top: 6px; }
+.mt-2 { margin-top: 12px; }
+.mt-3 { margin-top: 18px; }
+.mt-4 { margin-top: 24px; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-sec); font-size: 13.5px; }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.row { display: flex; align-items: center; flex-wrap: wrap; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.btn-gold {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  font-weight: 700;
+}
+.btn-gold:hover { filter: brightness(1.06); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.breadcrumb {
+  padding: 12px 22px 0;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--gold);
+}
+.breadcrumb a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+
+.hero { padding-top: 8px; }
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text);
+}
+.hero h1 em { font-style: italic; color: var(--gold); }
+
+.section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+}
+.section h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.section h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 4px;
+}
+.section-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+.stat-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.stat {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--gold);
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+
+.card-hover { transition: border-color 0.2s ease, transform 0.2s ease; }
+.card-hover:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.card-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.card-icon svg { width: 24px; height: 24px; }
+.card-title { margin-bottom: 8px; }
+.card-text { font-size: 14px; color: var(--text-sec); line-height: 1.6; }
+.card-num {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+.card-figure { margin-bottom: 10px; }
+.card-figure-svg { width: 100%; max-width: 120px; height: auto; color: var(--gold); }
+
+.feature-list {
+  margin-top: 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-sec);
+}
+.callout {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  font-size: 14.5px;
+  color: var(--text-sec);
+  line-height: 1.65;
+}
+.callout strong { color: var(--text); }
+
+.footer-bottom,
+.footer-note { color: var(--text-sec); }

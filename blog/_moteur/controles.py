@@ -191,7 +191,7 @@ def c4_originalite(corps: str, slug: str, meta: dict, reseau: bool) -> dict:
 
 
 LIGHTHOUSE = Path.home() / ".local/share/eperformance-outils/node_modules/.bin/lighthouse"
-REFERENCE = "/blog/erreurs-campagne-meta-ads.html"  # même habillage, mesurée en local et en ligne
+REFERENCE = "/mentions-legales"  # page textuelle v5.1 en production, même habillage sans image héroïque
 
 
 def lighthouse(url: str, categories: str) -> dict | None:
@@ -235,7 +235,7 @@ def c6_liens(soup: BeautifulSoup, slug: str, cfg: dict) -> dict:
     positions = sorted(a["data-blog-cta"] for a in ctas)
     if positions != ["fin", "haut", "milieu"]:
         erreurs.append(f"boutons {positions}")
-    cibles = {a["href"] for a in ctas}
+    cibles = {re.sub(r"[?&]utm_content=[^&]*", "", a["href"]).rstrip("?&") for a in ctas}
     if len(cibles) != 1:
         erreurs.append(f"plusieurs destinations : {sorted(cibles)}")
     for a in ctas:
@@ -258,21 +258,21 @@ def c6_liens(soup: BeautifulSoup, slug: str, cfg: dict) -> dict:
 
 
 def jetons_couleurs() -> dict[str, dict[str, str]]:
-    css = (RACINE / "assets/css/eperf.css").read_text(encoding="utf-8")
-    sombre_debut = css.index("[data-theme='dark']")
+    css = (RACINE / "assets/css/eperf-v5.css").read_text(encoding="utf-8")
+    clair_debut = css.index('[data-theme="light"]')
     lire = lambda bloc: dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})", bloc))
-    return {"clair": lire(css[:sombre_debut]), "sombre": lire(css[sombre_debut:sombre_debut + 4000])}
+    return {"sombre": lire(css[:clair_debut]), "clair": lire(css[clair_debut:clair_debut + 4000])}
 
 
 def c7_accessibilite(soup: BeautifulSoup, url: str) -> dict:
     erreurs = [f"image sans alt : {i.get('src')}" for i in soup.select("main img") if not i.get("alt")]
     erreurs += ["SVG sans <title>" for s in soup.select("main svg") if not s.find("title")]
     j = jetons_couleurs()
-    paires = {"texte": "text", "or": "gold", "vert": "green-text", "rouge": "red-text", "discret": "muted"}
+    paires = {"texte": "text", "secondaire": "text-sec", "or": "gold", "vert": "success", "rouge": "danger"}
     for theme, t in j.items():
         for nom, cle in paires.items():
-            if cle in t and "card" in t:
-                r = contraste(t[cle], t["card"])
+            if cle in t and "surface-1" in t:
+                r = contraste(t[cle], t["surface-1"])
                 if r < 4.5:
                     erreurs.append(f"{theme} : {nom} sur carte {r:.2f}:1")
     rapport = lighthouse(url, "accessibility")
@@ -310,20 +310,34 @@ def c8_poids(page: Path, url: str, port: int, reseau: bool) -> dict:
                     f"/ référence en local {ref_local / 1000:.2f} s)")
 
 
-def c9_vocabulaire(corps: str) -> dict:
+_EMOJIS_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+
+
+def c9_vocabulaire(corps: str, soup: BeautifulSoup | None = None) -> dict:
     erreurs = []
-    if re.search(r"\b(élèves?|apprenants?)\b", corps, re.I):
-        erreurs.append("« élèves » ou « apprenants » : dire « étudiants »")
+    if re.search(r"\b(élèves?|étudiants?|apprenants?|leçons?|quiz|école)\b", corps, re.I):
+        erreurs.append("vocabulaire scolaire interdit (élève, étudiant, apprenant, leçon, quiz, école)")
+    if re.search(r"\b(diagnostic gratuit|test de départ|cas concrets?|simulations?)\b", sans_accents(corps), re.I):
+        erreurs.append("terme pédagogique interdit (diagnostic gratuit, test de départ, cas concret, simulation)")
     if re.search(r"\d[\d\s,.]*\s?(€|euros?)\b", corps, re.I):
         erreurs.append("montant en euros")
-    return resultat(9, "Vocabulaire (étudiants, FCFA, budgets en $)", "ECHEC" if erreurs else "OK",
+    if "\u2014" in corps:
+        erreurs.append("tiret cadratin U+2014 interdit")
+    if _EMOJIS_RE.search(corps):
+        erreurs.append("émoji interdit")
+    if soup is not None:
+        for a in soup.select("a[href]"):
+            href = a.get("href", "")
+            if "wa.me" in href or "whatsapp.com" in href.lower():
+                erreurs.append(f"lien WhatsApp interdit ({href})")
+    return resultat(9, "Vocabulaire v5.1 (hors scolaire, FCFA/$, sans em-dash ni émoji)", "ECHEC" if erreurs else "OK",
                     "; ".join(erreurs) or "conforme")
 
 
 # Écran visé : téléphone 390 × 844. En mode --dump-dom, Chrome donne une fenêtre plus basse (757 px) :
 # on mesure donc la limite par rapport à 844 px (les blocs du haut ne dépendent pas de la hauteur).
 MESURE_JS = """<script>window.addEventListener('load',()=>document.fonts.ready.then(()=>setTimeout(()=>{const vh=844;
-const ban=document.getElementById('consent-banner');const lim=(ban&&!ban.hidden)?vh-ban.offsetHeight:vh;
+const ban=document.getElementById('cookieBanner');const lim=(ban&&!ban.classList.contains('hidden')&&ban.offsetHeight>0)?ban.getBoundingClientRect().top:vh;
 const b=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().bottom:99999};
 const v=document.querySelector('.verdict p');document.body.setAttribute('data-mesure',JSON.stringify({vh,lim,
 h1:b('.article-head h1'),verdict:b('.verdict'),cta:b('.cta-haut a'),mots:v?v.innerText.trim().split(/\\s+/).length:0,ban:ban?ban.offsetHeight:0}))},800)));</script>"""
@@ -368,7 +382,7 @@ def controler(slug: str, reseau: bool, port: int) -> list[dict]:
     return [
         c1_lecons(corps), c2_interdits(corps, cfg), c3_sources(soup, reseau), c4_originalite(corps, slug, meta, reseau),
         c5_seo(soup, meta, cfg), c6_liens(soup, slug, cfg), c7_accessibilite(soup, url), c8_poids(page, url, port, reseau),
-        c9_vocabulaire(corps), c10_premier_ecran(page, cfg, rapports / f"{slug}-390.png", port),
+        c9_vocabulaire(corps, soup), c10_premier_ecran(page, cfg, rapports / f"{slug}-390.png", port),
     ]
 
 
@@ -383,7 +397,7 @@ def statiques(slug: str, page: Path) -> list[dict]:
     soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
     corps = soup.select_one(".article-body").get_text(" ")
     res = [c2_interdits(corps, cfg), c3_sources(soup, False), c5_seo(soup, meta, cfg),
-           c6_liens(soup, slug, cfg), c9_vocabulaire(corps)]
+           c6_liens(soup, slug, cfg), c9_vocabulaire(corps, soup)]
     for r in res:  # sans réseau, le n° 3 est PARTIEL : les liens externes ont été testés à la rédaction
         if r["numero"] == 3 and r["statut"] == "PARTIEL":
             r["statut"] = "OK"

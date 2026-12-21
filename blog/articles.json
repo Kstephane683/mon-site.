@@ -74,17 +74,5 @@
     "category": "Formation",
     "date_iso": "2026-11-22",
     "date_modif": "2026-12-08"
-  },
-  {
-    "slug": "diagnostic-avant-campagne",
-    "title": "Diagnostic avant campagne : ce qu'il mesure vraiment",
-    "excerpt": "Ce qu'un diagnostic avant campagne calcule vraiment : marge nette, CAC plafond, LTV, payback. Ce qu'il ne peut pas voir, et comment lire le rapport.",
-    "image": "/blog/assets/diagnostic-avant-campagne-cover.svg",
-    "image_alt": "Quatre chiffres du diagnostic avant campagne : marge nette, CAC plafond, LTV et payback",
-    "date": "21/11/2026",
-    "reading": "12 min de lecture",
-    "author": "K. Stéphane",
-    "category": "Acquisition",
-    "date_iso": "2026-11-21"
   }
 ]

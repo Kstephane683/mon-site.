@@ -73,7 +73,7 @@ def bloc_cta(cfg: dict, meta: dict, position: str) -> str:
     """Un seul bouton, une seule destination par article (3 positions).
 
     Mode « suivant » (avant l'ouverture d'academy) : lien interne vers l'article le plus proche.
-    Mode « url » : blog_cta_url (/essai) avec UTM. Jamais de lien WhatsApp.
+    Mode « url » : blog_cta_url (https://academy.eperformance.pro/essai) avec UTM. Jamais de lien WhatsApp.
     """
     if cfg["cta_mode"] == "suivant":
         suivant = meta["suivant"]
@@ -85,8 +85,8 @@ def bloc_cta(cfg: dict, meta: dict, position: str) -> str:
     if position == "haut":
         texte = ""
     return (f'<div class="cta-bloc cta-{position}">{texte}'
-            f'<a class="btn btn-gold" data-blog-cta="{position}" href="{html.escape(cible)}">'
-            f'{html.escape(libelle)}</a></div>')
+            f'<a class="btn btn-primary" data-blog-cta="{position}" href="{html.escape(cible)}" '
+            f'rel="noopener" target="_blank">{html.escape(libelle)}</a></div>')
 
 
 def tableau(lignes: list[str]) -> str:
@@ -211,9 +211,12 @@ def jsonld(meta: dict, cfg: dict, paires: list[tuple[str, str]], canonique: str,
 
 
 def banniere_consentement() -> str:
-    """Bannière de consentement reprise de index.html (fichier commun lu, jamais modifié)."""
+    """Bannière de consentement v5.1 reprise de index.html (#cookieBanner)."""
     accueil = BeautifulSoup((RACINE / "index.html").read_text(encoding="utf-8"), "html.parser")
-    consent = accueil.find("div", id="consent-banner")
+    consent = accueil.find("aside", id="cookieBanner") or accueil.find("div", id="cookieBanner") or accueil.find("div", id="consent-banner")
+    if consent is None:
+        raise ValueError("bannière #cookieBanner introuvable dans index.html")
+    consent.name = "div"  # role="dialog" interdit sur <aside> par ARIA/axe
     for a in consent.find_all("a", href=True):
         if not a["href"].startswith(("/", "http", "#", "mailto:")):
             a["href"] = "/" + a["href"]
@@ -253,6 +256,7 @@ def construire(source: Path, apercu: bool, destination: Path | None = None) -> P
                      "JSONLD": jsonld(meta, cfg, paires, canonique, image)}.items():
         page = page.replace("{{" + cle + "}}", val)
     if apercu:  # pas de mesure sur les aperçus : les contrôles locaux ne doivent pas compter de fausses vues
+        page = page.replace('<html lang="fr" data-theme="dark">', '<html lang="fr" data-theme="dark" data-no-analytics="1">', 1)
         page = re.sub(r'<script[^>]*analytics\.eperformance\.pro[^>]*></script>\n?', "", page)
     reste = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if reste:
