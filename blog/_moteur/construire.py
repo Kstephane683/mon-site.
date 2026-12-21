@@ -148,6 +148,19 @@ def convertir(corps: str, meta: dict, cfg: dict) -> tuple[str, list[tuple[str, s
                 sortie.append(f'<p class="formule">{en_ligne(" ".join(contenu))}</p>')
             elif nom == "illustration":
                 sortie.append((GABARITS / "illustrations" / f"{meta['illustration']}.html").read_text(encoding="utf-8"))
+            elif nom == "figure":
+                parts = [p.strip() for p in " ".join(contenu).split("|")]
+                src_img = parts[0]
+                alt_img = parts[1] if len(parts) > 1 else meta.get("h1", "")
+                cap_img = parts[2] if len(parts) > 2 else ""
+                w_img = parts[3] if len(parts) > 3 else "1200"
+                h_img = parts[4] if len(parts) > 4 else "675"
+                cap_tag = f"<figcaption>{en_ligne(cap_img)}</figcaption>" if cap_img else ""
+                sortie.append(
+                    f'<figure class="article-figure"><img src="{html.escape(src_img)}" '
+                    f'alt="{html.escape(alt_img, quote=True)}" width="{html.escape(w_img)}" '
+                    f'height="{html.escape(h_img)}" loading="lazy"/>{cap_tag}</figure>'
+                )
             elif nom == "faq":
                 bloc, paires = faq(contenu)
                 h2s.append(("questions", "Vos questions"))

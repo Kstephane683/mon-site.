@@ -44,7 +44,7 @@ def mettre_en_file(source: Path, jour: str, port: int) -> Path:
     apercu = construire(source, apercu=True)
     og.generer(slug, port)
     resultats = controles.controler(slug, True, port)
-    rouges = [f"{r['numero']}. {r['nom']} : {r['statut']}" for r in resultats if r["statut"] != "OK"]
+    rouges = [f"{r['numero']}. {r['nom']} : {r['statut']} — {r['detail']}" for r in resultats if r["statut"] != "OK"]
     if rouges:
         sauvegarde = FILE.parent / f"_{slug}.avant-refonte.html"
         if sauvegarde.exists():  # refonte refusée : l'article en ligne reste intact

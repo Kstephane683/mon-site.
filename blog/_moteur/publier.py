@@ -117,6 +117,14 @@ def publier(jour: date) -> int:
     pages.rendre_index()
     pages.rendre_auteur()
     pages.maj_sitemap()
+    reseaux_src = dossier / "reseaux"
+    reseaux_racine = BLOG / "_reseaux"
+    if reseaux_racine.exists():
+        shutil.rmtree(reseaux_racine)
+    if reseaux_src.exists():
+        reseaux_dst = reseaux_racine / slug
+        reseaux_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(reseaux_src), str(reseaux_dst))
     shutil.rmtree(dossier)
     url = f"{pages.SITE}/blog/{slug}"
     restants = verifier_tampon()
