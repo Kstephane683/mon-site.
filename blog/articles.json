@@ -1,5 +1,18 @@
 [
   {
+    "slug": "erreurs-campagne-meta-ads",
+    "href": "/blog/erreurs-campagne-meta-ads.html",
+    "title": "Votre publicité Facebook ne marche pas ? 7 causes à vérifier avant de payer plus",
+    "excerpt": "Des clics, des messages, mais pas de ventes ? Les 7 causes à vérifier, dans l'ordre, avant d'augmenter votre budget publicitaire.",
+    "image": "/blog/assets/og/erreurs-campagne-meta-ads.jpg",
+    "image_alt": "Publicité Facebook qui ne marche pas : 7 causes à vérifier avant de payer plus",
+    "date": "23/12/2026",
+    "date_iso": "2026-12-23",
+    "reading": "7 min de lecture",
+    "author": "K. Stéphane",
+    "category": "Blocage"
+  },
+  {
     "slug": "publicite-facebook-petit-budget-ventes-arretent",
     "href": "/blog/publicite-facebook-petit-budget-ventes-arretent",
     "title": "Publicité Facebook à petit budget : des ventes au début, puis plus rien",
@@ -50,18 +63,6 @@
     "reading": "7 min de lecture",
     "author": "K. Stéphane",
     "category": "Décision"
-  },
-  {
-    "slug": "erreurs-campagne-meta-ads",
-    "title": "Campagne Meta Ads sans résultats : 6 erreurs à vérifier",
-    "excerpt": "Une campagne Meta Ads qui tourne sans résultat cache souvent six erreurs de pilotage. Ce qu'il faut vérifier, dans quel ordre, avant de la relancer.",
-    "image": "/blog/assets/erreurs-campagne-meta-ads-cover.svg",
-    "image_alt": "Campagne Meta Ads sans résultats : 6 erreurs à vérifier",
-    "date": "23/11/2026",
-    "reading": "5 min de lecture",
-    "author": "K. Stéphane",
-    "category": "Acquisition",
-    "date_iso": "2026-11-23"
   },
   {
     "slug": "decision-avant-campagne-publicitaire",
