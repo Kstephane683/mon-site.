@@ -13,6 +13,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
 import json
 import mimetypes
@@ -29,6 +30,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import horaires  # noqa: E402
 from file_attente import notifier  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -139,6 +141,19 @@ def _tg_creds() -> tuple[str, str]:
     return tok, chat
 
 
+ECHECS: list[str] = []  # messages perdus malgré les reprises, pour le compte rendu
+
+
+def _attente(erreur: Exception) -> float:
+    """Telegram dit combien de secondes patienter quand on envoie trop vite (429)."""
+    if isinstance(erreur, urllib.error.HTTPError) and erreur.code == 429:
+        try:
+            return min(60, json.loads(erreur.read())["parameters"]["retry_after"] + 1)
+        except (ValueError, KeyError):
+            return 20
+    return 3
+
+
 def _tg_multipart(method: str, fields: dict[str, str], files: dict[str, tuple[str, bytes, str]]) -> dict:
     tok, chat = _tg_creds()
     if os.environ.get("ESSAI") == "1":
@@ -174,17 +189,19 @@ def _tg_multipart(method: str, fields: dict[str, str], files: dict[str, tuple[st
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="ignore")[:300]
-            print(f"[telegram] HTTP {e.code} sur {method} : {err_body}", file=sys.stderr)
+            print(f"[telegram] HTTP {e.code} sur {method}", file=sys.stderr)
             if e.code == 429 and tentative < 2:
-                time.sleep(5)
+                time.sleep(_attente(e))
                 continue
+            print(e.read().decode("utf-8", errors="ignore")[:300], file=sys.stderr)
+            ECHECS.append(method)
             return {"ok": False, "code": e.code}
         except Exception as e:  # noqa: BLE001
             print(f"[telegram] erreur {type(e).__name__} sur {method}", file=sys.stderr)
             if tentative < 2:
                 time.sleep(3)
                 continue
+            ECHECS.append(method)
             return {"ok": False}
     return {"ok": False}
 
@@ -220,12 +237,16 @@ def _tg_text(text: str, html_actif: bool = False) -> None:
             champs |= {"parse_mode": "HTML", "disable_web_page_preview": "true"}
         donnees = urllib.parse.urlencode(champs).encode()
         req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=donnees, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=30):
-                pass
-        except Exception as e:  # noqa: BLE001
-            print(f"[telegram] échec sendMessage : {type(e).__name__}", file=sys.stderr)
-        time.sleep(0.4)
+        for tentative in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=30):
+                    break
+            except Exception as e:  # noqa: BLE001
+                print(f"[telegram] échec sendMessage, essai {tentative + 1} : {type(e).__name__}", file=sys.stderr)
+                time.sleep(_attente(e))
+        else:
+            ECHECS.append(bloc[:60])
+        time.sleep(0.6)
 
 
 def _tg_send_media(method: str, field: str, path: Path, caption_header: str, full_text: str | None = None,
@@ -346,11 +367,12 @@ def _lire_txt(dossier: Path, nom_fichier: str | None) -> str:
     return p.read_text(encoding="utf-8").strip() if p.exists() else ""
 
 
-def _envoyer_v2(dossier: Path, m: dict) -> None:
-    """Manifeste de la fabrique : une liste d'envois (un média, puis ses textes prêts à coller)."""
-    total = len(m["envois"])
-    for rang, envoi in enumerate(m["envois"], 1):
-        entete = f"{rang}/{total} · {envoi['titre']}"
+def _envoyer_v2(dossier: Path, m: dict, jour: dt.date | None = None) -> None:
+    """Manifeste de la fabrique : le plan du jour, puis chaque média à son heure avec ses textes prêts à coller."""
+    _tg_text(horaires.plan(m, jour))
+    envois = horaires.ranger(m["envois"])
+    for rang, envoi in enumerate(envois, 1):
+        entete = " · ".join(x for x in (f"{rang}/{len(envois)}", envoi["heure"], envoi["titre"]) if x)
         medias = [dossier / f for f in envoi.get("fichiers", [])]
         genre = envoi["type"]
         if genre == "video":

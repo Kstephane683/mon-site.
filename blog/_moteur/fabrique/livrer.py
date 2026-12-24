@@ -25,13 +25,14 @@ DUREE_MAX = 900
 
 
 def fabriquer(slug: str, sortie: Path) -> None:
-    r = subprocess.run(
-        ["node", str(FABRIQUE / "fabriquer.mjs"), slug, str(sortie), "tout"],
-        capture_output=True, text=True, timeout=DUREE_MAX,
-    )
-    print(r.stdout, r.stderr, sep="")
-    if r.returncode or "DEBORDE" in r.stderr:
-        raise RuntimeError(f"{slug} : fabrication refusée ({r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'erreur'})")
+    for outil, *reste in (("fabriquer.mjs", "tout"), ("tiktok.mjs",)):
+        r = subprocess.run(
+            ["node", str(FABRIQUE / outil), slug, str(sortie), *reste],
+            capture_output=True, text=True, timeout=DUREE_MAX,
+        )
+        print(r.stdout, r.stderr, sep="")
+        if r.returncode or "DEBORDE" in r.stderr:
+            raise RuntimeError(f"{slug} : fabrication refusée ({r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'erreur'})")
 
 
 def livrer(source: Path) -> str:

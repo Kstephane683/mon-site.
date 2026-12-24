@@ -44,6 +44,8 @@ export async function promo(nom, d, quoi = 'tout', b = null) {
   mkdirSync(d, { recursive: true }); const l = (r) => `https://academy.eperformance.pro/essai?utm_source=${r}&utm_medium=social&utm_campaign=${nom.slice(11)}`
   const T = { 'instagram.txt': q.ig, 'facebook-reel.txt': (q.fb ?? q.ig).replaceAll('Lien dans ma bio', 'Lien en commentaire').replaceAll('lien dans ma bio', 'lien en commentaire').replaceAll('est dans ma bio', 'est en commentaire'), 'facebook-commentaire.txt': `Essaie gratuitement : ${l('facebook')}`, 'linkedin.txt': q.li, 'linkedin-commentaire.txt': `L’essai gratuit : ${l('linkedin')}`, 'snapchat.txt': q.snap, 'whatsapp.txt': `${q.wa}\n${l('whatsapp')}` }
   if (quoi !== 'video') for (const [n, t] of Object.entries(T)) writeFileSync(join(d, n), t.trim() + '\n')
+  if (quoi !== 'video') writeFileSync(join(d, 'manifest.json'), JSON.stringify({ version: 2, slug: nom, title: q.titre, envois: [{ titre: 'VIDÉO VERTICALE · Instagram, réel Facebook, LinkedIn, Snapchat, statut WhatsApp', type: 'video', fichiers: ['video.mp4'], textes: [
+    ['LINKEDIN · texte de la vidéo', 'linkedin.txt'], ['LINKEDIN · à mettre en premier commentaire', 'linkedin-commentaire.txt'], ['INSTAGRAM · légende', 'instagram.txt'], ['RÉEL FACEBOOK · légende', 'facebook-reel.txt'], ['FACEBOOK · à mettre en premier commentaire', 'facebook-commentaire.txt'], ['SNAPCHAT · titre', 'snapchat.txt'], ['STATUT WHATSAPP · texte', 'whatsapp.txt']] }] }, null, 1) + '\n')
   if (quoi !== 'textes') { const mien = !b; b ??= await navigateur(); const i = await faireVideo(b, q, join(d, 'video.mp4')); if (mien) await b.close(); console.log(`${nom} vidéo ${i.duree.toFixed(1)} s`) }
   return q
 }

@@ -5,12 +5,16 @@
  "article_url": "https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook",
  "envois": [
   {
-   "titre": "VIDÉO VERTICALE · Instagram, réel Facebook, Snapchat, statut WhatsApp",
+   "titre": "VIDÉO VERTICALE · TikTok, Instagram, réel Facebook, Snapchat, statut WhatsApp",
    "type": "video",
    "fichiers": [
     "video.mp4"
    ],
    "textes": [
+    [
+     "TIKTOK · texte de la vidéo",
+     "tiktok.txt"
+    ],
     [
      "INSTAGRAM · légende",
      "instagram.txt"
@@ -26,6 +30,33 @@
     [
      "STATUT WHATSAPP · texte",
      "whatsapp.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "TIKTOK · carrousel de 10 photos",
+   "type": "album",
+   "fichiers": [
+    "tt-01.jpg",
+    "tt-02.jpg",
+    "tt-03.jpg",
+    "tt-04.jpg",
+    "tt-05.jpg",
+    "tt-06.jpg",
+    "tt-07.jpg",
+    "tt-08.jpg",
+    "tt-09.jpg",
+    "tt-10.jpg"
+   ],
+   "textes": [
+    [
+     "TIKTOK · titre du carrousel",
+     null,
+     "Plusieurs pays dans une pub : le piège"
+    ],
+    [
+     "TIKTOK · texte du carrousel",
+     "tiktok-carrousel.txt"
     ]
    ]
   },

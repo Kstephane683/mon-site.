@@ -1,0 +1,14 @@
+Sur le tableau de bord, une vente rentable et une vente à perte se ressemblent.
+
+Quatre chiffres permettent de les distinguer, avant de dépenser :
+
+1. La marge réelle. Exemple : 25 000 FCFA de prix, 10 100 FCFA de marge.
+2. Le coût maximum par client. Ici, 10 100 au premier achat.
+3. La valeur d’un client. Avec 35 % de rachat : 13 635 FCFA.
+4. Le délai pour récupérer la dépense.
+
+À 6 000 FCFA par client, on gagne. À 14 000, on perd au premier achat, et il faut savoir si la trésorerie peut attendre le second.
+
+Lequel de ces quatre chiffres est le plus difficile à obtenir chez toi ?
+
+#Rentabilité #MetaAds #Gestion

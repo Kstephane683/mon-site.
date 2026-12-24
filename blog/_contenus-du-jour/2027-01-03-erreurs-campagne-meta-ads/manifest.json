@@ -1,0 +1,133 @@
+{
+ "version": 2,
+ "slug": "erreurs-campagne-meta-ads",
+ "title": "7 causes, dans le bon ordre",
+ "article_url": "https://eperformance.pro/blog/erreurs-campagne-meta-ads",
+ "envois": [
+  {
+   "titre": "VIDÉO VERTICALE · TikTok, Instagram, réel Facebook, Snapchat, statut WhatsApp",
+   "type": "video",
+   "fichiers": [
+    "video.mp4"
+   ],
+   "textes": [
+    [
+     "TIKTOK · texte de la vidéo",
+     "tiktok.txt"
+    ],
+    [
+     "INSTAGRAM · légende",
+     "instagram.txt"
+    ],
+    [
+     "RÉEL FACEBOOK · légende",
+     "facebook-reel.txt"
+    ],
+    [
+     "SNAPCHAT · titre",
+     "snapchat.txt"
+    ],
+    [
+     "STATUT WHATSAPP · texte",
+     "whatsapp.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "TIKTOK · carrousel de 10 photos",
+   "type": "album",
+   "fichiers": [
+    "tt-01.jpg",
+    "tt-02.jpg",
+    "tt-03.jpg",
+    "tt-04.jpg",
+    "tt-05.jpg",
+    "tt-06.jpg",
+    "tt-07.jpg",
+    "tt-08.jpg",
+    "tt-09.jpg",
+    "tt-10.jpg"
+   ],
+   "textes": [
+    [
+     "TIKTOK · titre du carrousel",
+     null,
+     "Pub sans vente : 7 causes dans l’ordre"
+    ],
+    [
+     "TIKTOK · texte du carrousel",
+     "tiktok-carrousel.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "FACEBOOK · image",
+   "type": "photo",
+   "fichiers": [
+    "facebook.jpg"
+   ],
+   "textes": [
+    [
+     "FACEBOOK · texte du post",
+     "facebook-image.txt"
+    ],
+    [
+     "FACEBOOK · à mettre en premier commentaire",
+     "facebook-commentaire.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "LINKEDIN · document PDF, 11 pages",
+   "type": "pdf",
+   "nom": "erreurs-campagne-meta-ads.pdf",
+   "titre_pdf": "Campagne Meta Ads sans ventes : les 7 causes dans l’ordre",
+   "fichiers": [
+    "li-01.jpg",
+    "li-02.jpg",
+    "li-03.jpg",
+    "li-04.jpg",
+    "li-05.jpg",
+    "li-06.jpg",
+    "li-07.jpg",
+    "li-08.jpg",
+    "li-09.jpg",
+    "li-10.jpg",
+    "li-11.jpg"
+   ],
+   "textes": [
+    [
+     "LINKEDIN · titre du document",
+     null,
+     "Campagne Meta Ads sans ventes : les 7 causes dans l’ordre"
+    ],
+    [
+     "LINKEDIN · texte du post",
+     "linkedin.txt"
+    ],
+    [
+     "LINKEDIN · à mettre en premier commentaire",
+     "linkedin-commentaire.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "FICHE GOOGLE · image",
+   "type": "photo",
+   "fichiers": [
+    "fiche-google.jpg"
+   ],
+   "textes": [
+    [
+     "FICHE GOOGLE · texte",
+     "fiche-google.txt"
+    ],
+    [
+     "FICHE GOOGLE · bouton « En savoir plus »",
+     null,
+     "https://eperformance.pro/blog/erreurs-campagne-meta-ads?utm_source=gbp&utm_medium=post&utm_campaign=erreurs-campagne-meta-ads"
+    ]
+   ]
+  }
+ ]
+}

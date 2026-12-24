@@ -1,0 +1,48 @@
+{
+ "version": 2,
+ "slug": "2027-01-21-blasons",
+ "title": "Un blason pour chaque chose maîtrisée",
+ "envois": [
+  {
+   "titre": "VIDÉO VERTICALE · TikTok, Instagram, réel Facebook, LinkedIn, Snapchat, statut WhatsApp",
+   "type": "video",
+   "fichiers": [
+    "video.mp4"
+   ],
+   "textes": [
+    [
+     "LINKEDIN · texte de la vidéo",
+     "linkedin.txt"
+    ],
+    [
+     "LINKEDIN · à mettre en premier commentaire",
+     "linkedin-commentaire.txt"
+    ],
+    [
+     "TIKTOK · texte de la vidéo",
+     "tiktok.txt"
+    ],
+    [
+     "INSTAGRAM · légende",
+     "instagram.txt"
+    ],
+    [
+     "RÉEL FACEBOOK · légende",
+     "facebook-reel.txt"
+    ],
+    [
+     "FACEBOOK · à mettre en premier commentaire",
+     "facebook-commentaire.txt"
+    ],
+    [
+     "SNAPCHAT · titre",
+     "snapchat.txt"
+    ],
+    [
+     "STATUT WHATSAPP · texte",
+     "whatsapp.txt"
+    ]
+   ]
+  }
+ ]
+}

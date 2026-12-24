@@ -1,0 +1,59 @@
+# Envoie sur Telegram les contenus réseaux des jours sans article : la veille au soir, avec des reprises le matin.
+# Tout est déjà fabriqué dans blog/_contenus-du-jour/ : aucun agent, aucun quota. Les jours d'article, blog-publication.yml s'en charge.
+name: Contenus du jour · Telegram
+
+on:
+  schedule:
+    - cron: "23 16 * * *"
+    - cron: "41 18 * * *"
+    - cron: "53 6 * * *"
+    - cron: "11 9 * * *"
+  workflow_dispatch:
+    inputs:
+      jour:
+        description: "Envoyer jusqu'à cette date comprise (AAAA-MM-JJ), vide = automatique"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# Groupe à part : une exécution en attente ne doit jamais remplacer la publication d'un article.
+concurrency:
+  group: contenus-du-jour
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      JOUR: ${{ inputs.jour }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dépendances
+        run: pip install --quiet beautifulsoup4 pillow
+
+      - name: Envoyer
+        run: python3 blog/_moteur/contenus_du_jour.py ${JOUR:+--jour "$JOUR"}
+
+      - name: Ranger ce qui est parti
+        if: always()
+        run: |
+          git add -A blog
+          git diff --cached --quiet && exit 0
+          git config user.name "ePerformance"
+          git config user.email "bonjour@eperformance.pro"
+          git commit -m "contenus: envoi du jour sur Telegram"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

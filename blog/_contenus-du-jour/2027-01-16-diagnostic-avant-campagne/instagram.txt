@@ -1,0 +1,13 @@
+Tu vends à 25 000 FCFA. Il te reste combien, vraiment ?
+
+Dans cet exemple : 10 100 FCFA, une fois tout payé.
+
+Un client à 6 000 : tu gagnes 4 100.
+Un client à 10 100 : tu travailles gratuitement.
+Un client à 14 000 : tu perds 3 900.
+
+Et dans les trois cas, Meta t’affiche une vente.
+
+Tu connais ta marge ? Oui, non, ou à peu près ?
+
+#rentabilite #metaads #commerceafrique #entrepreneurafricain

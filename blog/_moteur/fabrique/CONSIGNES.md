@@ -12,8 +12,10 @@ Tout se prépare **d'avance**, sur demande de K. Stéphane, dès que des article
 3. Relis deux ou trois fichiers de `contenus/` : ce sont les modèles de ton, de rythme et de longueur. Choisis un univers de départ différent de ceux des trois derniers articles.
 4. Écris le fichier, puis contrôle : `node blog/_moteur/fabrique/controler.mjs <slug>`. Corrige jusqu'à « Bon. ».
 5. `PLAYWRIGHT=<chemin de playwright/index.mjs> python3 blog/_moteur/fabrique/livrer.py blog/_moteur/fabrique/contenus/<slug>.json` : fabrique tout et pose le paquet dans la file. Regarde la vidéo et les images avant d'aller plus loin.
-6. Promo du lendemain, facultative : `promo_du_lendemain.py <dossier reseaux> <dossier de la promo>`.
-7. Commit et envoi sur `main`. `ESSAI=1` : aucun message Telegram ne part.
+6. TikTok est compris : `livrer.py` ajoute le carrousel plein écran et les textes du champ `tt`. Sans ce champ, le contenu est refusé.
+7. Jours sans article (promos, anciens articles) : `node fabriquer.mjs <date>-<nom> <dossier>`, puis `tiktok.mjs`, puis pose le paquet dans `blog/_contenus-du-jour/<AAAA-MM-JJ>-<nom>/`. Il part tout seul la veille au soir.
+8. `python3 blog/_moteur/essais_contenus.py` : tous les paquets en file doivent être complets.
+9. Commit et envoi sur `main`. `ESSAI=1` : aucun message Telegram ne part.
 
 ## À qui on parle
 
@@ -43,7 +45,8 @@ Un commerçant, un vendeur ou un prestataire d'Afrique francophone qui paie des 
  "li": "texte LinkedIn : 600 à 1 200 caractères, tutoiement, une question, 3 mots-dièse",
  "snap": "80 caractères au plus",
  "wa": "statut WhatsApp : une phrase qui donne envie d'ouvrir le lien, ajouté tout seul",
- "gg": "fiche Google : vouvoiement, 200 à 300 caractères, sans numéro de téléphone"
+ "gg": "fiche Google : vouvoiement, 200 à 300 caractères, sans numéro de téléphone",
+ "tt": {"v": "texte de la vidéo TikTok : commence par la question que les gens tapent dans la recherche, 4 mots-dièse", "t": "titre du carrousel, 90 caractères au plus", "c": "texte du carrousel, 4 mots-dièse"}
 }
 ```
 
@@ -74,3 +77,7 @@ Clés communes : `f` la forme, `k` petite étiquette, `t` titre (`*mot*` met en 
 
 Rythme de la vidéo : 18 à 26 secondes, trois formes différentes au moins, jamais deux `liste` de suite, `fin` en dernier.
 PDF : `portrait` ou `mots` en couverture, une idée par page, une page « à garder » avec les gestes, `fin` en dernier.
+
+## Ordre et heures
+
+`blog/_moteur/horaires.py` fixe l'ordre des envois Telegram et les heures conseillées. Le premier message donne toujours le plan du jour. Pour changer une heure, change ce seul fichier.
