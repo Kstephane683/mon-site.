@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 const { chromium } = await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : 'playwright')
-const TAILLES = { video: [1080, 1920], page: [1080, 1350], image: [1080, 1350], google: [1200, 900] }
+const TAILLES = { video: [1080, 1920], page: [1080, 1350], image: [1080, 1350], google: [1200, 900], carre: [1080, 1080] }
 export async function navigateur() { return chromium.launch({ args: ['--allow-file-access-from-files'] }) }
 export async function page(b, q) {
   const [width, height] = TAILLES[q.format], p = await b.newPage({ viewport: { width, height } })

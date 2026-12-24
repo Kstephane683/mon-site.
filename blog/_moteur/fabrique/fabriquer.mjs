@@ -5,13 +5,18 @@ import { join } from 'node:path'
 import { images, navigateur, page, video } from './rendu.mjs'
 import { STYLES, creerSon } from './son.mjs'
 import { fautes, lire } from './regles.mjs'
+import { caler, melanger } from './voix.mjs'
 const SITE = 'https://eperformance.pro/blog/'
 const lien = (slug, r) => `${SITE}${slug}?utm_source=${r}&utm_medium=social&utm_campaign=${slug}`
 /** La vidéo verticale, avec sa musique calée sur les changements de scène. */
-export async function faireVideo(b, q, sortie) {
-  const v = { format: 'video', ...q.video }, { p, info } = await page(b, v); await p.close()
-  const son = sortie.replace(/\.mp4$/, '.wav'); creerSon({ duree: info.duree, coupes: info.scenes.map(([a]) => a), style: q.son ?? 'afro', graine: q.titre.length }, son)
-  await video(b, v, sortie, { son }); unlinkSync(son); return info
+export async function faireVideo(b, q, sortie, voix = null) {
+  const lire = async (v) => { const { p, info } = await page(b, v); await p.close(); return info }
+  const base = { format: 'video', ...q.video }, brute = await lire(base)
+  const v = voix ? { ...base, scenes: caler(base.scenes, voix, brute) } : base, info = voix ? await lire(v) : brute
+  const musique = sortie.replace(/\.mp4$/, '.wav'), son = voix ? sortie.replace(/\.mp4$/, '.mix.wav') : musique
+  creerSon({ duree: info.duree, coupes: info.scenes.map(([a]) => a), style: q.son ?? 'afro', graine: q.titre.length }, musique)
+  if (voix) melanger(musique, voix, info, son)
+  await video(b, v, sortie, { son }); for (const f of new Set([musique, son])) unlinkSync(f); return info
 }
 export async function fabriquer(slug, d, quoi = 'tout', b = null) {
   const q = await lire(slug), f = fautes(q); if (!STYLES.includes(q.son)) f.push(`son inconnu : ${q.son}`)

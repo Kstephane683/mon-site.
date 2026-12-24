@@ -89,3 +89,6 @@ em{font-style:normal;color:var(--n2)}
 .video.pub{--ph:350px;--pb:672px;--gap:44px}.video.pub .sig{top:276px}
 .image.pub .t.moyen{font-size:96px}.image.pub{--ph:96px;--pb:150px}
 .alerte .b0 b.ok{color:#FFE14D}.alerte .b0 b.ko{color:#130705}.image .alerte .sig,.image.pub .alerte .sig{bottom:84px}
+.in:has(.cote){position:static;padding:0}.cote{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:36px;padding:0 60px 0 72px}.cote>div:first-child{flex:1;min-width:0}.cote .t{overflow-wrap:normal}.cote .tel{flex:none}
+/* carré du catalogue WhatsApp : le téléphone en rogne 10 % de chaque côté, rien d'utile hors du centre */
+.carre{--px:152px!important}.carre .sig{left:152px!important;right:auto!important}.carre .cote{padding:0 148px 0 152px;gap:24px}
