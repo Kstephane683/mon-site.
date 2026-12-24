@@ -254,7 +254,7 @@ Meta Pixel. Aucun traceur tiers ne part avant un choix explicite.
 
 - Nécessaires (toujours actifs) : thème, choix de consentement — `localStorage`
 - Mesure d'audience (consentement) : GA4 `G-Z7QW8BCYQ1`, Clarity `w2e89n0biv`
-- Publicité (consentement) : Meta Pixel `1592627695615531`
+- Publicité (consentement) : Meta Pixel `4558744451042843`
 
 **Ne pas réintroduire de script de mesure en dur dans une page.** Pour rouvrir le
 bandeau depuis un autre endroit du site : `window.eperfConsent.open()`.
