@@ -68,7 +68,11 @@
   }
 
   /* 3. Tracking : Umami (sans cookie par defaut), Clarity & Meta Pixel apres consentement */
+  /* Appareil de l'equipe (cookie pose depuis l'administration de l'Academy) : aucune mesure */
+  var sansMesure = /(?:^|; )ep_sans_mesure=1/.test(document.cookie);
+
   function loadUmami() {
+    if (sansMesure) return;
     if (document.documentElement.hasAttribute('data-no-analytics')) return;
     if (document.querySelector('script[data-website-id="' + UMAMI_ID + '"]')) return;
     var s = document.createElement('script');
@@ -82,7 +86,7 @@
   loadUmami();
 
   function loadClarity() {
-    if (clarityLoaded) return;
+    if (sansMesure || clarityLoaded) return;
     clarityLoaded = true;
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -104,7 +108,7 @@
   }
 
   function loadMetaPixel() {
-    if (metaLoaded) return;
+    if (sansMesure || metaLoaded) return;
     metaLoaded = true;
     if (!window.fbq) {
       var n = window.fbq = function () {
