@@ -269,7 +269,7 @@ def construire(source: Path, apercu: bool, destination: Path | None = None) -> P
                      "JSONLD": jsonld(meta, cfg, paires, canonique, image)}.items():
         page = page.replace("{{" + cle + "}}", val)
     if apercu:  # pas de mesure sur les aperçus : les contrôles locaux ne doivent pas compter de fausses vues
-        page = page.replace('<html lang="fr" data-theme="dark">', '<html lang="fr" data-theme="dark" data-no-analytics="1">', 1)
+        page = page.replace('<html lang="fr" data-theme="light">', '<html lang="fr" data-theme="light" data-no-analytics="1">', 1)
         page = re.sub(r'<script[^>]*analytics\.eperformance\.pro[^>]*></script>\n?', "", page)
     reste = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if reste:

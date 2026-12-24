@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var THEME_KEY = 'eperf-theme';
+  var THEME_KEY = 'eperf-mode'; // nouvelle clé : l'ancienne enregistrait « sombre » à chaque visite, sans choix
   var COOKIE_KEY = 'eperf_v5_cookie_prefs';
   var UMAMI_ID = 'bd5f2ffe-76a6-4684-ba41-2f0126648cd6';
   var UMAMI_SRC = 'https://analytics.eperformance.pro/script.js';
@@ -20,16 +20,16 @@
     return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
   }
 
-  /* 1. Theme Sombre Luxe (defaut) / Clair Editorial */
+  /* 1. Theme : clair par defaut, sombre au choix du visiteur (garde seulement apres un clic) */
   function getTheme() {
     var current = document.documentElement.getAttribute('data-theme');
-    return current === 'light' ? 'light' : 'dark';
+    return current === 'dark' ? 'dark' : 'light';
   }
 
-  function applyTheme(theme) {
-    var t = theme === 'light' ? 'light' : 'dark';
+  function applyTheme(theme, choisi) {
+    var t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    if (choisi) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
     var metaColor = document.querySelector('meta[name="theme-color"]');
     if (metaColor) metaColor.setAttribute('content', t === 'light' ? '#f7f5f0' : '#08080c');
     var nextLabel = t === 'light' ? 'Mode sombre' : 'Mode clair';
@@ -42,7 +42,7 @@
   applyTheme(getTheme());
   document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+      applyTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
     });
   });
 
