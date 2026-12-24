@@ -13,6 +13,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import mimetypes
 import os
@@ -188,7 +189,13 @@ def _tg_multipart(method: str, fields: dict[str, str], files: dict[str, tuple[st
     return {"ok": False}
 
 
-def _tg_text(text: str) -> None:
+def _tg_copiable(titre: str, texte: str) -> None:
+    """Un texte prêt à coller : sur le téléphone, un appui sur le bloc le copie en entier."""
+    corps = html.escape(texte.strip(), quote=False)
+    _tg_text(f"<b>{html.escape(titre, quote=False)}</b>\n<pre>{corps}</pre>", html_actif=True)
+
+
+def _tg_text(text: str, html_actif: bool = False) -> None:
     tok, chat = _tg_creds()
     if os.environ.get("ESSAI") == "1":
         print(f"[telegram ESSAI] sendMessage ({len(text)} car.)")
@@ -208,7 +215,10 @@ def _tg_text(text: str) -> None:
         blocs.append(reste)
 
     for bloc in blocs:
-        donnees = urllib.parse.urlencode({"chat_id": chat, "text": bloc, "disable_web_page_preview": "false"}).encode()
+        champs = {"chat_id": chat, "text": bloc, "disable_web_page_preview": "false"}
+        if html_actif:
+            champs |= {"parse_mode": "HTML", "disable_web_page_preview": "true"}
+        donnees = urllib.parse.urlencode(champs).encode()
         req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=donnees, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=30):
@@ -336,12 +346,39 @@ def _lire_txt(dossier: Path, nom_fichier: str | None) -> str:
     return p.read_text(encoding="utf-8").strip() if p.exists() else ""
 
 
+def _envoyer_v2(dossier: Path, m: dict) -> None:
+    """Manifeste de la fabrique : une liste d'envois (un média, puis ses textes prêts à coller)."""
+    total = len(m["envois"])
+    for rang, envoi in enumerate(m["envois"], 1):
+        entete = f"{rang}/{total} · {envoi['titre']}"
+        medias = [dossier / f for f in envoi.get("fichiers", [])]
+        genre = envoi["type"]
+        if genre == "video":
+            dimensions = {"supports_streaming": "true", "width": "1080", "height": "1920"}
+            _tg_send_media("sendVideo", "video", medias[0], entete, None, dimensions)
+        elif genre == "photo":
+            _tg_send_media("sendPhoto", "photo", medias[0], entete)
+        elif genre == "album":
+            _tg_send_album(medias, entete)
+        elif genre == "pdf":
+            with tempfile.TemporaryDirectory() as tmp:
+                pdf = _construire_pdf_jpeg(medias, envoi["titre_pdf"], Path(tmp) / envoi["nom"])
+                _tg_send_media("sendDocument", "document", pdf, entete)
+        for titre, fichier, *direct in envoi.get("textes", []):
+            texte = direct[0] if direct else _lire_txt(dossier, fichier)
+            if texte:
+                _tg_copiable(titre, texte)
+
+
 def envoyer_pack_telegram(slug: str, url: str) -> bool:
     dossier = BLOG / "_reseaux" / slug
     manifest_path = dossier / "manifest.json"
     if not manifest_path.exists():
         return False
     m = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if m.get("version") == 2:
+        _envoyer_v2(dossier, m)
+        return True
 
     # 1. Facebook
     fb = m.get("facebook", {})
