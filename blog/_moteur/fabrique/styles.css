@@ -85,3 +85,7 @@ em{font-style:normal;color:var(--n2)}
 
 /* sans barre de progression : carrousel TikTok, publicités */
 .nu .pr{display:none}
+/* publicité verticale : haut 14 % et bas 35 % libres, comme Meta le demande pour les réels */
+.video.pub{--ph:350px;--pb:672px;--gap:44px}.video.pub .sig{top:276px}
+.image.pub .t.moyen{font-size:96px}.image.pub{--ph:96px;--pb:150px}
+.alerte .b0 b.ok{color:#FFE14D}.alerte .b0 b.ko{color:#130705}.image .alerte .sig,.image.pub .alerte .sig{bottom:84px}
