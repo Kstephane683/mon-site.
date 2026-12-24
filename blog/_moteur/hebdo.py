@@ -19,7 +19,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent / "fabrique")]
+import en_attente  # noqa: E402
 from file_attente import elements, entree, notifier  # noqa: E402
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -60,6 +61,9 @@ def rapport(jours: int) -> tuple[str, str]:
                for a in publies] or ["- aucun"]
     lignes += ["", f"## File d'attente : {len(file)} article(s) prêt(s) (objectif 6, alerte sous 3)"]
     lignes += [f"- {e['date']} · {e['title']}" for e in file] or ["- vide"]
+    sans_contenus = [a for a in en_attente.a_preparer() if a["etat"] == "en attente"]
+    lignes += ["", "## Contenus réseaux à préparer"]
+    lignes += [f"- {a['date']} · {a['slug']}" for a in sans_contenus] or ["- tout est prêt"]
     lignes += ["", "## Mesure (Umami, sans cookie)"]
     ev: dict[str, int] = {}
     if vues is None or evenements is None:
@@ -80,6 +84,11 @@ def rapport(jours: int) -> tuple[str, str]:
     if vues is not None and evenements is not None:
         resume += (f"\nVues blog : {sum(v['y'] for v in vues if v['x'].startswith('/blog'))} · "
                    f"clics bouton : {ev.get('blog_cta', 0)} · lectures 75 % : {ev.get('blog_scroll_75', 0)}")
+    if sans_contenus:
+        resume += (f"\nÀ FAIRE : {len(sans_contenus)} article(s) en file sans contenus réseaux, "
+                   f"le premier paraît le {sans_contenus[0]['date']}. Demande-les à Claude Code.")
+    else:
+        resume += "\nContenus réseaux : tous prêts."
     return texte, resume
 
 

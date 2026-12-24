@@ -2,25 +2,10 @@
 // Lit contenus/<slug>.mjs, écrit video.mp4, facebook.jpg, li-XX.jpg, fiche-google.jpg, les textes et manifest.json.
 import { mkdirSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { images, navigateur, page, video } from './rendu.mjs'
 import { STYLES, creerSon } from './son.mjs'
-const SITE = 'https://eperformance.pro/blog/', MIN_PAGES = 10
-export const THEMES = ['or', 'nuit', 'papier', 'alerte', 'foret', 'wax', 'brut', 'console', 'ciel']
-/** Apostrophes courbes partout. */
-export const propre = (x) => typeof x === 'string' ? x.replace(/(\p{L})'/gu, '$1’') : Array.isArray(x) ? x.map(propre) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, propre(v)])) : x
-export async function lire(slug) { return propre((await import(pathToFileURL(join(import.meta.dirname, 'contenus', `${slug}.mjs`)).href)).default) }
-const INTERDITS = [[/[—–]/, 'tiret long'], [/\p{Extended_Pictographic}/u, 'emoji'], [/wa\.me/i, 'lien wa.me'], [/\b(ventes? garanties?|résultats? garantis?|clients? garantis?|100 ?% s[uû]r|sans risque|résultats? assurés?)\b/i, 'promesse'], [/chariow/i, 'prestataire nommé'], [/\*\*/, 'gras Markdown']]
-/** Les règles que chaque contenu doit respecter ; renvoie la liste des fautes. */
-export function fautes(q, article = true) {
-  const f = [], tout = JSON.stringify(q)
-  for (const [r, n] of INTERDITS) if (r.test(tout)) f.push(`${n} : ${tout.match(r)[0]}`)
-  if (q.video) { if (q.video.scenes.length < 5) f.push('vidéo : moins de 5 scènes'); if (/https?:|\.pro\b|\.com\b/.test(JSON.stringify(q.video))) f.push('vidéo : adresse affichée (Snapchat la limite)') }
-  if (article) { if (!q.pdf || q.pdf.scenes.length < MIN_PAGES) f.push(`PDF : ${q.pdf?.scenes.length ?? 0} pages, minimum ${MIN_PAGES}`); for (const k of ['ig', 'fb', 'li', 'snap', 'wa', 'gg']) if (!q[k]) f.push(`texte manquant : ${k}`) }
-  if ((q.ig?.length ?? 0) > 2200) f.push('Instagram : plus de 2 200 caractères'); if ((q.li?.length ?? 0) > 3000) f.push('LinkedIn : plus de 3 000 caractères')
-  for (const p of [q.video, q.pdf, q.image].filter(Boolean)) if (!THEMES.includes(p.theme)) f.push(`univers inconnu : ${p.theme}`)
-  return f
-}
+import { fautes, lire } from './regles.mjs'
+const SITE = 'https://eperformance.pro/blog/'
 const lien = (slug, r) => `${SITE}${slug}?utm_source=${r}&utm_medium=social&utm_campaign=${slug}`
 /** La vidéo verticale, avec sa musique calée sur les changements de scène. */
 export async function faireVideo(b, q, sortie) {
@@ -51,4 +36,16 @@ export async function fabriquer(slug, d, quoi = 'tout', b = null) {
   if (quoi !== 'images') { const i = await faireVideo(b, q, join(d, 'video.mp4')); console.log(`${slug} vidéo ${i.duree.toFixed(1)} s`) }
   if (mien) await b.close(); return q
 }
-if (process.argv[1] === import.meta.filename) { const [, , s, d, quoi] = process.argv; await fabriquer(s, d, quoi) }
+/** Une promo de l'application : une vidéo et ses textes, rien d'autre. Le lien mène à l'essai gratuit. */
+export async function promo(nom, d, quoi = 'tout', b = null) {
+  const q = await lire(nom), f = fautes(q, false); for (const k of ['ig', 'li', 'snap', 'wa']) if (!q[k]) f.push(`texte manquant : ${k}`)
+  if (f.length) throw new Error(`${nom} : ${f.join(' ; ')}`)
+  if (quoi === 'verifier') return q
+  mkdirSync(d, { recursive: true }); const l = (r) => `https://academy.eperformance.pro/essai?utm_source=${r}&utm_medium=social&utm_campaign=${nom.slice(11)}`
+  const T = { 'instagram.txt': q.ig, 'facebook-reel.txt': (q.fb ?? q.ig).replaceAll('Lien dans ma bio', 'Lien en commentaire').replaceAll('lien dans ma bio', 'lien en commentaire').replaceAll('est dans ma bio', 'est en commentaire'), 'facebook-commentaire.txt': `Essaie gratuitement : ${l('facebook')}`, 'linkedin.txt': q.li, 'linkedin-commentaire.txt': `L’essai gratuit : ${l('linkedin')}`, 'snapchat.txt': q.snap, 'whatsapp.txt': `${q.wa}\n${l('whatsapp')}` }
+  if (quoi !== 'video') for (const [n, t] of Object.entries(T)) writeFileSync(join(d, n), t.trim() + '\n')
+  if (quoi !== 'textes') { const mien = !b; b ??= await navigateur(); const i = await faireVideo(b, q, join(d, 'video.mp4')); if (mien) await b.close(); console.log(`${nom} vidéo ${i.duree.toFixed(1)} s`) }
+  return q
+}
+if (process.argv[1] === import.meta.filename && /^\d{4}-/.test(process.argv[2])) await promo(...process.argv.slice(2))
+else if (process.argv[1] === import.meta.filename) { const [, , s, d, quoi] = process.argv; await fabriquer(s, d, quoi) }

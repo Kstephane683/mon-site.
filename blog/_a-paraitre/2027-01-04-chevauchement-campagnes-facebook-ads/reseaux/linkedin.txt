@@ -1,0 +1,13 @@
+Ajouter une campagne peut faire baisser tes ventes.
+
+Exemple : une campagne tourne depuis 5 mois, coût plafonné à 5 500 FCFA. L’annonceur en ouvre une deuxième, sans plafond, sur le même produit et le même pays.
+
+Le lendemain, la première tombe à 0 ou 1 vente et son coût grimpe à 9 200 FCFA. Mise en pause de la nouvelle : trois jours plus tard, l’ancienne repart.
+
+Les deux campagnes se disputaient les mêmes acheteurs. La seconde payait plus cher, la première respectait sa limite et s’effaçait.
+
+Ma règle : un produit, un pays, une campagne principale. Et 15 à 20 % du budget dans un ensemble de test séparé.
+
+Comment isoles-tu tes tests ?
+
+#MetaAds #FacebookAds #Acquisition

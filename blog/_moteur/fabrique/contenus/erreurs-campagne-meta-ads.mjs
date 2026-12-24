@@ -7,6 +7,7 @@ video:{theme:"console",scenes:[
 {f:"duel",th:"ciel",t:"Deux annonceurs",g:["Le premier","Change tout le même jour"],d:["Le second","Corrige une seule chose"]},
 {f:"fin",th:"alerte",t:"Tu es bloqué à *quel numéro* ?",a:"Enregistre la liste",b:"Écris 1 à 7 en commentaire."}]},
 image:{theme:"console",f:"liste",t:"0 vente ? Vérifie *dans l'ordre*",i:["# La diffusion","# L'objectif","# Le message","# Après le clic","# L'offre","# La mesure","# Le budget"]},
+google:{theme:"console",f:"mots",c:"gros",t:"0 vente ? Le budget est la *7e* chose à vérifier.",n:"Les 6 premières sont dans l'article, dans l'ordre."},
 pdf:{titre:"Campagne Meta Ads sans ventes : les 7 causes dans l'ordre",theme:"console",scenes:[
 {f:"portrait",k:"Aucune vente",t:"Ta pub a *7 portes.* Une est fermée."},
 {f:"mots",c:"gros",th:"alerte",t:"On touche au budget en premier. C'est la *dernière* chose à regarder."},

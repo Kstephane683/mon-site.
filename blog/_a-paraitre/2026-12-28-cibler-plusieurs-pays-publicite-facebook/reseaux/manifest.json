@@ -1,51 +1,101 @@
 {
-  "slug": "cibler-plusieurs-pays-publicite-facebook",
-  "cas_id": "cas-01",
-  "title": "Cibler plusieurs pays publicité Facebook : la méthode",
-  "article_url": "https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook",
-  "facebook": {
-    "caption_file": "facebook-post.txt",
-    "video_feed": "facebook-4x5.mp4",
-    "video_reels": "facebook-9x16.mp4",
-    "images_etapes": [
-      "fb-etape-1.jpg",
-      "fb-etape-2.jpg",
-      "fb-etape-3.jpg"
+ "version": 2,
+ "slug": "cibler-plusieurs-pays-publicite-facebook",
+ "title": "Plusieurs pays dans la même pub",
+ "article_url": "https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook",
+ "envois": [
+  {
+   "titre": "VIDÉO VERTICALE · Instagram, réel Facebook, Snapchat, statut WhatsApp",
+   "type": "video",
+   "fichiers": [
+    "video.mp4"
+   ],
+   "textes": [
+    [
+     "INSTAGRAM · légende",
+     "instagram.txt"
+    ],
+    [
+     "RÉEL FACEBOOK · légende",
+     "facebook-reel.txt"
+    ],
+    [
+     "SNAPCHAT · titre",
+     "snapchat.txt"
+    ],
+    [
+     "STATUT WHATSAPP · texte",
+     "whatsapp.txt"
     ]
+   ]
   },
-  "instagram": {
-    "caption_file": "instagram-post.txt",
-    "slides": [
-      "ig-01.jpg",
-      "ig-02.jpg",
-      "ig-03.jpg",
-      "ig-04.jpg",
-      "ig-05.jpg",
-      "ig-06.jpg",
-      "ig-07.jpg",
-      "ig-08.jpg"
+  {
+   "titre": "FACEBOOK · image",
+   "type": "photo",
+   "fichiers": [
+    "facebook.jpg"
+   ],
+   "textes": [
+    [
+     "FACEBOOK · texte du post",
+     "facebook-image.txt"
+    ],
+    [
+     "FACEBOOK · à mettre en premier commentaire",
+     "facebook-commentaire.txt"
     ]
+   ]
   },
-  "linkedin": {
-    "caption_file": "linkedin-post.txt",
-    "pdf_title": "Cibler plusieurs pays sur Meta Ads : piège et méthode",
-    "pdf": "cibler-plusieurs-pays-publicite-facebook-carrousel-linkedin.pdf",
-    "pdf_pages": [
-      "li-01.jpg",
-      "li-02.jpg",
-      "li-03.jpg",
-      "li-04.jpg",
-      "li-05.jpg",
-      "li-06.jpg",
-      "li-07.jpg",
-      "li-08.jpg",
-      "li-09.jpg",
-      "li-10.jpg"
+  {
+   "titre": "LINKEDIN · document PDF, 10 pages",
+   "type": "pdf",
+   "nom": "cibler-plusieurs-pays-publicite-facebook.pdf",
+   "titre_pdf": "Cibler plusieurs pays avec une pub Facebook : grouper ou séparer ?",
+   "fichiers": [
+    "li-01.jpg",
+    "li-02.jpg",
+    "li-03.jpg",
+    "li-04.jpg",
+    "li-05.jpg",
+    "li-06.jpg",
+    "li-07.jpg",
+    "li-08.jpg",
+    "li-09.jpg",
+    "li-10.jpg"
+   ],
+   "textes": [
+    [
+     "LINKEDIN · titre du document",
+     null,
+     "Cibler plusieurs pays avec une pub Facebook : grouper ou séparer ?"
+    ],
+    [
+     "LINKEDIN · texte du post",
+     "linkedin.txt"
+    ],
+    [
+     "LINKEDIN · à mettre en premier commentaire",
+     "linkedin-commentaire.txt"
     ]
+   ]
   },
-  "fiche_google": {
-    "caption_file": "fiche-google-post.txt",
-    "link_utm": "https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook?utm_source=gbp&utm_medium=post&utm_campaign=cibler-plusieurs-pays-publicite-facebook",
-    "image": "fiche-google.jpg"
+  {
+   "titre": "FICHE GOOGLE · image",
+   "type": "photo",
+   "fichiers": [
+    "fiche-google.jpg"
+   ],
+   "textes": [
+    [
+     "FICHE GOOGLE · texte",
+     "fiche-google.txt"
+    ],
+    [
+     "FICHE GOOGLE · bouton « En savoir plus »",
+     null,
+     "https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook?utm_source=gbp&utm_medium=post&utm_campaign=cibler-plusieurs-pays-publicite-facebook"
+    ]
+   ]
   }
+ ]
 }

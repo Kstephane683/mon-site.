@@ -1,0 +1,14 @@
+Zéro achat dans Meta. Quatre commandes en caisse. Quelle colonne pilote ta décision ?
+
+Exemple dans le prêt-à-porter : le budget passe de 25 000 à 35 000 FCFA en 48 heures. Meta n’affiche aucune vente, 10 paniers. La boutique, elle, compte 21 paniers et 140 000 FCFA encaissés.
+
+Couper ce jour-là, c’était arrêter une campagne rentable à cause d’une mesure incomplète.
+
+Mon ordre :
+1. Réparer le suivi (Pixel et API Conversions)
+2. Monter de 20 % tous les 3 à 4 jours
+3. Juger sur 7 jours, avec le chiffre réel de la caisse
+
+Quel écart constates-tu entre Meta et tes ventes réelles ?
+
+#MetaAds #Ecommerce #Mesure

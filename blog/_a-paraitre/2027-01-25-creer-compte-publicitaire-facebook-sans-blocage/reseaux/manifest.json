@@ -1,51 +1,101 @@
 {
-  "slug": "creer-compte-publicitaire-facebook-sans-blocage",
-  "cas_id": "cas-13",
-  "title": "Créer un compte publicitaire Facebook propre sans blocage",
-  "article_url": "https://eperformance.pro/blog/creer-compte-publicitaire-facebook-sans-blocage",
-  "facebook": {
-    "caption_file": "facebook-post.txt",
-    "video_feed": "facebook-4x5.mp4",
-    "video_reels": "facebook-9x16.mp4",
-    "images_etapes": [
-      "fb-etape-1.jpg",
-      "fb-etape-2.jpg",
-      "fb-etape-3.jpg"
+ "version": 2,
+ "slug": "creer-compte-publicitaire-facebook-sans-blocage",
+ "title": "Créer ton compte pub sans te faire bloquer",
+ "article_url": "https://eperformance.pro/blog/creer-compte-publicitaire-facebook-sans-blocage",
+ "envois": [
+  {
+   "titre": "VIDÉO VERTICALE · Instagram, réel Facebook, Snapchat, statut WhatsApp",
+   "type": "video",
+   "fichiers": [
+    "video.mp4"
+   ],
+   "textes": [
+    [
+     "INSTAGRAM · légende",
+     "instagram.txt"
+    ],
+    [
+     "RÉEL FACEBOOK · légende",
+     "facebook-reel.txt"
+    ],
+    [
+     "SNAPCHAT · titre",
+     "snapchat.txt"
+    ],
+    [
+     "STATUT WHATSAPP · texte",
+     "whatsapp.txt"
     ]
+   ]
   },
-  "instagram": {
-    "caption_file": "instagram-post.txt",
-    "slides": [
-      "ig-01.jpg",
-      "ig-02.jpg",
-      "ig-03.jpg",
-      "ig-04.jpg",
-      "ig-05.jpg",
-      "ig-06.jpg",
-      "ig-07.jpg",
-      "ig-08.jpg"
+  {
+   "titre": "FACEBOOK · image",
+   "type": "photo",
+   "fichiers": [
+    "facebook.jpg"
+   ],
+   "textes": [
+    [
+     "FACEBOOK · texte du post",
+     "facebook-image.txt"
+    ],
+    [
+     "FACEBOOK · à mettre en premier commentaire",
+     "facebook-commentaire.txt"
     ]
+   ]
   },
-  "linkedin": {
-    "caption_file": "linkedin-post.txt",
-    "pdf_title": "Créer un compte publicitaire Facebook sans blocage",
-    "pdf": "creer-compte-publicitaire-facebook-sans-blocage-carrousel-linkedin.pdf",
-    "pdf_pages": [
-      "li-01.jpg",
-      "li-02.jpg",
-      "li-03.jpg",
-      "li-04.jpg",
-      "li-05.jpg",
-      "li-06.jpg",
-      "li-07.jpg",
-      "li-08.jpg",
-      "li-09.jpg",
-      "li-10.jpg"
+  {
+   "titre": "LINKEDIN · document PDF, 10 pages",
+   "type": "pdf",
+   "nom": "creer-compte-publicitaire-facebook-sans-blocage.pdf",
+   "titre_pdf": "Créer son compte publicitaire Facebook sans blocage",
+   "fichiers": [
+    "li-01.jpg",
+    "li-02.jpg",
+    "li-03.jpg",
+    "li-04.jpg",
+    "li-05.jpg",
+    "li-06.jpg",
+    "li-07.jpg",
+    "li-08.jpg",
+    "li-09.jpg",
+    "li-10.jpg"
+   ],
+   "textes": [
+    [
+     "LINKEDIN · titre du document",
+     null,
+     "Créer son compte publicitaire Facebook sans blocage"
+    ],
+    [
+     "LINKEDIN · texte du post",
+     "linkedin.txt"
+    ],
+    [
+     "LINKEDIN · à mettre en premier commentaire",
+     "linkedin-commentaire.txt"
     ]
+   ]
   },
-  "fiche_google": {
-    "caption_file": "fiche-google-post.txt",
-    "link_utm": "https://eperformance.pro/blog/creer-compte-publicitaire-facebook-sans-blocage?utm_source=gbp&utm_medium=post&utm_campaign=creer-compte-publicitaire-facebook-sans-blocage",
-    "image": "fiche-google.jpg"
+  {
+   "titre": "FICHE GOOGLE · image",
+   "type": "photo",
+   "fichiers": [
+    "fiche-google.jpg"
+   ],
+   "textes": [
+    [
+     "FICHE GOOGLE · texte",
+     "fiche-google.txt"
+    ],
+    [
+     "FICHE GOOGLE · bouton « En savoir plus »",
+     null,
+     "https://eperformance.pro/blog/creer-compte-publicitaire-facebook-sans-blocage?utm_source=gbp&utm_medium=post&utm_campaign=creer-compte-publicitaire-facebook-sans-blocage"
+    ]
+   ]
   }
+ ]
 }
