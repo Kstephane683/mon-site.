@@ -840,3 +840,7 @@ details.faq[open] .faq-plus { transform: rotate(45deg); }
   font-family: var(--font-serif); font-size: clamp(5rem, 14vw, 8rem);
   font-weight: 600; line-height: 0.9; color: var(--gold);
 }
+
+/* Chat des visiteurs (ep-chat.js) : le bouton passe au-dessus de l'en-tete, le panneau ouvert au-dessus de tout le reste */
+.epc { z-index: 850 !important; }
+.epc.est-ouvert { z-index: 950 !important; }

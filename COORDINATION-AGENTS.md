@@ -1249,6 +1249,13 @@ Ce contrôle tourne **en CI à chaque push** : s'il échoue, le déploiement est
   · **Conséquence pour le diagnostic Q2** (réponse « flag `test:true` non traité ») : la route client `/direct` proposée n'a jamais été écrite ; rien à annuler de ce côté.
 - **Contrôle** : `mia.eperformance.pro` et `/app/` → 404 (curl) · suite backend 438 passed · `verifier-parite-docker.py` PASS (166 fichiers) · garde-fous `eperformance-mia` PASS (structure/secrets/empreinte) · `verifier-secrets.py` → PASS · `verifier-chatbot.py` → ✅ 15/15 site · ✅ 88/88 blog.
 
+### 2026-12-25 01:20 — [SITE] — Chat des visiteurs et compteur de visites sur tout le site et le blog
+
+- **Fait** : `eperf-v5.js` charge `ep-chat.js` et `ep-visite.js` depuis `academy.eperformance.pro` (vouvoiement, sans cookie). Les questions arrivent dans l'administration de l'Academy, avec la page d'origine. Politique de confidentialité complétée.
+- **Fichiers touchés** : `assets/js/eperf-v5.js`, `assets/css/eperf-v5.css`, `politique-confidentialite.html`.
+- **Effet sur l'autre agent** : à savoir : ne pas remettre l'ancien widget en même temps, les deux boutons seraient au même endroit.
+- **Contrôle** : `verifier-secrets.py` → PASS ; `verifier-blocs-critiques.py` → conforme ; essai au navigateur, téléphone et ordinateur, sur 3 pages.
+
 ---
 
 *Créé le 18 septembre 2026 après l'incident de disparition du chatbot. Document vivant : à enrichir par les deux agents.*

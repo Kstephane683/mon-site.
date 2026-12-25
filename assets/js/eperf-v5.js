@@ -386,3 +386,16 @@
     }
   });
 })();
+
+/* Chat des visiteurs et compteur de visites : les memes fichiers que l'Academy, sans cookie. Ici, le chat vouvoie. */
+(function () {
+  'use strict';
+  if (!/(^|\.)eperformance\.pro$/.test(location.hostname)) return;
+  ['ep-visite.js', 'ep-chat.js'].forEach(function (nom) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://academy.eperformance.pro/' + nom;
+    s.setAttribute('data-vous', '');
+    document.head.appendChild(s);
+  });
+})();
