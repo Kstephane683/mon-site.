@@ -1256,6 +1256,13 @@ Ce contrôle tourne **en CI à chaque push** : s'il échoue, le déploiement est
 - **Effet sur l'autre agent** : à savoir : ne pas remettre l'ancien widget en même temps, les deux boutons seraient au même endroit.
 - **Contrôle** : `verifier-secrets.py` → PASS ; `verifier-blocs-critiques.py` → conforme ; essai au navigateur, téléphone et ordinateur, sur 3 pages.
 
+### 2026-12-26 12:30 — [SITE] — Accueil : l'accompagnement d'abord
+
+- **Fait** : haut de page et bloc META ADS 360 réécrits autour de l'accompagnement (questions sans limite, réponse sous 24 h ouvrées, un appel vidéo de 30 minutes par mois). Même promesse que la page de vente de l'Academy.
+- **Fichiers touchés** : `index.html`.
+- **Effet sur l'autre agent** : garder ces trois engagements à l'identique si une autre page en parle.
+- **Contrôle** : `verifier-secrets.py` et `verifier-blocs-critiques.py`.
+
 ---
 
 *Créé le 18 septembre 2026 après l'incident de disparition du chatbot. Document vivant : à enrichir par les deux agents.*
