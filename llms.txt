@@ -1,21 +1,19 @@
 # ePerformance
 
-> ePerformance est une structure spécialisée en acquisition digitale et formation
-> Meta Ads (Facebook et Instagram), fondée par K. Stéphane à Abidjan (Côte d'Ivoire)
-> et active sur le terrain depuis 2017 en Afrique francophone et à l'international.
+> ePerformance est une structure spécialisée en acquisition digitale et contrôle publicitaire Meta Ads (Facebook et Instagram), fondée par K. Stéphane à Abidjan (Côte d'Ivoire) et active sur le terrain depuis 2017 en Afrique francophone et à l'international.
 
-La méthode repose sur le pilotage par la marge nette réelle : coût d'acquisition
-cible, seuil de rentabilité, mesure fiable (Pixel et Conversion API avec
-déduplication) et règles d'arbitrage claires avant toute montée en budget.
+La méthode repose sur le contrôle par la marge nette réelle : coût d'acquisition plafond, seuil de rentabilité, mesure fiable (Pixel et Conversion API avec déduplication), lecture de ce que Meta ne montre pas (budget mort, fuite par maillon, lassitude créative, concentration Andromeda) et décisions claires avant toute montée en budget.
 
 Contact : bonjour@eperformance.pro · https://eperformance.pro/contact
 
-## Programme phare : ePerformance Academy
+## Hub phare : ePerformance Academy (META ADS 360)
 
-- [META ADS 360](https://academy.eperformance.pro/meta-ads-360): formation 100 % en ligne à la publicité Facebook et Instagram rentable (11 modules en 3 niveaux, simulateur sans budget publicitaire, contrôles de connaissance à 80 % et 3 certifications vérifiables).
+- [META ADS 360](https://academy.eperformance.pro/meta-ads-360): hub tout-en-un pour contrôler et rentabiliser ses publicités Facebook et Instagram (11 modules en 3 niveaux, simulateur sans budget réel, calculateurs multi-devises, centre de contrôle de tes campagnes Meta, 3 certifications vérifiables et 12 mois d'accompagnement humain).
+  - Formule Complète 12 mois + Accompagnement : 49 900 FCFA en lancement avec le code `LANCEMENT` (prix normal 89 900 FCFA / 12 mois, paiement unique).
+  - Formule Découverte 30 jours : 9 900 FCFA / 30 jours en lancement (14 900 FCFA ensuite), sans prélèvement automatique.
 - [Essai gratuit (environ 42 min)](https://academy.eperformance.pro/essai): accès immédiat sans carte bancaire aux 3 étapes du Module 00 « Rentable avant de dépenser » et au Bilan Rentabilité Express.
 - [Registre public des certificats](https://academy.eperformance.pro/verifier/EP-2026-EXEMPE): vérification en ligne des grades Opérateur Meta Ads, Stratège Acquisition Meta et Architecte Performance Meta.
-- [Formation en entreprise](https://eperformance.pro/contact?sujet=entreprise): déploiement sur devis pour équipes marketing, PME et réseaux commerciaux.
+- [Offre entreprise](https://eperformance.pro/contact?sujet=entreprise): déploiement sur devis pour équipes marketing, PME et réseaux commerciaux.
 
 ## Pages principales
 
