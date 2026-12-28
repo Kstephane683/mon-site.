@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://eperformance.pro/blog/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -99,6 +99,12 @@
   <url>
     <loc>https://eperformance.pro/blog/compte-publicitaire-facebook-desactive</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eperformance.pro/blog/cibler-plusieurs-pays-publicite-facebook</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
