@@ -1,0 +1,58 @@
+{
+ "version": 2,
+ "slug": "panier-sans-vente",
+ "title": "10 % d’ajouts au panier, une seule vente",
+ "article_url": "https://academy.eperformance.pro/essai",
+ "envois": [
+  {
+   "titre": "LINKEDIN · document PDF, 10 pages",
+   "type": "pdf",
+   "nom": "10-ajouts-au-panier-une-seule-vente.pdf",
+   "titre_pdf": "10 % d’ajouts au panier, une seule vente : le diagnostic",
+   "fichiers": [
+    "li-01.jpg",
+    "li-02.jpg",
+    "li-03.jpg",
+    "li-04.jpg",
+    "li-05.jpg",
+    "li-06.jpg",
+    "li-07.jpg",
+    "li-08.jpg",
+    "li-09.jpg",
+    "li-10.jpg"
+   ],
+   "textes": [
+    [
+     "LINKEDIN · titre du document",
+     null,
+     "10 % d’ajouts au panier, une seule vente : le diagnostic"
+    ],
+    [
+     "LINKEDIN · texte du post",
+     "linkedin.txt"
+    ],
+    [
+     "LINKEDIN · à mettre en premier commentaire",
+     "linkedin-commentaire.txt"
+    ]
+   ]
+  },
+  {
+   "titre": "FACEBOOK · image",
+   "type": "photo",
+   "fichiers": [
+    "facebook.jpg"
+   ],
+   "textes": [
+    [
+     "FACEBOOK · texte du post",
+     "facebook-image.txt"
+    ],
+    [
+     "FACEBOOK · à mettre en premier commentaire",
+     "facebook-commentaire.txt"
+    ]
+   ]
+  }
+ ]
+}
