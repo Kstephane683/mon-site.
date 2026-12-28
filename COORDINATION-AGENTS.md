@@ -1263,6 +1263,13 @@ Ce contrôle tourne **en CI à chaque push** : s'il échoue, le déploiement est
 - **Effet sur l'autre agent** : garder ces trois engagements à l'identique si une autre page en parle.
 - **Contrôle** : `verifier-secrets.py` et `verifier-blocs-critiques.py`.
 
+### 2026-12-28 20:00 — [SITE] — Réseaux : on repart de zéro, à partir des cas concrets
+
+- **Fait** : contenus réseaux en attente retirés (`_contenus-du-jour/` et `_a-paraitre/*/reseaux/`), sauf les fiches Google. Les publications reprennent désormais les cas concrets eux-mêmes ; le premier commentaire renvoie à l'article. Les vidéos présentent l'application, qui n'est plus appelée « formation ».
+- **Fichiers touchés** : ces deux dossiers, `blog/_moteur/essais_contenus.py`.
+- **Effet sur l'autre agent** : ne plus fabriquer de contenus réseaux à partir des articles. Les articles, eux, paraissent aux mêmes dates.
+- **Contrôle** : `essais_contenus.py`, `verifier-secrets.py`, `verifier-blocs-critiques.py`.
+
 ---
 
 *Créé le 18 septembre 2026 après l'incident de disparition du chatbot. Document vivant : à enrichir par les deux agents.*

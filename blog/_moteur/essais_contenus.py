@@ -42,7 +42,8 @@ class Essais(unittest.TestCase):
             q = json.loads(m.read_text(encoding="utf-8"))
             noms = [f for e in q["envois"] for f in [*e["fichiers"], *(t[1] for t in e["textes"] if t[1])]]
             self.assertEqual([f for f in noms if not (m.parent / f).is_file()], [], m)
-            self.assertIn("TikTok : la vidéo", horaires.plan(q), m)
+            if any("TIKTOK · texte de la vidéo" in t[0] for e in q["envois"] for t in e["textes"]):
+                self.assertIn("TikTok : la vidéo", horaires.plan(q), m)
 
 
 if __name__ == "__main__":
