@@ -314,7 +314,8 @@
   var tsLabel = document.getElementById('tsLabel');
 
   var sujet = (new URLSearchParams(window.location.search).get('sujet') || '').toLowerCase();
-  if (fSubject && (sujet === 'entreprise' || sujet === 'devis')) fSubject.value = 'Formation en entreprise / devis';
+  var FORMATION = 'Formation en publicité Meta Ads';
+  if (fSubject && (sujet === 'entreprise' || sujet === 'devis' || sujet === 'formation')) fSubject.value = FORMATION + ', en présentiel';
 
   var tsState = 'idle', tsProof = '';
   if (cfg.turnstileSiteKey && tsMount) {
@@ -326,7 +327,14 @@
     var sc = document.createElement('script');
     sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
     sc.async = true; sc.defer = true;
-    document.head.appendChild(sc);
+    // Le controle anti-robot n'est charge qu'a l'approche du formulaire : l'accueil reste leger.
+    if ('IntersectionObserver' in window) {
+      var guet = new IntersectionObserver(function (l) {
+        if (!l.some(function (x) { return x.isIntersecting; })) return;
+        guet.disconnect(); document.head.appendChild(sc);
+      }, { rootMargin: '600px' });
+      guet.observe(form);
+    } else document.head.appendChild(sc);
   } else if (btnTs && tsBox && tsLabel) {
     btnTs.addEventListener('click', function () {
       if (tsState !== 'idle') return;
@@ -344,9 +352,9 @@
   function showErr(msg) { if (errBox) { errBox.textContent = msg; errBox.style.display = 'block'; } }
   function trackLead(subject) {
     if (window.umami && typeof window.umami.track === 'function') window.umami.track('site-contact-submit', { sujet: subject });
-    if (subject === 'Formation en entreprise / devis' && typeof window.fbq === 'function') {
+    if (subject.indexOf(FORMATION) === 0 && typeof window.fbq === 'function') {
       var eid = typeof consent.genEventId === 'function' ? consent.genEventId('lead') : 'lead_' + Date.now();
-      window.fbq('track', 'Lead', { content_name: 'Devis Formation Entreprise', content_category: 'ePerformance Academy' }, { eventID: eid });
+      window.fbq('track', 'Lead', { content_name: 'Demande de formation', content_category: 'ePerformance' }, { eventID: eid });
     }
   }
   function showSuccess(d, sent) {
@@ -359,8 +367,10 @@
       '<div style="display:flex;gap:10px;flex-wrap:wrap;">' + (!sent ? '<a href="' + mailto + '" class="btn btn-primary btn-sm">Ouvrir le message pré-rempli</a>' : '') +
       '<button type="button" class="btn btn-secondary btn-sm" id="btnNewMsg">Envoyer un autre message</button></div></div>';
     okBox.style.display = 'block';
+    okBox.scrollIntoView({ block: 'center' });
     document.getElementById('btnNewMsg').addEventListener('click', function () {
-      form.reset(); form.style.display = 'flex'; okBox.style.display = 'none';
+      form.reset(); form.style.display = '';
+      if (cfg.turnstileSiteKey && window.turnstile) { tsState = 'idle'; tsProof = ''; window.turnstile.reset(); } okBox.style.display = 'none';
       if (errBox) errBox.style.display = 'none';
       if (!cfg.turnstileSiteKey && tsBox && tsLabel) {
         tsState = 'idle'; tsProof = ''; tsBox.classList.remove('ok'); tsBox.textContent = '';
@@ -374,7 +384,7 @@
     if (errBox) errBox.style.display = 'none';
     var d = { subject: fSubject.value, name: fName.value.trim(), email: fEmail.value.trim(), org: fOrg.value.trim(), message: fMsg.value.trim(), turnstileToken: tsProof };
     if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) || d.message.length < 10) return showErr('Veuillez renseigner votre nom, un e-mail valide et votre message (10 caractères minimum).');
-    if (tsState !== 'ok') return showErr('Veuillez valider la vérification Cloudflare Turnstile avant l\'envoi.');
+    if (tsState !== 'ok') return showErr('Veuillez confirmer que vous êtes humain avant l\'envoi.');
     if (cfg.endpoint) {
       btnSubmit.disabled = true; btnSubmit.textContent = 'Envoi en cours...';
       fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(d) })

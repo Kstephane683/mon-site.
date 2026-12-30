@@ -76,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   // 1. Notification interne vers ePerformance
   const adminHtml = `
     <div style="font-family:Arial,sans-serif;line-height:1.6;color:#111;">
-      <h2 style="margin:0 0 12px;">Nouvelle demande via eperformance.pro/contact</h2>
+      <h2 style="margin:0 0 12px;">Nouvelle demande via eperformance.pro</h2>
       <p><strong>Objet :</strong> ${esc(subject)}<br>
       <strong>Nom :</strong> ${esc(name)}<br>
       <strong>E-mail :</strong> <a href="mailto:${esc(email)}">${esc(email)}</a><br>
@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
     sender: { name: 'ePerformance (Contact)', email: senderEmail },
     to: [{ email: toEmail, name: 'ePerformance' }],
     replyTo: { email, name },
-    subject: `[ePerformance] ${subject} — ${name}`,
+    subject: `[ePerformance] ${subject} : ${name}`,
     htmlContent: adminHtml,
     textContent: adminText,
   });
@@ -142,7 +142,7 @@ export async function onRequestPost({ request, env }) {
       sender: { name: 'ePerformance', email: senderEmail },
       to: [{ email, name }],
       replyTo: { email: toEmail, name: 'ePerformance' },
-      subject: 'Nous avons bien reçu votre message — ePerformance',
+      subject: 'ePerformance a bien reçu votre message',
       htmlContent: ackHtml,
       textContent: ackText,
     });

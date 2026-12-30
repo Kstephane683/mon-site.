@@ -13,6 +13,7 @@
   })
 
   var ecran = document.querySelector('.ecran'), pause = document.querySelector('.pause'), choix = tous('.choix button')
+  if (!ecran) return // la page Contact partage cet en-tête, sans les démonstrations
   var petit = matchMedia('(max-width:760px)'), calme = matchMedia('(prefers-reduced-motion:reduce)').matches
   var film = null, nom = 'marge', vu = false, arretVoulu = calme
   var adresse = function (type) { return 'assets/accueil/' + nom + (petit.matches ? '-t.' : '-o.') + type }
