@@ -37,7 +37,6 @@ Ces deux règles sont vérifiées automatiquement : voir « Garde-fous » plus b
 ├── formation.html                2 formations + pack
 ├── ebook.html                    2 ebooks + duo
 ├── diagnostic_eperformance.html  Tunnel de diagnostic (convertisseur principal)
-├── cas-client-mlm.html           Étude de cas chiffrée
 ├── kstephane.html                À propos
 ├── mentions-legales.html  politique-confidentialite.html
 ├── cookies.html  cgv.html         Documents légaux
@@ -289,5 +288,4 @@ Pour redemander le consentement à tous les visiteurs, incrémenter `VERSION` da
    formations). L'ancien affichage facturait 150 000, soit six fois la somme.
 3. **Trancher sur la note « 4,9/5 ».** Elle a été retirée faute de source
    vérifiable. Si elle est rétablie, il faut publier la source et le nombre d'avis.
-4. **Décider du sort de la formule à 350 000 FCFA** sur `cas-client-mlm.html`,
    qui ne présente que deux paliers sur trois.
