@@ -31,7 +31,7 @@
     document.documentElement.setAttribute('data-theme', t);
     if (choisi) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
     var metaColor = document.querySelector('meta[name="theme-color"]');
-    if (metaColor) metaColor.setAttribute('content', t === 'light' ? '#f7f5f0' : '#08080c');
+    if (metaColor && !metaColor.hasAttribute('data-fixe')) metaColor.setAttribute('content', t === 'light' ? '#f7f5f0' : '#08080c');
     var nextLabel = t === 'light' ? 'Mode sombre' : 'Mode clair';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
       btn.textContent = nextLabel;
@@ -102,8 +102,8 @@
     if (!metaLoaded || !academySeen50 || viewContentSent || typeof window.fbq !== 'function') return;
     viewContentSent = true;
     window.fbq('track', 'ViewContent', {
-      content_name: 'META ADS 360',
-      content_category: 'ePerformance Academy'
+      content_name: 'ePerformance Ads',
+      content_category: 'Accueil'
     }, { eventID: genEventId('vc') });
   }
 
@@ -183,7 +183,7 @@
   }
 
   /* 4. Observation 50% de la section Academy (ViewContent) */
-  var academySection = document.getElementById('academy-vedette');
+  var academySection = document.getElementById('eperformance-ads');
   if (academySection && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

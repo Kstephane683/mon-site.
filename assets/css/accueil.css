@@ -1,0 +1,64 @@
+/* Page d'accueil d'eperformance.pro : bleu foncé, sans photo. Mêmes lettres et mêmes couleurs que l'application. */
+@font-face{font-family:Inter;src:url(../fonts/inter-ep-v1-wght.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Crimson;src:url(../fonts/crimson-text-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--fond:#0E1C42;--bleu:#16295A;--bord:#2C4687;--nuit:#0B1426;--blanc:#F4F6FC;--doux:#C6D3F0;--ciel:#8DB4FF;--or:#DFB75F;--vert:#35C07E;--marge:max(20px,4.4vw)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--fond);color:var(--blanc);font:18px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}h1,h2{font-family:Crimson,Georgia,serif;font-weight:600;letter-spacing:-.014em;text-wrap:balance}p{text-wrap:pretty}img,video{display:block}button{font:inherit;color:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--ciel);outline-offset:3px;border-radius:8px}
+.uni{white-space:nowrap}.saut{position:absolute;left:-999px}.saut:focus{left:16px;top:16px;z-index:30;background:#fff;color:var(--fond);padding:12px 18px;border-radius:10px}
+.large{max-width:1480px;margin:auto;padding-left:var(--marge);padding-right:var(--marge)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:14px;border:0;background:var(--or);color:#0F1D3D;font-weight:650;line-height:1.25;text-decoration:none;white-space:nowrap;cursor:pointer}.btn:hover{background:#EAC981}
+.btn.creux{background:none;color:var(--blanc);box-shadow:inset 0 0 0 1.5px var(--bord)}.btn.creux:hover{background:var(--bord)}
+
+/* En-tête */
+.haut{position:sticky;top:0;z-index:10;background:var(--fond);border-bottom:1px solid #22366F}
+.haut>div{height:84px;display:flex;align-items:center;gap:36px}
+.logo{display:flex;align-items:center;gap:12px;font:600 28px Crimson,Georgia,serif;text-decoration:none;white-space:nowrap}.logo img{height:40px;width:auto}
+.haut nav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lien,.haut summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;list-style:none}.haut summary::-webkit-details-marker{display:none}
+.lien:hover,.haut summary:hover,details[open]>summary{background:var(--bleu)}
+.haut details{position:relative}.haut svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.fleche{transition:rotate .18s}details[open] .fleche{rotate:180deg}
+.volet{position:absolute;top:calc(100% + 10px);left:0;width:380px;padding:10px;background:var(--bleu);border:1px solid var(--bord);border-radius:20px;box-shadow:0 24px 48px #060D2199}
+.produit{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;align-items:center;padding:14px;border-radius:14px;text-decoration:none}.produit:hover{background:#213A78}.produit img{grid-row:span 2;width:44px;height:auto}.produit b{font-weight:650}.produit span{color:var(--doux);font-size:15.5px;line-height:1.45}
+.menu{display:none}.dedans{display:none}html.connecte .dedans{display:inline-flex}html.connecte .dehors{display:none}
+
+/* 1. ePerformance */
+.maison{padding-top:104px;padding-bottom:112px}
+.maison h1{font-size:clamp(58px,7vw,108px);line-height:1;max-width:11.5em}
+.dit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;margin-top:36px}.dit p{max-width:39em;color:var(--doux);font-size:21px;line-height:1.6}
+.vente{margin-top:76px}
+.vente figcaption{color:var(--doux);margin-bottom:16px}
+.barre{display:grid;grid-template-columns:44fr 4fr 10.4fr 41.6fr;gap:5px;height:68px}.barre i{display:block;transform-origin:left;animation:pose .5s cubic-bezier(.2,.7,.2,1) both}.barre i:first-child{border-radius:16px 0 0 16px}.barre i:last-child{border-radius:0 16px 16px 0}
+.a{background:#6F83B4}.b{background:#AEBBDA}.c{background:var(--or)}.d{background:var(--vert)}.barre .b{animation-delay:.4s}.barre .c{animation-delay:.55s}.barre .d{animation-delay:.75s;animation-duration:.8s}
+@keyframes pose{from{transform:scaleX(0)}}
+.vente dl{display:grid;grid-template-columns:44fr 14.4fr 41.6fr;gap:5px;margin-top:18px}.vente dl div:nth-child(2){grid-column:2}
+.vente dt{color:var(--doux);font-size:16px;line-height:1.35}.vente dd{font-weight:650;font-size:20px;font-variant-numeric:tabular-nums}.reste dd:not(.note){font:600 clamp(40px,4vw,60px)/1.1 Crimson,Georgia,serif}.reste .note{font:inherit;color:var(--doux);max-width:26em;margin-top:8px}
+
+/* 2. ePerformance Ads */
+.ads{background:var(--bleu);padding-top:104px;padding-bottom:112px}
+.ads .tete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 64px;align-items:end}
+.ads h2{display:flex;align-items:center;gap:18px;font-size:clamp(46px,5vw,76px);line-height:1.04}.ads h2 img{height:.95em;width:auto}
+.ads .tete p{color:var(--doux);font-size:20px;max-width:37em;margin-top:20px}.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.demo{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,2fr);gap:28px 48px;margin-top:60px;align-items:start}
+.choix button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bord);padding:24px 0;cursor:pointer}.choix li:last-child button{border-bottom:1px solid var(--bord)}
+.choix b{display:block;font:600 30px/1.15 Crimson,Georgia,serif;color:#A9B9DE}.choix button:hover b,.choix [aria-pressed=true] b{color:#fff}
+.choix span{display:none;color:var(--doux);margin-top:10px}.choix [aria-pressed=true] span{display:block}
+.ecran{position:relative;background:var(--nuit);border-radius:24px;padding:12px;box-shadow:0 0 0 1px var(--bord)}.ecran img,.ecran video{width:100%;height:auto;aspect-ratio:1280/900;border-radius:14px}.ecran video{position:absolute;inset:12px;width:calc(100% - 24px)}
+.pause{position:absolute;right:26px;bottom:26px;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:#F4F6FC;color:#0F1D3D;font-weight:650;font-size:16px;cursor:pointer}
+
+/* Bas de page */
+.bas{padding-top:44px;padding-bottom:52px;display:grid;grid-template-columns:auto 1fr;gap:18px 64px;align-items:center}.bas nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 28px}.bas nav a{color:var(--doux);font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.bas nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.bas p{grid-column:1/-1;color:#A9B9DE;font-size:15px;max-width:62em}
+
+/* Choix des cookies */
+.cookie-banner{position:fixed;left:20px;bottom:20px;z-index:20;width:min(430px,calc(100vw - 40px));background:#F4F6FC;color:#0F1D3D;border-radius:20px;padding:20px;box-shadow:0 24px 60px #060D21B3;font-size:15.5px;line-height:1.5}.cookie-banner.hidden{display:none}.cookie-banner p{margin:6px 0 14px}.cookie-banner div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cookie-banner .btn{min-height:46px;padding:8px 18px;background:#1F5FD1;color:#fff}.cookie-banner .btn.creux{background:none;color:#0F1D3D;box-shadow:inset 0 0 0 1.5px #A9B4CC}.cookie-banner a{padding:10px 6px;text-underline-offset:3px}
+
+@media(max-width:1080px){.dit,.ads .tete{grid-template-columns:1fr}.dit .btn{justify-self:start}.demo{grid-template-columns:1fr}}
+@media(max-width:760px){body{font-size:17px}.haut>div{height:68px;gap:10px}.logo{font-size:22px;gap:8px;margin-right:auto}.logo img{height:30px}.haut nav{display:none}.haut .btn{min-height:44px;padding:10px 14px;font-size:15.5px}
+.menu{display:block;position:static!important}.menu summary{padding:0 9px;margin-right:-9px}.menu svg{width:24px;height:24px}.menu .volet{left:12px;right:12px;top:calc(100% + 8px);width:auto}.menu .volet>p{color:var(--ciel);font-weight:650;font-size:15px;padding:10px 14px 0}.menu .volet>.lien{border-top:1px solid var(--bord);border-radius:0 0 14px 14px;padding:0 14px;min-height:56px;margin-top:6px}.menu .volet>.lien:hover{background:#213A78}
+.maison{padding-top:56px;padding-bottom:68px}.maison h1{font-size:clamp(48px,13.6vw,60px)}.dit{margin-top:22px;gap:26px}.dit p{font-size:18px}.dit .btn,.boutons,.boutons .btn{width:100%}
+.vente{margin-top:52px}.barre{height:52px;gap:3px}.barre i:first-child{border-radius:12px 0 0 12px}.barre i:last-child{border-radius:0 12px 12px 0}.vente dl{display:block;margin-top:20px}.vente dl div:not(.reste){display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid #22366F}.vente dl div:not(.reste) dt{display:flex;align-items:center;gap:10px}.vente dd{font-size:17px;white-space:nowrap}.reste{padding-top:20px}.reste dd:not(.note){font-size:46px}.reste .note{white-space:normal}
+.ads{padding-top:68px;padding-bottom:72px}.ads h2{font-size:clamp(33px,10vw,44px);gap:10px}.ads .tete p{font-size:18px;margin-top:14px}.demo{margin-top:40px;gap:22px}.choix button{padding:18px 0}.choix b{font-size:26px}.ecran{padding:6px;border-radius:20px}.ecran img,.ecran video{aspect-ratio:900/800}.ecran video{inset:6px;width:calc(100% - 12px)}.pause{position:static;width:100%;margin-top:6px}
+.bas{grid-template-columns:1fr}.bas nav{justify-content:flex-start;gap:0 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barre i{animation:none}.fleche{transition:none}}
+@media(max-width:372px){.haut .logo{font-size:19px;gap:6px}.haut .logo img{height:26px}.haut .btn{padding:10px 11px;font-size:15px}.haut>div{gap:6px}}

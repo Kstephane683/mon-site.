@@ -19,7 +19,7 @@ RACINE = Path(__file__).resolve().parent.parent
 # Blocs critiques v5.1 exigés sur chaque page HTML publiée
 BLOCS = [
     ("Feuille de style v5.1",
-     r"assets/css/eperf-v5\.css",
+     r"assets/css/(eperf-v5|accueil)\.css",
      "sans elle la page ne suit pas le design system v5.1"),
     ("Script v5.1 (thème, consentement, Umami)",
      r"assets/js/eperf-v5\.js",
