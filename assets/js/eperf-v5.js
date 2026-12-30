@@ -10,7 +10,7 @@
 
   var clarityLoaded = false;
   var metaLoaded = false;
-  var academySeen50 = false;
+  var adsSeen50 = false;
   var viewContentSent = false;
 
   function genEventId(prefix) {
@@ -99,7 +99,7 @@
   }
 
   function fireViewContentIfReady() {
-    if (!metaLoaded || !academySeen50 || viewContentSent || typeof window.fbq !== 'function') return;
+    if (!metaLoaded || !adsSeen50 || viewContentSent || typeof window.fbq !== 'function') return;
     viewContentSent = true;
     window.fbq('track', 'ViewContent', {
       content_name: 'ePerformance Ads',
@@ -182,19 +182,19 @@
     });
   }
 
-  /* 4. Observation 50% de la section Academy (ViewContent) */
-  var academySection = document.getElementById('eperformance-ads');
-  if (academySection && 'IntersectionObserver' in window) {
+  /* 4. Observation 50% de la section ePerformance Ads (ViewContent) */
+  var adsSection = document.getElementById('eperformance-ads');
+  if (adsSection && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          academySeen50 = true;
+          adsSeen50 = true;
           fireViewContentIfReady();
           obs.disconnect();
         }
       });
     }, { threshold: 0.5 });
-    obs.observe(academySection);
+    obs.observe(adsSection);
   }
 
   /* 5. Verificateur de certificat en ligne (index.html) */
@@ -230,8 +230,8 @@
             '<div><span style="color:var(--text-muted);display:block;">Seuil valide</span><strong>&gt;= 80 % (Controle de connaissance)</strong></div>' +
           '</div>' +
           '<div>' +
-            '<a href="https://academy.eperformance.pro/verifier/EP-2026-EXEMPE" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">' +
-              'Consulter la fiche officielle sur academy.eperformance.pro' +
+            '<a href="https://ads.eperformance.pro/verifier/EP-2026-EXEMPE" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">' +
+              'Consulter la fiche officielle sur ads.eperformance.pro' +
             '</a>' +
           '</div>' +
         '</div>';
@@ -239,8 +239,8 @@
       certResult.innerHTML =
         '<div class="cert-box-valid">' +
           '<span>Format reconnu. La verification en direct s\'effectue sur le registre public :</span>' +
-          '<a href="https://academy.eperformance.pro/verifier/' + esc(code) + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm">' +
-            'Ouvrir academy.eperformance.pro/verifier/' + esc(code) +
+          '<a href="https://ads.eperformance.pro/verifier/' + esc(code) + '" target="_blank" rel="noopener" class="btn btn-primary btn-sm">' +
+            'Ouvrir ads.eperformance.pro/verifier/' + esc(code) +
           '</a>' +
         '</div>';
     } else {
@@ -316,6 +316,7 @@
   var sujet = (new URLSearchParams(window.location.search).get('sujet') || '').toLowerCase();
   var FORMATION = 'Formation en publicité Meta Ads';
   if (fSubject && (sujet === 'entreprise' || sujet === 'devis' || sujet === 'formation')) fSubject.value = FORMATION + ', en présentiel';
+  if (fSubject && sujet === 'conference') fSubject.value = 'Participation à une conférence';
 
   var tsState = 'idle', tsProof = '';
   if (cfg.turnstileSiteKey && tsMount) {

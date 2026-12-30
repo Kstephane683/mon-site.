@@ -1,64 +1,49 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>(function(){try{var t=localStorage.getItem('eperf-mode');if(t!=='light'&&t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-  <title>Page introuvable (404) · ePerformance</title>
-  <meta name="description" content="La page demandée n'existe pas ou a été déplacée." />
-  <meta name="robots" content="noindex,follow" />
-  <meta name="author" content="K. Stéphane" />
-  <meta name="theme-color" content="#f7f5f0" />
-  
-  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
-  <link rel="icon" href="/assets/img/favicon-16.png" sizes="16x16" />
-  <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/eperf-v5.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (/(?:^|; )ep_membre=1/.test(document.cookie)) document.documentElement.classList.add('connecte')</script>
+<title>Page introuvable · ePerformance</title>
+<meta name="description" content="La page demandée n’existe pas ou a été déplacée.">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="K. Stéphane">
+<meta name="theme-color" content="#0E1C42" data-fixe>
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ePerformance">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="Page introuvable · ePerformance">
+<meta property="og:description" content="La page demandée n’existe pas ou a été déplacée.">
+<meta property="og:image" content="https://eperformance.pro/assets/accueil/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Page introuvable · ePerformance">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eperformance.pro/assets/accueil/partage.jpg">
+<link rel="preload" href="/assets/fonts/crimson-text-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-ep-v1-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/accueil.css">
 </head>
 <body>
-  <a href="#contenu" class="skip-link">Aller au contenu</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand" aria-label="Accueil ePerformance"><span class="brand-name">ePerformance</span><span class="brand-rule" aria-hidden="true"></span></a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="nav-link">Academy</a>
-        <a href="/#expertises" class="nav-link">Expertises</a>
-        <a href="/kstephane.html" class="nav-link">À propos</a>
-        <a href="/contact" class="nav-link">Contact</a>
-      </nav>
-      <div class="header-right">
-        <button type="button" class="theme-btn" data-theme-toggle>Mode sombre</button>
-        <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary btn-sm cta-desktop" data-umami-event="site-nav-essai">Essai gratuit (42 min)</a>
-        <button type="button" class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
-      </div>
-    </div>
-    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigation mobile">
-      <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="drawer-link">Academy</a>
-      <a href="/#expertises" class="drawer-link">Expertises</a>
-      <a href="/kstephane.html" class="drawer-link">À propos</a>
-      <a href="/contact" class="drawer-link">Contact</a>
-      <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:6px;">Essai gratuit (42 min)</a>
-    </nav>
-  </header>
-  <main class="main" id="contenu">
-    <section class="notfound-wrap">
-      <div class="notfound-code">404</div>
-      <h1 class="h1">Cette page n'existe pas ou a été déplacée.</h1>
-      <p class="lead">Le lien que vous avez suivi n'est plus actif. Vous pouvez retourner à l'accueil ou découvrir directement l'essai gratuit d'ePerformance Academy.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
-        <a href="/" class="btn btn-primary">Retourner à l'accueil</a>
-        <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-secondary">Démarrer l'essai gratuit (42 min)</a>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:none;">
-      <span>© 2026 ePerformance · Tous droits réservés.</span>
-      <a href="/" style="color:var(--gold);font-size:12.5px;font-weight:600;">Retour à eperformance.pro</a>
-    </div>
-  </footer>
-  <script src="/assets/js/eperf-v5.js" defer></script>
+<a href="#contenu" class="saut">Aller au contenu</a>
+<header class="haut"><div class="large">
+<a class="logo" href="/" aria-label="ePerformance, accueil"><img src="/assets/accueil/embleme.webp" width="93" height="96" alt="">ePerformance</a>
+<nav aria-label="Navigation principale"><details><summary>Produits<svg viewBox="0 0 24 24" class="fleche" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="volet"><a class="produit" href="https://ads.eperformance.pro/" data-umami-event="accueil-menu-ads"><img src="/assets/accueil/embleme.webp" width="93" height="96" alt=""><b>ePerformance Ads</b><span>Apprendre la publicité Facebook et Instagram, et rentabiliser ses campagnes</span></a></div></details><a class="lien" href="https://ads.eperformance.pro/tarifs" data-umami-event="accueil-menu-tarifs">Tarifs</a></nav>
+<a class="btn dehors" href="https://ads.eperformance.pro/login" data-umami-event="accueil-connexion">Se connecter</a><a class="btn dedans" href="https://ads.eperformance.pro/app/accueil" data-umami-event="accueil-mon-espace">Mon espace</a>
+<details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div class="volet"><p>Produits</p><a class="produit" href="https://ads.eperformance.pro/" data-umami-event="accueil-menu-ads"><img src="/assets/accueil/embleme.webp" width="93" height="96" alt=""><b>ePerformance Ads</b><span>Apprendre la publicité Facebook et Instagram, et rentabiliser ses campagnes</span></a><a class="lien" href="https://ads.eperformance.pro/tarifs" data-umami-event="accueil-menu-tarifs">Tarifs</a></div></details>
+</div></header>
+<main id="contenu">
+<section class="texte perdue"><div class="large"><h1>Cette page n’existe pas ou a été déplacée</h1>
+<p>Le lien que vous avez suivi n’est plus actif. Retournez à l’accueil, ou découvrez directement ePerformance Ads.</p>
+<div class="gestes"><a class="btn" href="/">Retourner à l’accueil</a><a class="btn creux" href="https://ads.eperformance.pro/">Découvrir ePerformance Ads</a></div></div></section>
+</main>
+<footer class="bas large"><a class="logo" href="/"><img src="/assets/accueil/embleme.webp" width="93" height="96" alt="">ePerformance</a>
+<nav aria-label="Informations"><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a><a href="/cookies.html">Cookies</a></nav>
+<p>Les résultats dépendent de votre produit, de votre budget et de votre exécution. Aucun revenu n’est garanti. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc.</p></footer>
+<script src="/assets/js/eperf-v5.js" defer></script>
+<script src="/assets/js/accueil.js" defer></script>
 </body>
 </html>

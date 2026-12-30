@@ -60,7 +60,7 @@ def rendre_auteur() -> Path:
     cfg = json.loads((BLOG / "_moteur" / "reglages.json").read_text(encoding="utf-8"))
     articles = lire_articles()
     e = lambda t: html.escape(str(t), quote=True)
-    liste = "".join(f'<li><a href="{e(href(a))}">{e(a["title"])}</a> <span class="note-exemple">· {e(a["date"])}</span></li>'
+    liste = "".join(f'<li><a href="{e(href(a))}"><b>{e(a["title"])}</b><time datetime="{e(a.get("date_iso", ""))}">{e(a["date"])}</time></a></li>'
                     for a in articles)
     personne = {"@type": "Person", "name": cfg["auteur"]["nom"], "url": f"{SITE}/blog/auteur/k-stephane",
                 "jobTitle": cfg["auteur"]["titre"], "image": SITE + cfg["auteur"]["portrait"],

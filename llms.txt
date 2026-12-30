@@ -1,38 +1,30 @@
 # ePerformance
 
-> ePerformance est une structure spécialisée en acquisition digitale et contrôle publicitaire Meta Ads (Facebook et Instagram), fondée par K. Stéphane à Abidjan (Côte d'Ivoire) et active sur le terrain depuis 2017 en Afrique francophone et à l'international.
+> ePerformance conçoit des solutions et des outils adaptés à la croissance digitale et à l’acquisition client des personnes et des entreprises. Entreprise fondée par K. Stéphane à Abidjan (Côte d’Ivoire), active en Afrique francophone et à l’international.
 
-La méthode repose sur le contrôle par la marge nette réelle : coût d'acquisition plafond, seuil de rentabilité, mesure fiable (Pixel et Conversion API avec déduplication), lecture de ce que Meta ne montre pas (budget mort, fuite par maillon, lassitude créative, concentration Andromeda) et décisions claires avant toute montée en budget.
+Contact : bonjour@eperformance.pro, https://eperformance.pro/contact
 
-Contact : bonjour@eperformance.pro · https://eperformance.pro/contact
+## Produit : ePerformance Ads
 
-## Hub phare : ePerformance Academy (META ADS 360)
-
-- [META ADS 360](https://academy.eperformance.pro/meta-ads-360): hub tout-en-un pour contrôler et rentabiliser ses publicités Facebook et Instagram (11 modules en 3 niveaux, simulateur sans budget réel, calculateurs multi-devises, centre de contrôle de tes campagnes Meta, 3 certifications vérifiables et 12 mois d'accompagnement humain).
-  - Formule Complète 12 mois + Accompagnement : 49 900 FCFA en lancement avec le code `LANCEMENT` (prix normal 89 900 FCFA / 12 mois, paiement unique).
-  - Formule Découverte 30 jours : 9 900 FCFA / 30 jours en lancement (14 900 FCFA ensuite), sans prélèvement automatique.
-- [Essai gratuit (environ 42 min)](https://academy.eperformance.pro/essai): accès immédiat sans carte bancaire aux 3 étapes du Module 00 « Rentable avant de dépenser » et au Bilan Rentabilité Express.
-- [Registre public des certificats](https://academy.eperformance.pro/verifier/EP-2026-EXEMPE): vérification en ligne des grades Opérateur Meta Ads, Stratège Acquisition Meta et Architecte Performance Meta.
-- [Offre entreprise](https://eperformance.pro/contact?sujet=entreprise): déploiement sur devis pour équipes marketing, PME et réseaux commerciaux.
+- [ePerformance Ads](https://ads.eperformance.pro/): des modules d’apprentissage et des outils réunis dans un seul espace pour construire des publicités Meta (Facebook et Instagram) rentables. Accès gratuit à vie.
+- [Tarifs](https://ads.eperformance.pro/tarifs): Gratuit à vie ; Premium, 14 900 FCFA pour 1 mois ; Accompagnement, 89 900 FCFA pour 1 an. Sans prélèvement automatique.
+- [Conditions générales de vente](https://ads.eperformance.pro/cgv): remboursement sur demande dans les 7 jours si aucun outil Premium n’a été utilisé.
 
 ## Pages principales
 
-- [Accueil](https://eperformance.pro/): présentation institutionnelle, aperçu ePerformance Academy, 3 expertises terrain et vérificateur de certificat.
-- [À propos de K. Stéphane](https://eperformance.pro/kstephane.html): parcours terrain depuis 2017 et intervention CNPRO 2025 (Abidjan-Plateau, plus de 300 participants).
-- [Contact](https://eperformance.pro/contact): formulaire qualifié pour questions Academy, devis entreprise et partenariats.
-- [Archive étude de cas SEO](https://eperformance.pro/cas-client-mlm.html): 16 mois de données Google Search Console (15 666 clics organiques) pour un distributeur au Burkina Faso.
+- [Accueil](https://eperformance.pro/)
+- [K. Stéphane, fondateur](https://eperformance.pro/blog/auteur/k-stephane): forme à la publicité Meta Ads depuis 2017 ; intervenant à la CNPRO 2025 devant plus de 300 participants.
+- [Contact](https://eperformance.pro/contact): formation Meta Ads en présentiel ou en ligne, conférence, renseignements, partenariat.
 
 ## Blog
 
-- [Blog ePerformance](https://eperformance.pro/blog/): guides pratiques sur la publicité Facebook et Instagram, le paiement Mobile Money, la mesure et la décision avant campagne.
+- [Blog ePerformance](https://eperformance.pro/blog/): guides pratiques sur la publicité Facebook et Instagram, le prix, le budget, le paiement et la mesure.
 - [Payer une publicité Facebook avec Mobile Money](https://eperformance.pro/blog/payer-publicite-facebook-mobile-money)
 - [Prix de la publicité Facebook](https://eperformance.pro/blog/prix-publicite-facebook)
 - [Booster une publication Facebook](https://eperformance.pro/blog/booster-publication-facebook)
-- [Campagne Meta Ads sans résultats : 6 erreurs à vérifier](https://eperformance.pro/blog/erreurs-campagne-meta-ads.html)
 
 ## Informations légales
 
 - [Mentions légales](https://eperformance.pro/mentions-legales.html)
-- [Politique de confidentialité](https://eperformance.pro/politique-confidentialite.html): conformité loi ivoirienne n° 2013-450 (ARTCI).
-- [Gestion des cookies](https://eperformance.pro/cookies.html): Umami sans cookie par défaut ; Microsoft Clarity et Meta Pixel uniquement après consentement explicite.
-- [CGV Academy](https://academy.eperformance.pro/cgv): garantie satisfait ou remboursé 7 jours calendaires (moins de 3 étapes consultées).
+- [Politique de confidentialité](https://eperformance.pro/politique-confidentialite.html)
+- [Gestion des cookies](https://eperformance.pro/cookies.html)
