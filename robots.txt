@@ -1,10 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /merci-candidature.html
-Disallow: /merci-ebook/
-Disallow: /merci-candidature/
-Disallow: /preview/_build/
-Disallow: /preview/_content/
 
 # Moteurs IA — autorisation explicite (AEO / GEO)
 User-agent: GPTBot

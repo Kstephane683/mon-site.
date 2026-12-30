@@ -11,8 +11,6 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   # Fichiers internes (notes, documentation, exports, scripts de vérification)
-  - COORDINATION-AGENTS.md
   - README.md
-  - eperformance.pro-Performance-on-Search-2026-09-17.zip
   - scripts/
   - functions/

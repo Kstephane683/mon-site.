@@ -69,7 +69,8 @@
 
   /* 3. Tracking : Umami (sans cookie par defaut), Clarity & Meta Pixel apres consentement */
   /* Appareil de l'equipe (cookie pose depuis l'administration de l'Academy) : aucune mesure */
-  var sansMesure = /(?:^|; )ep_sans_mesure=1/.test(document.cookie);
+  /* Un aperçu (ordinateur de travail, branche en test) ne compte jamais : seul le vrai site est mesuré. */
+  var sansMesure = !/^(www\.)?eperformance\.pro$/.test(location.hostname) || /(?:^|; )ep_sans_mesure=1/.test(document.cookie);
 
   function loadUmami() {
     if (sansMesure) return;
@@ -398,14 +399,14 @@
   });
 })();
 
-/* Chat des visiteurs et compteur de visites : les memes fichiers que l'Academy, sans cookie. Ici, le chat vouvoie. */
+/* Chat des visiteurs et compteur de visites : les memes fichiers qu'ePerformance Ads, sans cookie. Ici, le chat vouvoie. */
 (function () {
   'use strict';
   if (!/(^|\.)eperformance\.pro$/.test(location.hostname)) return;
   ['ep-visite.js', 'ep-chat.js'].forEach(function (nom) {
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://academy.eperformance.pro/' + nom;
+    s.src = 'https://ads.eperformance.pro/' + nom;
     s.setAttribute('data-vous', '');
     document.head.appendChild(s);
   });
