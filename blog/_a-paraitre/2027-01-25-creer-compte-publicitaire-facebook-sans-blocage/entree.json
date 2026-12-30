@@ -30,7 +30,7 @@
       "numero": 3,
       "nom": "Chaque chiffre a une source, aucun lien cassé",
       "statut": "OK",
-      "detail": "chiffres sans source : aucun ; liens cassés : aucun"
+      "detail": "chiffres sans source : aucun ; liens cassés : aucun (liens externes non testés)"
     },
     {
       "numero": 4,
@@ -48,7 +48,7 @@
       "numero": 6,
       "nom": "Bouton unique ×3 (mode url) et 2 liens internes",
       "statut": "OK",
-      "detail": "3 boutons vers https://academy.eperformance.pro/essai?utm_source=blog&utm_medium=article&utm_campaign=creer-compte-publicitaire-facebook-sans-blocage ; liens internes : ['/blog/decision-avant-campagne-publicitaire', '/blog/payer-publicite-facebook-mobile-money']"
+      "detail": "3 boutons vers https://ads.eperformance.pro/?utm_source=blog&utm_medium=article&utm_campaign=creer-compte-publicitaire-facebook-sans-blocage ; liens internes : ['/blog/decision-avant-campagne-publicitaire', '/blog/payer-publicite-facebook-mobile-money']"
     },
     {
       "numero": 7,

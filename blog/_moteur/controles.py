@@ -319,6 +319,8 @@ def c9_vocabulaire(corps: str, soup: BeautifulSoup | None = None) -> dict:
         erreurs.append("vocabulaire scolaire interdit (élève, étudiant, apprenant, leçon, quiz, école)")
     if re.search(r"\b(diagnostic gratuit|test de départ|cas concrets?|simulations?)\b", sans_accents(corps), re.I):
         erreurs.append("terme pédagogique interdit (diagnostic gratuit, test de départ, cas concret, simulation)")
+    if re.search(r"\b(eperformance\s+academy|essai\s+gratuit|42\s*min(?:utes?)?)\b", sans_accents(corps), re.I):
+        erreurs.append("ancien positionnement interdit (utiliser ePerformance Ads et le nouveau bouton CTA)")
     if re.search(r"\d[\d\s,.]*\s?(€|euros?)\b", corps, re.I):
         erreurs.append("montant en euros")
     if "\u2014" in corps:
@@ -330,6 +332,8 @@ def c9_vocabulaire(corps: str, soup: BeautifulSoup | None = None) -> dict:
             href = a.get("href", "")
             if "wa.me" in href or "whatsapp.com" in href.lower():
                 erreurs.append(f"lien WhatsApp interdit ({href})")
+            if "academy.eperformance.pro" in href.lower():
+                erreurs.append(f"ancienne adresse academy.eperformance.pro interdite ({href})")
     return resultat(9, "Vocabulaire v5.1 (hors scolaire, FCFA/$, sans em-dash ni émoji)", "ECHEC" if erreurs else "OK",
                     "; ".join(erreurs) or "conforme")
 
