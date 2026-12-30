@@ -1,5 +1,11 @@
 # Consignes pour rédiger un article du blog
 
+> **MISE À JOUR DU 30 DÉCEMBRE 2026 (positionnement ePerformance Ads, obligatoire pour tous les nouveaux articles) :**
+> - **Nom du produit :** écris toujours **« ePerformance Ads »**. Ne jamais écrire « ePerformance Academy », « Academy » ni « Meta Ads 360 ».
+> - **Positionnement :** ePerformance Ads réunit des modules d’apprentissage et des outils dans un seul espace pour construire des publicités Meta rentables, avec un **accès gratuit à vie**. Ne jamais parler d’« essai gratuit », de « 42 min » / « 42 minutes » ni de « diagnostic gratuit ».
+> - **Bouton d’appel à l’action (CTA) :** le libellé obligatoire est **« Créer des publicités rentables gratuitement »**, renvoyant directement vers la page d’atterrissage **`https://ads.eperformance.pro/`** (avec paramètres UTM posés automatiquement par `construire.py` depuis `reglages.json`). Ne jamais utiliser `https://academy.eperformance.pro/essai` ni `https://academy.eperformance.pro/meta-ads-360`.
+> - **Garde-fou automatique :** `reglages.json` et `controles.py` bloquent désormais automatiquement toute mention de « ePerformance Academy », « essai gratuit », « 42 min » / « 42 minutes » et `academy.eperformance.pro`.
+
 Mise à jour du 24 décembre 2026, décidée par K. Stéphane. Elle **remplace** les étapes 6, 7 et 8 et tout le §5 du document REF-2 « Blog & Automatisation Éditoriale ». Le reste (charte v5.1, ligne éditoriale, 10 contrôles, file d'attente, publication) ne change pas.
 
 ## 1. Ton périmètre : l'article, rien d'autre
@@ -27,7 +33,7 @@ Mise à jour du 24 décembre 2026, décidée par K. Stéphane. Elle **remplace**
 - **Le cas où le conseil ne marche pas.** Une limite dite franchement vaut mieux qu'une promesse.
 - **Un geste à faire aujourd'hui**, en dix minutes, sur un téléphone.
 - **Longueur : 1 200 à 1 800 mots.** Les articles de décembre en font 600 à 750 : c'est trop court pour être la meilleure réponse. On allonge avec un exemple et une règle de plus, jamais avec du remplissage.
-- La méthode complète pas à pas reste dans la formation (limite D36).
+- Les outils interactifs complets et les modules pas à pas restent dans ePerformance Ads (limite D36).
 
 ## 4. Une langue que tout le monde comprend
 

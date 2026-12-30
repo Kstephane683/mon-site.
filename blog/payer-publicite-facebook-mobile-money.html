@@ -31,6 +31,8 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
   <link rel="icon" href="/assets/img/favicon-16.png" sizes="16x16" />
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/eperf-v5.css" />
   <style>.article-shell{width:100%;max-width:760px;margin:0 auto}.journal-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}.journal-kicker::before{content:"";width:22px;height:1.5px;background:var(--gold);flex-shrink:0}.article-head{padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--border)}.article-head h1{font-family:var(--font-serif);font-size:clamp(1.75rem,3.8vw,2.7rem);font-weight:600;line-height:1.12;letter-spacing:-.01em;color:var(--text);margin:10px 0 12px}.article-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--text-sec)}.article-meta a{color:var(--gold);text-decoration:underline}.article-meta strong{color:var(--text)}.verdict{background:var(--surface-1);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0 16px}.verdict-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:block}.verdict p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}.cta-bloc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:18px 0 24px;padding:14px 18px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border-strong)}.cta-bloc.cta-haut{padding:12px 16px;margin:14px 0 20px}.cta-bloc p{margin:0;font-size:14px;line-height:1.45;color:var(--text-sec);flex:1 1 260px}.article-body{font-size:16px;line-height:1.72;color:var(--text)}.article-body>p{margin:0 0 16px}.footer-bottom,.footer-note{color:var(--text-sec)}@media(max-width:540px){.article-head{padding-bottom:12px;margin-bottom:14px}.article-head h1{font-size:1.52rem;margin:8px 0}.article-meta{margin-top:8px;font-size:12px;gap:4px 12px}.verdict{margin:12px 0;padding:11px 14px}.verdict p{font-size:14px;line-height:1.48}.cta-bloc.cta-haut{margin:12px 0 18px;padding:11px 13px;gap:10px}.cta-bloc.cta-haut .btn{width:100%}}</style>
   <link rel="stylesheet" href="/assets/css/blog-v5.css" media="print" onload="this.media='all'" />
@@ -43,25 +45,25 @@
     <div class="header-inner">
       <a href="/" class="brand" aria-label="Accueil ePerformance"><span class="brand-name">ePerformance</span><span class="brand-rule" aria-hidden="true"></span></a>
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="nav-link">Academy</a>
-        <a href="/#expertises" class="nav-link">Expertises</a>
+        <a href="https://ads.eperformance.pro/" target="_blank" rel="noopener" class="nav-link">ePerformance Ads</a>
+        <a href="https://ads.eperformance.pro/tarifs" target="_blank" rel="noopener" class="nav-link">Tarifs</a>
         <a href="/blog/" class="nav-link active" aria-current="page">Blog</a>
         <a href="/kstephane.html" class="nav-link">À propos</a>
         <a href="/contact" class="nav-link">Contact</a>
       </nav>
       <div class="header-right">
-        <button type="button" class="theme-btn" data-theme-toggle>Mode sombre</button>
-        <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary btn-sm cta-desktop" data-umami-event="site-nav-essai">Essai gratuit (42 min)</a>
+        <button type="button" class="theme-btn" data-theme-toggle>Mode clair</button>
+        <a href="https://ads.eperformance.pro/" target="_blank" rel="noopener" class="btn btn-primary btn-sm cta-desktop" data-umami-event="site-nav-ads">Créer des publicités rentables gratuitement</a>
         <button type="button" class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
       </div>
     </div>
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navigation mobile">
-      <a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener" class="drawer-link">Academy</a>
-      <a href="/#expertises" class="drawer-link">Expertises</a>
+      <a href="https://ads.eperformance.pro/" target="_blank" rel="noopener" class="drawer-link">ePerformance Ads</a>
+      <a href="https://ads.eperformance.pro/tarifs" target="_blank" rel="noopener" class="drawer-link">Tarifs</a>
       <a href="/blog/" class="drawer-link active" aria-current="page">Blog</a>
       <a href="/kstephane.html" class="drawer-link">À propos</a>
       <a href="/contact" class="drawer-link">Contact</a>
-      <a href="https://academy.eperformance.pro/essai" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:6px;">Essai gratuit (42 min)</a>
+      <a href="https://ads.eperformance.pro/" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;margin-top:6px;">Créer des publicités rentables gratuitement</a>
     </nav>
   </header>
   <main class="main" id="contenu">
@@ -77,7 +79,7 @@
       </header>
       <div class="article-body">
         <div class="verdict"><span class="verdict-label">La réponse courte</span><p>Oui, vous pouvez payer une publicité Facebook avec Mobile Money : dans « Ajouter des fonds », Meta propose Orange, MTN, Moov Africa et Wave sur des comptes en Côte d'Ivoire. Sinon, alimentez une carte avec votre Mobile Money.</p></div>
-<div class="cta-bloc cta-haut"><a class="btn btn-primary" data-blog-cta="haut" href="https://academy.eperformance.pro/essai?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=haut" rel="noopener" target="_blank">Démarrer l&#x27;essai gratuit (42 min)</a></div>
+<div class="cta-bloc cta-haut"><a class="btn btn-primary" data-blog-cta="haut" href="https://ads.eperformance.pro/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=haut" rel="noopener" target="_blank">Créer des publicités rentables gratuitement</a></div>
 <p>Un paiement refusé ne coûte pas seulement du temps : il met vos publicités en pause. Voici où trouver le Mobile Money dans votre compte publicitaire, que faire s'il n'y est pas, et les vérifications qui évitent le blocage.</p>
 <nav class="sommaire" aria-label="Sommaire"><h2>Dans cet article</h2><ol><li><a href="#le-mobile-money-apparaît-dans-ajouter-des-fonds">Le Mobile Money apparaît dans « Ajouter des fonds »</a></li><li><a href="#ajouter-des-fonds-avec-votre-mobile-money">Ajouter des fonds avec votre Mobile Money</a></li><li><a href="#si-loption-napparaît-pas-passer-par-une-carte">Si l'option n'apparaît pas : passer par une carte</a></li><li><a href="#pourquoi-votre-carte-est-refusée-et-ce-nest-pas-toujours-vot">Pourquoi votre carte est refusée, et ce n'est pas toujours votre banque</a></li><li><a href="#facturation-automatique-ou-fonds-prépayés-savoir-quand-meta">Facturation automatique ou fonds prépayés : savoir quand Meta débite</a></li><li><a href="#ce-quil-ne-faut-jamais-faire">Ce qu'il ne faut jamais faire</a></li><li><a href="#le-vrai-coût-les-frais-sajoutent-au-prix-dun-client">Le vrai coût : les frais s'ajoutent au prix d'un client</a></li><li><a href="#questions">Vos questions</a></li></ol></nav>
 <h2 id="le-mobile-money-apparaît-dans-ajouter-des-fonds">Le Mobile Money apparaît dans « Ajouter des fonds »</h2>
@@ -101,7 +103,7 @@
 <h2 id="pourquoi-votre-carte-est-refusée-et-ce-nest-pas-toujours-vot">Pourquoi votre carte est refusée, et ce n'est pas toujours votre banque</h2>
 <p>Meta liste les vérifications à faire avant d'ajouter un moyen de paiement (<a href="https://www.facebook.com/business/help/268196136699959" rel="noopener" target="_blank">Meta, échec de paiement</a>). Si votre carte est refusée, commencez par ces points :</p>
 <ul><li><strong>Le moyen n'est pas pris en charge dans votre pays.</strong> Vérifiez-le sur la page des options de paiement.</li><li><strong>Les paiements en ligne ne sont pas activés</strong> sur la carte : Meta demande qu'ils le soient.</li><li><strong>La carte n'a pas de code de sécurité</strong> (CVV) : Meta n'accepte que les cartes qui en ont un.</li><li><strong>Vous ne recevez pas le code de confirmation</strong> : le moyen de paiement doit être associé à un numéro de téléphone sur lequel vous recevez un mot de passe à usage unique.</li><li><strong>La carte est déjà liée à plusieurs comptes publicitaires</strong> : Meta peut limiter ce nombre pour protéger les comptes.</li></ul>
-<div class="cta-bloc cta-milieu"><p>Calculez ce qu&#x27;un client vous rapporte et vous coûte réellement en 42 minutes d&#x27;essai gratuit sur ePerformance Academy.</p><a class="btn btn-primary" data-blog-cta="milieu" href="https://academy.eperformance.pro/essai?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=milieu" rel="noopener" target="_blank">Démarrer l&#x27;essai gratuit (42 min)</a></div>
+<div class="cta-bloc cta-milieu"><p>Calculez votre marge nette, préparez vos campagnes et décidez avec vos chiffres sur ePerformance Ads. Accès gratuit à vie.</p><a class="btn btn-primary" data-blog-cta="milieu" href="https://ads.eperformance.pro/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=milieu" rel="noopener" target="_blank">Créer des publicités rentables gratuitement</a></div>
 <h2 id="facturation-automatique-ou-fonds-prépayés-savoir-quand-meta">Facturation automatique ou fonds prépayés : savoir quand Meta débite</h2>
 <p>Meta propose deux façons de payer (<a href="https://www.facebook.com/business/help/716180208457684" rel="noopener" target="_blank">Meta, facturation</a>) :</p>
 <ul><li><strong>La facturation automatique</strong> : votre moyen de paiement est débité quand vous atteignez votre seuil de facturation, ou à la date de facturation mensuelle.</li><li><strong>Les fonds disponibles</strong> : vous ajoutez un solde à l'avance, et Meta le débite chaque jour.</li></ul>
@@ -113,7 +115,7 @@
 <p>Les éventuels frais de votre opérateur, de recharge ou de conversion ne figurent pas dans vos résultats de campagne, mais vous les payez. Ajoutez-les à votre dépense quand vous calculez <a href="/blog/prix-publicite-facebook">ce que vous pouvez payer pour un client</a>. Si vos campagnes tournent déjà sans résultat, vérifiez aussi <a href="/blog/erreurs-campagne-meta-ads.html">les erreurs de pilotage les plus courantes</a>.</p>
 <section class="faq"><h2 id="questions">Vos questions</h2><details><summary>Comment ajouter de l'argent à mon compte publicitaire ?</summary><p>Selon les options proposées pour votre compte, vous ajoutez des fonds disponibles à l'avance, débités chaque jour, ou vous laissez Meta débiter votre carte au seuil de facturation (<a href="https://www.facebook.com/business/help/716180208457684" rel="noopener" target="_blank">Meta, facturation</a>). Dans les deux cas, cela se fait dans « Facturation et paiements ».</p></details><details><summary>Pourquoi Facebook refuse ma carte ?</summary><p>Vérifiez les points que Meta demande de contrôler : paiements en ligne activés, code de sécurité présent, code de confirmation reçu sur votre téléphone, moyen accepté dans votre pays, carte non liée à trop de comptes publicitaires (<a href="https://www.facebook.com/business/help/268196136699959" rel="noopener" target="_blank">Meta, échec de paiement</a>).</p></details><details><summary>Peut-on payer ses publicités Facebook avec Orange Money ou Wave ?</summary><p>Oui, si l'option apparaît dans votre compte : dans « Ajouter des fonds », Meta propose « Mobile Money » avec Orange, MTN, Moov Africa et Wave, constaté sur un compte en Côte d'Ivoire le 14 décembre 2026 (<a href="/blog/assets/payer-mobile-money-ajouter-des-fonds.webp">capture de l'écran Meta</a>). Sinon, votre Mobile Money peut alimenter une carte Visa ou Mastercard qui, elle, paie Meta.</p></details><details><summary>Que se passe-t-il si un paiement échoue ?</summary><p>Vos publicités sont mises en pause et le compte publicitaire est désactivé jusqu'au règlement du montant dû. Meta ne facture rien de plus en attendant ; ajoutez un moyen de paiement valide ou des fonds pour relancer la diffusion.</p></details></section>
 <aside class="retenir"><h2>À retenir</h2><ul><li>Regardez d'abord dans « Ajouter des fonds » : Meta y propose le Mobile Money sur des comptes en Côte d'Ivoire.</li><li>S'il n'y est pas, passez par une carte Visa ou Mastercard alimentée depuis votre Mobile Money.</li><li>Avec une carte, vérifiez paiements en ligne, code de sécurité, téléphone pour le code de confirmation et plafond.</li><li>Rechargez avant d'arriver à zéro ou au seuil de facturation, pas après un refus.</li><li>Ajoutez les frais de recharge et de change à votre coût par client.</li></ul></aside>
-<div class="cta-bloc cta-fin"><p>Calculez ce qu&#x27;un client vous rapporte et vous coûte réellement en 42 minutes d&#x27;essai gratuit sur ePerformance Academy.</p><a class="btn btn-primary" data-blog-cta="fin" href="https://academy.eperformance.pro/essai?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=fin" rel="noopener" target="_blank">Démarrer l&#x27;essai gratuit (42 min)</a></div>
+<div class="cta-bloc cta-fin"><p>Calculez votre marge nette, préparez vos campagnes et décidez avec vos chiffres sur ePerformance Ads. Accès gratuit à vie.</p><a class="btn btn-primary" data-blog-cta="fin" href="https://ads.eperformance.pro/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=payer-publicite-facebook-mobile-money&amp;utm_content=fin" rel="noopener" target="_blank">Créer des publicités rentables gratuitement</a></div>
 <section class="sources"><h2>Sources</h2><ul><li><a href="https://www.facebook.com/business/help/212763688755026" rel="noopener" target="_blank">Meta, Options de paiement acceptées pour les publicités Meta</a></li><li><a href="https://www.facebook.com/business/help/268196136699959" rel="noopener" target="_blank">Meta, Résoudre un échec de paiement sur Meta</a></li><li><a href="https://www.facebook.com/business/help/716180208457684" rel="noopener" target="_blank">Meta, Comment Meta facture les publicités</a></li><li><a href="https://www.facebook.com/business/help/132073386867900" rel="noopener" target="_blank">Meta, Ajouter un moyen de paiement à un compte publicitaire existant</a></li><li><a href="https://www.facebook.com/business/help/311330675698510" rel="noopener" target="_blank">Meta, Moyens de paiement acceptés pour payer les publicités à l&#x27;aide des fonds disponibles</a></li></ul></section>
       </div>
     </article>
@@ -133,14 +135,15 @@
     <div class="footer-grid">
       <div style="display:flex;flex-direction:column;gap:8px;">
         <span class="brand-name" style="font-size:21px;">ePerformance</span>
-        <p style="font-size:13px;color:var(--text-sec);max-width:300px;">Acquisition digitale et formation Meta Ads orientées rentabilité depuis 2017. Abidjan, Afrique francophone et international.</p>
+        <p style="font-size:13px;color:var(--text-sec);max-width:300px;">Acquisition digitale et publicité Meta orientées rentabilité depuis 2017. Abidjan, Afrique francophone et international.</p>
         <a href="mailto:bonjour@eperformance.pro" style="font-size:13px;font-weight:600;color:var(--gold);">bonjour@eperformance.pro</a>
       </div>
       <div>
         <div class="footer-title">Navigation</div>
         <ul class="footer-list">
           <li><a href="/">Accueil</a></li>
-          <li><a href="https://academy.eperformance.pro/meta-ads-360" target="_blank" rel="noopener">ePerformance Academy</a></li>
+          <li><a href="https://ads.eperformance.pro/" target="_blank" rel="noopener">ePerformance Ads</a></li>
+          <li><a href="https://ads.eperformance.pro/tarifs" target="_blank" rel="noopener">Tarifs</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/blog/auteur/k-stephane">L'auteur</a></li>
           <li><a href="/kstephane.html">À propos</a></li>
@@ -153,7 +156,7 @@
           <li><a href="/mentions-legales.html">Mentions légales</a></li>
           <li><a href="/politique-confidentialite.html">Politique de confidentialité</a></li>
           <li><a href="/cookies.html">Gestion des cookies</a></li>
-          <li><a href="https://academy.eperformance.pro/cgv" target="_blank" rel="noopener">CGV Academy</a></li>
+          <li><a href="https://ads.eperformance.pro/cgv" target="_blank" rel="noopener">CGV ePerformance Ads</a></li>
         </ul>
       </div>
     </div>

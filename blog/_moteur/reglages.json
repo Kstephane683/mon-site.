@@ -1,11 +1,11 @@
 {
   "site": "https://eperformance.pro",
   "cta_mode": "url",
-  "cta_modes": "suivant = lien interne avant ouverture academy ; url = blog_cta_url (https://academy.eperformance.pro/essai) avec UTM. Jamais de lien WhatsApp.",
-  "blog_cta_url": "https://academy.eperformance.pro/essai",
-  "cta_label": "Démarrer l'essai gratuit (42 min)",
+  "cta_modes": "suivant = lien interne avant ouverture ; url = blog_cta_url (https://ads.eperformance.pro/) avec UTM. Jamais de lien WhatsApp.",
+  "blog_cta_url": "https://ads.eperformance.pro/",
+  "cta_label": "Créer des publicités rentables gratuitement",
   "cta_label_suivant": "Lire l'article suivant",
-  "cta_texte": "Calculez ce qu'un client vous rapporte et vous coûte réellement en 42 minutes d'essai gratuit sur ePerformance Academy.",
+  "cta_texte": "Calculez votre marge nette, préparez vos campagnes et décidez avec vos chiffres sur ePerformance Ads. Accès gratuit à vie.",
   "auteur": {
     "nom": "K. Stéphane",
     "url": "https://eperformance.pro/blog/auteur/k-stephane",
@@ -44,7 +44,13 @@
     "cas concret",
     "cas concrets",
     "simulation",
-    "simulations"
+    "simulations",
+    "eperformance academy",
+    "essai gratuit",
+    "42 min",
+    "42 minutes",
+    "démarrer l'essai gratuit",
+    "academy.eperformance.pro"
   ],
   "vocabulaire_interdit": {
     "élève": "participant ou professionnel",
@@ -56,7 +62,8 @@
     "leçon": "étape ou module",
     "leçons": "étapes ou modules",
     "quiz": "contrôle de connaissance",
-    "école": "ePerformance Academy",
+    "école": "ePerformance Ads",
+    "ePerformance Academy": "ePerformance Ads",
     "€": "FCFA ou $",
     "euros": "FCFA ou $"
   },

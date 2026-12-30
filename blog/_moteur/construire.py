@@ -72,8 +72,8 @@ def url_cta(cfg: dict, slug: str, position: str) -> str:
 def bloc_cta(cfg: dict, meta: dict, position: str) -> str:
     """Un seul bouton, une seule destination par article (3 positions).
 
-    Mode « suivant » (avant l'ouverture d'academy) : lien interne vers l'article le plus proche.
-    Mode « url » : blog_cta_url (https://academy.eperformance.pro/essai) avec UTM. Jamais de lien WhatsApp.
+    Mode « suivant » : lien interne vers l'article le plus proche.
+    Mode « url » : blog_cta_url (https://ads.eperformance.pro/) avec UTM. Jamais de lien WhatsApp.
     """
     if cfg["cta_mode"] == "suivant":
         suivant = meta["suivant"]
